@@ -664,6 +664,15 @@ footer{padding:26px 0 40px}
   }
   function prompt(cmd){ line('<span class="t-prompt">pratham:~$</span> ' + esc(cmd)); }
 
+  var JOKES = [
+    {label:"Dark Mode", text:"Why do Data Scientists use dark mode? Because light attracts bugs."},
+    {label:"Bug Detective", text:"I spend more time debugging than coding. At this point, I should list Bug Detective as a skill."},
+    {label:"Career Goals", text:"Becoming a Data Scientist is my goal. Becoming a professional prompt engineer seems to be the training."},
+    {label:"Untouchable Code", text:"It works. I don't know why. I'm afraid to touch it now."},
+    {label:"AI Over Humans", text:"These days, I talk more to AIs than humans. Humans? Sorry, I'm currently busy with ChatGPT."}
+  ];
+  var jokeIdx = 0;
+
   var COMMANDS = {
     help: function(){
       line('<span class="t-dim">commands:</span> <span class="t-key">whoami · skills · projects · joke · contact · lab · clear</span>');
@@ -684,8 +693,16 @@ footer{padding:26px 0 40px}
       line('<span class="t-dim">scroll up to open any of them.</span>');
     },
     joke: function(){
-      line('<span class="t-dim">An SQL query walks into a bar, approaches two tables,</span>');
-      line('<span class="t-dim">and asks: "Mind if I join you?" 🪑</span>');
+      var j = JOKES[jokeIdx];
+      line('<span class="t-dim">' + esc(j.label) + '</span>');
+      line(esc(j.text));
+      if (jokeIdx === JOKES.length - 1){
+        line('<span class="t-dim">Out of jokes here. The premium ones are available IRL.</span>');
+        jokeIdx = 0;
+      } else {
+        line('<span class="t-dim">Another one, another one! Click the joke chip for the next joke.</span>');
+        jokeIdx++;
+      }
     },
     contact: function(){
       line('<span class="t-dim">prathamrangoon2007@gmail.com</span>');
