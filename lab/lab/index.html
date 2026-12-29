@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html data-theme="day" lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pratham.ds — Unique Data Science Field Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Fraunces:opsz,wght@9..144,400;9..144,600&family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --bg:#091326; --sec:#0d1a30; --card:#0c191c; --inner:#071114; --text:#F0F4FA; --sub:#A6B8C7;
+      --border:rgba(52,211,153,0.22); --green:#92C0A5; --gold:#E5B869; --coral:#E07A5F; --sky:#38BDF8;
+      --btn-txt:#091326; --chip:#11282d;
+    }
+    html[data-theme="day"] {
+      --bg:#FAF7F0; --sec:#F2ECE1; --card:#FAF7F0; --inner:#EFE8DC; --text:#1F3A2B; --sub:#3E5246;
+      --border:#D6CBB8; --green:#2F5233; --gold:#9A6A12; --coral:#B84A39; --sky:#1E5D6A;
+      --btn-txt:#FAF6EE; --chip:#E8DFD3;
+    }
+    body { margin:0; font-family:'Plus Jakarta Sans',sans-serif; background:var(--sec); color:var(--text); transition:background .25s,color .25s; }
+    .lab-card { background:var(--card); border:1px solid var(--border); border-radius:1rem; padding:1.5rem; display:flex; flex-direction:column; justify-content:space-between; box-shadow:0 10px 25px -5px rgba(0,0,0,0.08); }
+    .lab-box { background:var(--inner); border:1px solid var(--border); border-radius:.65rem; padding:.55rem .65rem; min-width:0; }
+    .lab-k { display:block; font:600 9px/1.2 'JetBrains Mono',monospace; text-transform:uppercase; color:var(--sub); letter-spacing:.04em; }
+    .lab-v { display:block; font:700 14px/1.2 'JetBrains Mono',monospace; color:var(--text); margin-top:3px; font-variant-numeric:tabular-nums; }
+    .lab-wrap { background:var(--inner); border:1px solid var(--border); border-radius:.75rem; overflow:hidden; position:relative; }
+    .lab-cv { display:block; width:100%; height:195px; touch-action:none; }
+    .lab-rng { width:100%; height:18px; accent-color:var(--green); cursor:pointer; background:transparent; }
+    .lab-chip { font:600 10px/1 'JetBrains Mono',monospace; padding:6px 10px; border-radius:999px; border:1px solid var(--border); background:var(--inner); color:var(--text); cursor:pointer; transition:.15s; }
+    .lab-chip:hover { border-color:var(--green); background:var(--chip); }
+    .lab-chip[aria-pressed="true"] { background:var(--green); color:var(--btn-txt); border-color:var(--green); }
+    .bar-track { height:8px; border-radius:999px; background:rgba(127,127,127,0.18); overflow:hidden; }
+    .bar-fill { height:100%; border-radius:999px; transition:width .25s ease; }
+  </style>
+</head>
+<body class="antialiased">
+
+<section class="py-14 px-5 sm:px-8 lg:px-12 max-w-7xl mx-auto" id="lab">
+  <!-- Header + Theme Switcher -->
+  <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+    <div>
+      <span class="font-mono text-xs font-bold uppercase tracking-wider" style="color:var(--gold)">07 // Data Science Field Lab</span>
+      <h2 class="font-['Fraunces'] text-4xl sm:text-5xl font-normal tracking-tight mt-1">Interactive Analytics &amp; ML Workbench</h2>
+      <p class="text-sm sm:text-base mt-2 max-w-2xl" style="color:var(--sub)">Four original data science sandboxes: histogram shape, the normal curve and z-scores, percentile rank, and a live Lorenz/Pareto view of revenue concentration.</p>
+    </div>
+    <button onclick="toggleLabTheme()" class="lab-chip self-start md:self-auto px-4 py-2 text-xs" id="themeBtn" type="button">☀ Day Sky / Switch Theme</button>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+    <!-- EXP 01: HISTOGRAM SHAPE & BIN WIDTH -->
+    <article class="lab-card">
+      <div>
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <span class="font-mono text-[11px] uppercase tracking-wider font-semibold" style="color:var(--sub)">Exp 01 · Distributions</span>
+          <span class="font-mono text-[10px] font-bold px-2.5 py-0.5 rounded-full border" style="border-color:var(--border);color:var(--green)" id="hs-badge">Bell shaped</span>
+        </div>
+        <h3 class="font-['Fraunces'] text-2xl mb-1.5">Histogram Shape &amp; Bin Width</h3>
+        <p class="text-xs mb-4 leading-relaxed" style="color:var(--sub)">One fixed set of 120 values, one slider. Drag the number of bins and watch the same data read as flat, skewed or bell shaped.</p>
+
+        <div class="grid grid-cols-3 gap-2 mb-3">
+          <div class="lab-box"><span class="lab-k">Bins</span><span class="lab-v" id="hs-bins">8</span></div>
+          <div class="lab-box"><span class="lab-k">Shape</span><span class="lab-v" style="color:var(--green)" id="hs-shape">Bell</span></div>
+          <div class="lab-box"><span class="lab-k">Tallest bin</span><span class="lab-v" style="color:var(--gold)" id="hs-peak">18</span></div>
+        </div>
+
+        <div class="lab-wrap mb-3"><canvas class="lab-cv" id="hs-cv" style="height:172px"></canvas></div>
+
+        <div class="flex justify-between font-mono text-[11px]"><span style="color:var(--sub)">Bins across the range</span><span id="hs-bv">8</span></div>
+        <input class="lab-rng" id="hs-range" type="range" min="1" max="20" step="1" value="8" />
+        <div class="flex flex-wrap gap-1.5 mt-2">
+          <button class="lab-chip" onclick="HS.set(2)" type="button">2 bins</button>
+          <button class="lab-chip" onclick="HS.set(7)" type="button">7 bins</button>
+          <button class="lab-chip" onclick="HS.set(20)" type="button">20 bins</button>
+        </div>
+        <div class="lab-box mt-3 text-[11px] font-mono leading-relaxed" style="color:var(--sub)" id="hs-note">Same 120 values. Only the bins changed.</div>
+      </div>
+      <div class="pt-3 mt-4 border-t flex justify-between text-xs font-mono" style="border-color:var(--border);color:var(--sub)">
+        <span>Same data, different bins</span>
+        <span class="font-['Caveat'] text-lg" style="color:var(--gold)">bin width decides the story</span>
+      </div>
+    </article>
+
+    <!-- EXP 02: NORMAL CURVE & Z-SCORES -->
+    <article class="lab-card">
+      <div>
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <span class="font-mono text-[11px] uppercase tracking-wider font-semibold" style="color:var(--sub)">Exp 02 · The Normal Curve</span>
+          <span class="font-mono text-[10px] font-bold px-2.5 py-0.5 rounded-full border" style="border-color:var(--border);color:var(--gold)">mean 70 · sd 10</span>
+        </div>
+        <h3 class="font-['Fraunces'] text-2xl mb-1.5">Normal Curve &amp; Z-Scores</h3>
+        <p class="text-xs mb-4 leading-relaxed" style="color:var(--sub)">Marks are normal with a mean of 70 and a standard deviation of 10. Drag the score and watch the shaded tails beyond 1σ and 2σ, the z-score and the percentile move.</p>
+
+        <div class="grid grid-cols-3 gap-2 mb-3">
+          <div class="lab-box"><span class="lab-k">Z-score</span><span class="lab-v" style="color:var(--green)" id="zc-z">0.00</span></div>
+          <div class="lab-box"><span class="lab-k">Percentile</span><span class="lab-v" style="color:var(--gold)" id="zc-pct">50.0</span></div>
+          <div class="lab-box"><span class="lab-k">Beyond 2σ</span><span class="lab-v" id="zc-tail">2.3%</span></div>
+        </div>
+
+        <div class="lab-wrap mb-3"><canvas class="lab-cv cursor-crosshair" id="zc-cv" style="height:180px"></canvas></div>
+
+        <div class="flex justify-between font-mono text-[11px]"><span style="color:var(--sub)">Score</span><span id="zc-sv">70</span></div>
+        <input class="lab-rng" id="zc-range" type="range" min="40" max="100" step="1" value="70" />
+        <div class="lab-box mt-3 text-[11px] font-mono leading-relaxed" style="color:var(--sub)" id="zc-note">Top 5% starts at 86.4 marks.</div>
+      </div>
+      <div class="pt-3 mt-4 border-t flex justify-between text-xs font-mono" style="border-color:var(--border);color:var(--sub)">
+        <span>Shaded = beyond 1σ and 2σ</span>
+        <span class="font-['Caveat'] text-lg" style="color:var(--gold)">z = (x − μ) / σ</span>
+      </div>
+    </article>
+
+    <!-- EXP 03: PERCENTILE RANK -->
+    <article class="lab-card">
+      <div>
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <span class="font-mono text-[11px] uppercase tracking-wider font-semibold" style="color:var(--sub)">Exp 03 · Ranking</span>
+          <span class="font-mono text-[10px] font-bold px-2.5 py-0.5 rounded-full border" style="border-color:var(--border);color:var(--coral)" id="pr-badge">40 students</span>
+        </div>
+        <h3 class="font-['Fraunces'] text-2xl mb-1.5">Percentile Rank</h3>
+        <p class="text-xs mb-4 leading-relaxed" style="color:var(--sub)">Forty students, their attendance percentages. Drag your own score across the strip: the percentile, and the count above and below you, update live.</p>
+
+        <div class="grid grid-cols-3 gap-2 mb-3">
+          <div class="lab-box"><span class="lab-k">Percentile</span><span class="lab-v" style="color:var(--green)" id="pr-pct">50th</span></div>
+          <div class="lab-box"><span class="lab-k">Above you</span><span class="lab-v" style="color:var(--gold)" id="pr-above">20</span></div>
+          <div class="lab-box"><span class="lab-k">Below you</span><span class="lab-v" id="pr-below">19</span></div>
+        </div>
+
+        <div class="lab-wrap mb-3"><canvas class="lab-cv cursor-ew-resize" id="pr-cv" style="height:180px"></canvas></div>
+
+        <div class="flex justify-between font-mono text-[11px]"><span style="color:var(--sub)">Your attendance %</span><span id="pr-sv">75</span></div>
+        <input class="lab-rng" id="pr-range" type="range" min="40" max="100" step="1" value="75" />
+        <div class="lab-box mt-3 text-[11px] font-mono leading-relaxed" style="color:var(--sub)" id="pr-note">The 75% line falls at 84.5% attendance.</div>
+      </div>
+      <div class="pt-3 mt-4 border-t flex justify-between text-xs font-mono" style="border-color:var(--border);color:var(--sub)">
+        <span>Dot strip = 40 students · dashed = 75% line</span>
+        <span class="font-['Caveat'] text-lg" style="color:var(--gold)">where you stand</span>
+      </div>
+    </article>
+
+    <!-- EXP 04: PARETO 80/20 & GINI CONCENTRATION LAB -->
+    <article class="lab-card">
+      <div>
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <span class="font-mono text-[11px] uppercase tracking-wider font-semibold" style="color:var(--sub)">Exp 04 · Business Analytics</span>
+          <span class="font-mono text-[10px] font-bold px-2.5 py-0.5 rounded-full border" style="border-color:var(--border);color:var(--gold)">20 SKU Portfolio</span>
+        </div>
+        <h3 class="font-['Fraunces'] text-2xl mb-1.5">Pareto 80/20 &amp; Gini Analyzer</h3>
+        <p class="text-xs mb-4 leading-relaxed" style="color:var(--sub)">Explore SKU revenue concentration like in <em>Nassau Candy</em> vs. <em>Afficionado Coffee</em>. Adjust power-law skew <code class="font-mono">α</code> to watch the 80% cutoff and Gini index shift.</p>
+
+        <div class="grid grid-cols-3 gap-2 mb-3">
+          <div class="lab-box"><span class="lab-k">SKUs for 80%</span><span class="lab-v" style="color:var(--green)" id="pa-cut">5 / 20</span></div>
+          <div class="lab-box"><span class="lab-k">Top 20% Share</span><span class="lab-v" style="color:var(--gold)" id="pa-top">0%</span></div>
+          <div class="lab-box"><span class="lab-k">Gini Index</span><span class="lab-v" id="pa-gini">0.00</span></div>
+        </div>
+
+        <div class="lab-wrap mb-3"><canvas class="lab-cv" id="pa-cv" style="height:175px"></canvas></div>
+
+        <div class="flex justify-between font-mono text-[11px]"><span style="color:var(--sub)">Catalog Skew Exponent (α)</span><span id="pa-av">1.15</span></div>
+        <input class="lab-rng" id="pa-a" type="range" min="0" max="2.1" step="0.05" value="1.15" />
+        <div class="flex flex-wrap gap-1.5 mt-2" id="pa-chips">
+          <button class="lab-chip" aria-pressed="true" onclick="PA.set(1.35,this)" type="button">Nassau Skew</button>
+          <button class="lab-chip" aria-pressed="false" onclick="PA.set(0.55,this)" type="button">Coffee Broad</button>
+          <button class="lab-chip" aria-pressed="false" onclick="PA.set(0,this)" type="button">Uniform (G=0)</button>
+        </div>
+      </div>
+      <div class="pt-3 mt-4 border-t flex justify-between text-xs font-mono" style="border-color:var(--border);color:var(--sub)">
+        <span>Bars = SKU share • Curve = Cumulative % • Dash = 80%</span>
+        <span class="font-['Caveat'] text-lg" style="color:var(--gold)">80/20 concentration</span>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<script>
+(function () {
+  'use strict';
+
+  const pal = () => {
+    const cs = getComputedStyle(document.documentElement), night = document.documentElement.getAttribute('data-theme') === 'night';
+    return {
+      night, text: cs.getPropertyValue('--text').trim(), sub: cs.getPropertyValue('--sub').trim(),
+      green: cs.getPropertyValue('--green').trim(), gold: cs.getPropertyValue('--gold').trim(),
+      coral: cs.getPropertyValue('--coral').trim(), grid: night ? 'rgba(240,244,250,0.08)' : 'rgba(31,58,43,0.09)'
+    };
+  };
+
+  function cvSetup(id) {
+    const c = document.getElementById(id); if (!c) return null;
+    const r = c.getBoundingClientRect(), w = Math.max(240, Math.round(r.width)), h = Math.max(150, Math.round(r.height)), dpr = Math.min(devicePixelRatio || 1, 2);
+    if (c.width !== w * dpr || c.height !== h * dpr) { c.width = w * dpr; c.height = h * dpr; }
+    const ctx = c.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h);
+    return { c, ctx, w, h };
+  }
+
+  // 1. HISTOGRAM SHAPE & BIN WIDTH
+  window.HS = (function () {
+    let bins = 8;
+    const data = (function () {
+      let s = 20261227;
+      const rnd = () => { s = (s * 1664525 + 1013904223) % 4294967296; return s / 4294967296; };
+      const norm = () => Math.sqrt(-2 * Math.log(Math.max(1e-7, rnd()))) * Math.cos(2 * Math.PI * rnd());
+      const out = [];
+      for (let i = 0; i < 120; i++) {
+        const main = rnd() < 0.80;
+        const v = main ? 58 + 7 * norm() : 82 + 4.5 * norm();
+        out.push(Math.min(97, Math.max(35, v)));
+      }
+      return out.sort((a, b) => a - b);
+    })();
+    function shapeOf(counts) {
+      const n = counts.length, max = Math.max(...counts), avg = counts.reduce((a, b) => a + b, 0) / n;
+      if (n <= 3) return { name: 'Flat', why: 'with so few bins everything lands in one or two blocks, so the shape disappears' };
+      if (max <= avg * 1.25) return { name: 'Flat', why: 'every bin is almost as tall as the next, so it reads as uniform' };
+      const peaks = [];
+      for (let i = 0; i < n; i++) {
+        const l = i === 0 ? -1 : counts[i - 1], r = i === n - 1 ? -1 : counts[i + 1];
+        if (counts[i] >= max * 0.85 && counts[i] >= l && counts[i] >= r) peaks.push(i);
+      }
+      const distinct = peaks.filter((p, i) => i === 0 || p - peaks[i - 1] > 1);
+      if (distinct.length >= 2) return { name: 'Two peaks', why: 'two separated humps, so the data is really two groups' };
+      const peak = counts.indexOf(max);
+      const pos = peak / Math.max(1, n - 1);
+      if (pos <= 0.4) return { name: 'Skewed right', why: 'the tall bars sit left and a long thin tail runs right' };
+      if (pos >= 0.6) return { name: 'Skewed left', why: 'the tall bars sit right and a long thin tail runs left' };
+      return { name: 'Bell shaped', why: 'one central hump with both sides falling away' };
+    }
+    function render() {
+      const lo = 35, hi = 100, counts = new Array(bins).fill(0);
+      data.forEach(v => { let i = Math.floor((v - lo) / (hi - lo) * bins); i = Math.max(0, Math.min(bins - 1, i)); counts[i]++; });
+      const sh = shapeOf(counts), p = pal();
+      document.getElementById('hs-bins').textContent = bins;
+      document.getElementById('hs-bv').textContent = bins;
+      document.getElementById('hs-shape').textContent = sh.name;
+      document.getElementById('hs-peak').textContent = Math.max(...counts);
+      document.getElementById('hs-badge').textContent = sh.name;
+      document.getElementById('hs-badge').style.color = sh.name === 'Two peaks' ? p.coral : sh.name === 'Flat' ? p.gold : p.green;
+      document.getElementById('hs-note').textContent = 'At ' + bins + ' bin' + (bins > 1 ? 's' : '') + ': ' + sh.name.toLowerCase() + ' · ' + sh.why + '.';
+      const s = cvSetup('hs-cv'); if (!s) return;
+      const { ctx, w, h } = s, pad = { l: 24, r: 12, t: 12, b: 22 }, pw = w - pad.l - pad.r, ph = h - pad.t - pad.b;
+      const max = Math.max(...counts, 1), bw = pw / bins;
+      ctx.strokeStyle = p.grid; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(pad.l, h - pad.b); ctx.lineTo(w - pad.r, h - pad.b); ctx.stroke();
+      counts.forEach((c, i) => {
+        const bh = (c / max) * ph * 0.92, x = pad.l + i * bw + Math.min(2, bw * 0.08);
+        ctx.fillStyle = i === counts.indexOf(max) ? p.green : p.gold;
+        ctx.globalAlpha = i === counts.indexOf(max) ? 0.95 : 0.55;
+        ctx.fillRect(x, pad.t + ph - bh, Math.max(2, bw - Math.min(4, bw * 0.16)), bh);
+        ctx.globalAlpha = 1;
+      });
+      ctx.fillStyle = p.sub; ctx.font = '9px "JetBrains Mono",monospace'; ctx.textAlign = 'center';
+      [35, 50, 65, 80, 95].forEach(v => {
+        const x = pad.l + (v - lo) / (hi - lo) * pw;
+        ctx.fillText(String(v), Math.min(w - pad.r - 6, Math.max(pad.l + 6, x)), h - 6);
+      });
+      ctx.textAlign = 'left'; ctx.fillText('count', 2, pad.t + 6);
+    }
+    document.getElementById('hs-range').addEventListener('input', e => { bins = +e.target.value; render(); });
+    return { render, set(v) { bins = v; document.getElementById('hs-range').value = v; render(); } };
+  })();
+
+  // 2. NORMAL CURVE & Z-SCORES
+  window.ZC = (function () {
+    const MU = 70, SD = 10;
+    let score = 70;
+    const erf = x => {
+      const t = 1 / (1 + 0.3275911 * Math.abs(x));
+      const y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-x * x);
+      return x >= 0 ? y : -y;
+    };
+    const cdf = z => 0.5 * (1 + erf(z / Math.SQRT2));
+    const pdf = z => Math.exp(-0.5 * z * z) / Math.sqrt(2 * Math.PI);
+    function render() {
+      const p = pal(), z = (score - MU) / SD, pct = cdf(z) * 100;
+      document.getElementById('zc-z').textContent = (z >= 0 ? '+' : '−') + Math.abs(z).toFixed(2);
+      document.getElementById('zc-pct').textContent = pct.toFixed(1);
+      document.getElementById('zc-tail').textContent = (2 * (1 - cdf(2)) * 100).toFixed(1) + '%';
+      document.getElementById('zc-sv').textContent = score;
+      document.getElementById('zc-note').textContent =
+        score >= 86.4 ? 'This score is inside the top 5% (top 5% starts at 86.4 marks).'
+          : 'Top 5% starts at 86.4 marks, which is ' + (86.4 - score).toFixed(1) + ' marks above this score.';
+      const s = cvSetup('zc-cv'); if (!s) return;
+      const { ctx, w, h } = s, pad = { l: 10, r: 10, t: 14, b: 26 }, pw = w - pad.l - pad.r, ph = h - pad.t - pad.b;
+      const zMin = -3.4, zMax = 3.4, X = zz => pad.l + (zz - zMin) / (zMax - zMin) * pw, Y = v => pad.t + ph - v * ph * 0.86;
+      const curve = zz => pdf(zz) / pdf(0);
+      const shade = (from, to, col, alpha) => {
+        ctx.save(); ctx.globalAlpha = alpha; ctx.fillStyle = col;
+        ctx.beginPath(); ctx.moveTo(X(from), Y(0));
+        for (let zz = from; zz <= to; zz += 0.02) ctx.lineTo(X(zz), Y(curve(zz)));
+        ctx.lineTo(X(to), Y(0)); ctx.closePath(); ctx.fill(); ctx.restore();
+      };
+      shade(-3.4, -2, p.coral, 0.22); shade(2, 3.4, p.coral, 0.22);
+      shade(-2, -1, p.gold, 0.16); shade(1, 2, p.gold, 0.16);
+      ctx.strokeStyle = p.axis; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(pad.l, Y(0)); ctx.lineTo(w - pad.r, Y(0)); ctx.stroke();
+      ctx.strokeStyle = p.green; ctx.lineWidth = 2.2; ctx.beginPath();
+      for (let zz = zMin; zz <= zMax; zz += 0.02) { const x = X(zz), y = Y(curve(zz)); zz === zMin ? ctx.moveTo(x, y) : ctx.lineTo(x, y); }
+      ctx.stroke();
+      [-2, -1, 0, 1, 2].forEach(t => {
+        ctx.save(); ctx.setLineDash([2, 3]); ctx.strokeStyle = p.grid; ctx.beginPath();
+        ctx.moveTo(X(t), pad.t); ctx.lineTo(X(t), Y(0)); ctx.stroke(); ctx.restore();
+        ctx.fillStyle = p.sub; ctx.font = '9px "JetBrains Mono",monospace'; ctx.textAlign = 'center';
+        ctx.fillText(t === 0 ? 'μ' : (t > 0 ? '+' : '') + t + 'σ', X(t), h - 14);
+      });
+      const xs = X(z);
+      ctx.strokeStyle = p.green; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(xs, Y(curve(z))); ctx.lineTo(xs, Y(0)); ctx.stroke();
+      ctx.fillStyle = p.green; ctx.beginPath(); ctx.arc(xs, Y(curve(z)), 4.5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = p.text; ctx.font = '600 10px "JetBrains Mono",monospace';
+      const lbl = score + ' marks', toRight = xs < w * 0.62;
+      ctx.textAlign = toRight ? 'left' : 'right';
+      ctx.fillText(lbl, toRight ? xs + 6 : xs - 6, Math.max(20, Y(curve(z)) - 8));
+      ctx.textAlign = 'left'; ctx.fillStyle = p.sub; ctx.font = '9px "JetBrains Mono",monospace';
+      ctx.fillText((2 * (1 - cdf(2)) * 100).toFixed(1) + '% beyond ±2σ', pad.l + 2, pad.t + 8);
+    }
+    document.getElementById('zc-range').addEventListener('input', e => { score = +e.target.value; render(); });
+    return { render };
+  })();
+
+  // 3. PERCENTILE RANK
+  window.PR = (function () {
+    const ATT = [96, 94, 92, 91, 90, 89, 88, 87, 86, 85, 84, 83, 82, 81, 80, 79, 78, 77, 76, 75, 74, 73, 72, 71, 70, 69, 68, 66, 65, 63, 61, 59, 57, 55, 52, 49, 46, 43, 39, 34];
+    let score = 75, dragging = false;
+    const below = () => ATT.filter(v => v < score).length;
+    const equal = () => ATT.filter(v => v === score).length;
+    function quant(s, q) { const p = (s.length - 1) * q, lo = Math.floor(p), hi = Math.ceil(p); return s[lo] + (s[hi] - s[lo]) * (p - lo); }
+    const ord = n => { const s = ['th', 'st', 'nd', 'rd'], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); };
+    function render() {
+      const p = pal(), n = ATT.length, b = below(), e = equal(), a = n - b - e;
+      const pct = (b + 0.5 * e) / n * 100;
+      const q75 = quant([...ATT].sort((x, y) => x - y), 0.75);
+      document.getElementById('pr-pct').textContent = ord(Math.round(pct));
+      document.getElementById('pr-above').textContent = a;
+      document.getElementById('pr-below').textContent = b;
+      document.getElementById('pr-sv').textContent = score;
+      document.getElementById('pr-note').textContent =
+        'The 75% line falls at ' + q75.toFixed(1) + '% attendance; ' + ATT.filter(v => v >= q75).length + ' of ' + n + ' students sit at or above it.';
+      const s = cvSetup('pr-cv'); if (!s) return;
+      const { ctx, w, h } = s, pad = { l: 12, r: 12, t: 16, b: 30 }, pw = w - pad.l - pad.r, ph = h - pad.t - pad.b;
+      const lo = 30, hi = 100, X = v => pad.l + (Math.min(hi, Math.max(lo, v)) - lo) / (hi - lo) * pw;
+      const axisY = pad.t + ph;
+      ctx.strokeStyle = p.axis; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(pad.l, axisY); ctx.lineTo(w - pad.r, axisY); ctx.stroke();
+      ctx.fillStyle = p.sub; ctx.font = '9px "JetBrains Mono",monospace'; ctx.textAlign = 'center';
+      for (let v = 30; v <= 100; v += 10) ctx.fillText(String(v), X(v), axisY + 14);
+      // students, stacked when close
+      const groups = new Map();
+      ATT.forEach(v => { const k = Math.round(v); if (!groups.has(k)) groups.set(k, []); groups.get(k).push(v); });
+      ATT.forEach(v => {
+        const stack = groups.get(Math.round(v)).indexOf(v);
+        ctx.beginPath(); ctx.arc(X(v), axisY - 8 - stack * 9, 4.2, 0, Math.PI * 2);
+        ctx.fillStyle = v < score ? p.gold : p.sub;
+        ctx.globalAlpha = v < score ? 0.9 : 0.55; ctx.fill(); ctx.globalAlpha = 1;
+      });
+      // 75th percentile line
+      ctx.save(); ctx.setLineDash([4, 4]); ctx.strokeStyle = p.coral; ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.moveTo(X(q75), pad.t); ctx.lineTo(X(q75), axisY); ctx.stroke(); ctx.restore();
+      ctx.fillStyle = p.coral; ctx.font = '600 9.5px "JetBrains Mono",monospace'; ctx.textAlign = 'right';
+      ctx.fillText('75% line ' + q75.toFixed(1), Math.min(w - pad.r, X(q75) - 4), pad.t + 2);
+      // your score
+      ctx.strokeStyle = p.green; ctx.lineWidth = 2.2;
+      ctx.beginPath(); ctx.moveTo(X(score), pad.t + 8); ctx.lineTo(X(score), axisY); ctx.stroke();
+      ctx.fillStyle = p.green; ctx.beginPath(); ctx.arc(X(score), pad.t + 8, 4.5, 0, Math.PI * 2); ctx.fill();
+      ctx.font = '600 9.5px "JetBrains Mono",monospace';
+      const youRight = X(score) > X(q75);
+      ctx.textAlign = youRight ? 'right' : 'left';
+      ctx.fillText('you ' + score + '%', youRight ? X(score) - 6 : Math.min(w - pad.r - 40, X(score) + 6), pad.t + 26);
+      ctx.textAlign = 'left'; ctx.fillStyle = p.sub; ctx.font = '9px "JetBrains Mono",monospace';
+      ctx.fillText('drag the strip', pad.l, 11);
+    }
+    function setFromX(clientX) {
+      const c = document.getElementById('pr-cv'), r = c.getBoundingClientRect();
+      score = Math.round(Math.min(100, Math.max(40, 30 + (clientX - r.left - 12) / (r.width - 24) * 70)));
+      document.getElementById('pr-range').value = score;
+      render();
+    }
+    document.getElementById('pr-range').addEventListener('input', e => { score = +e.target.value; render(); });
+    const cv = document.getElementById('pr-cv');
+    cv.addEventListener('pointerdown', e => { dragging = true; cv.setPointerCapture(e.pointerId); setFromX(e.clientX); });
+    cv.addEventListener('pointermove', e => { if (dragging) setFromX(e.clientX); });
+    const end = () => { dragging = false; };
+    cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
+    return { render };
+  })();
+
+  // 4. PARETO 80/20 & GINI CONCENTRATION
+  window.PA = (function () {
+    let alpha = 1.15;
+    function render() {
+      const n = 20, wts = Array.from({ length: n }, (_, i) => Math.pow(i + 1, -alpha));
+      const sum = wts.reduce((a, b) => a + b, 0), shares = wts.map(w => w / sum);
+      let cum = 0, cut = n; const cums = shares.map((s, i) => { cum += s; if (cum >= 0.8 && cut === n) cut = i + 1; return cum; });
+      const top20 = shares.slice(0, 4).reduce((a, b) => a + b, 0) * 100;
+      const asc = [...shares].sort((a, b) => a - b);
+      const gini = (2 * asc.reduce((s, v, i) => s + (i + 1) * v, 0)) / (n * asc.reduce((a, b) => a + b, 0)) - (n + 1) / n;
+
+      document.getElementById('pa-av').textContent = alpha.toFixed(2);
+      document.getElementById('pa-cut').textContent = `${cut} / ${n}`;
+      document.getElementById('pa-top').textContent = top20.toFixed(1) + '%';
+      document.getElementById('pa-gini').textContent = Math.max(0, gini).toFixed(2);
+
+      const s = cvSetup('pa-cv'); if (!s) return;
+      const { ctx, w, h } = s, p = pal(), pad = { l: 26, r: 12, t: 14, b: 20 }, pw = w - 38, ph = h - 34, bw = pw / n;
+      const maxS = Math.max(...shares, 0.15);
+      // 80% Pareto threshold line
+      const y80 = pad.t + 0.2 * ph;
+      ctx.save(); ctx.setLineDash([4, 4]); ctx.strokeStyle = p.coral; ctx.beginPath(); ctx.moveTo(pad.l, y80); ctx.lineTo(w - pad.r, y80); ctx.stroke(); ctx.restore();
+      // Bars
+      shares.forEach((sh, i) => {
+        const bh = (sh / maxS) * ph * 0.85, x = pad.l + i * bw + 1.5;
+        ctx.fillStyle = i < cut ? p.green : p.grid;
+        ctx.fillRect(x, pad.t + ph - bh, Math.max(2, bw - 3), bh);
+      });
+      // Cumulative line
+      ctx.strokeStyle = p.gold; ctx.lineWidth = 2.2; ctx.beginPath();
+      cums.forEach((c, i) => { const x = pad.l + (i + 0.5) * bw, y = pad.t + (1 - c) * ph; i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); });
+      ctx.stroke();
+      ctx.fillStyle = p.sub; ctx.font = '9px "JetBrains Mono",monospace'; ctx.fillText('80%', 4, y80 + 3);
+    }
+    document.getElementById('pa-a').addEventListener('input', e => { alpha = +e.target.value; render(); });
+    return {
+      set(v, btn) {
+        alpha = v; document.getElementById('pa-a').value = v;
+        document.querySelectorAll('#pa-chips .lab-chip').forEach(b => b.setAttribute('aria-pressed', 'false'));
+        if (btn) btn.setAttribute('aria-pressed', 'true'); render();
+      },
+      render
+    };
+  })();
+
+  window.toggleLabTheme = function () {
+    const cur = document.documentElement.getAttribute('data-theme') || 'day';
+    document.documentElement.setAttribute('data-theme', cur === 'day' ? 'night' : 'day');
+    redraw();
+  };
+  function redraw() { HS.render(); ZC.render(); PR.render(); PA.render(); }
+  redraw();
+  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(redraw, 100); });
+})();
+</script>
+</body>
+</html>
