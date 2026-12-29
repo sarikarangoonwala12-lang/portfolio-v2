@@ -1,0 +1,2127 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" data-theme="day" lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Pratham Rangoonwala — Data Science & Analytics Portfolio. Integrated MSc IT student in Surat, India building ML pipelines, statistical models, and interactive Streamlit apps." />
+  <title>Pratham Rangoonwala — Data Science Portfolio</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232F5233'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23E5B869'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,300;1,9..144,400&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <style>
+    :root {
+      --bg-main:#091326; --bg-alt:#0d1a30; --bg-header:rgba(14,27,42,0.92); --bg-nav:rgba(19,34,50,0.9);
+      --card-bg:#0c191c; --card-inner:#071114; --sec-a-bg:#091326; --sec-b-bg:#0d1a30;
+      --card-a-bg:#0b171a; --card-b-bg:#0c191c; --text-main:#F0F4FA; --text-sub:#A6B8C7;
+      --border-color:rgba(52,211,153,0.2); --accent-green:#92C0A5; --accent-gold:#E5B869;
+      --accent-coral:#E07A5F; --accent-sky:#38BDF8; --handwritten-accent:#E5B869; --name-line2:#E5B869;
+      --hero-bg:linear-gradient(180deg,#091326 0%,#15263B 48%,#3C5773 85%,#1D373B 100%);
+      --badge-bg:rgba(19,34,50,0.85); --badge-border:rgba(240,244,250,0.12); --badge-text:#92C0A5;
+      --btn-primary-bg:#92C0A5; --btn-primary-text:#091326;
+      --btn-secondary-bg:rgba(19,34,50,0.9); --btn-secondary-text:#F0F4FA; --btn-secondary-border:rgba(240,244,250,0.14);
+      --chip-bg:#0b171a; --chip-border:rgba(52,211,153,0.2); --chip-hover:#11282d;
+      --kpi-bg:#08151c; --kpi-border:rgba(52,211,153,0.16);
+      --landscape-bg:#08121E; --landscape-hill:#0E1E26; --landscape-pine:#07151C;
+      --landscape-cabin:#0B1B22; --landscape-window:#E5B869; --landscape-text:#92C0A5; --footer-bg:#070f1d;
+    }
+    html[data-theme="day"] {
+      --bg-main:#FAF7F0; --bg-alt:#F2ECE1; --bg-header:rgba(250,247,240,0.94); --bg-nav:#E8DFD3;
+      --card-bg:#EFE8DC; --card-inner:#FAF7F0; --sec-a-bg:#FAF7F0; --sec-b-bg:#F2ECE1;
+      --card-a-bg:#EFE8DC; --card-b-bg:#FAF7F0; --text-main:#1F3A2B; --text-sub:#3E5246;
+      --border-color:#D6CBB8; --accent-green:#2F5233; --accent-gold:#9A6A12;
+      --accent-coral:#B84A39; --accent-sky:#1E5D6A; --handwritten-accent:#B5791A; --name-line2:#9A6A12;
+      --hero-bg:linear-gradient(180deg,#DCEBF5 0%,#EBF2F0 50%,#FAF7F0 100%);
+      --badge-bg:rgba(255,255,255,0.88); --badge-border:#CFC6B0; --badge-text:#2F5233;
+      --btn-primary-bg:#2F5233; --btn-primary-text:#FAF6EE;
+      --btn-secondary-bg:#FFFFFF; --btn-secondary-text:#2F5233; --btn-secondary-border:#CFC6B0;
+      --chip-bg:#FAF7F0; --chip-border:#DCD0BD; --chip-hover:#EFE8DC;
+      --kpi-bg:#FAF7F0; --kpi-border:#DCD0BD;
+      --landscape-bg:#EAE3D2; --landscape-hill:#D3CAB2; --landscape-pine:#3B5A42;
+      --landscape-cabin:#4D4133; --landscape-window:#F2B84B; --landscape-text:#2F5233; --footer-bg:#EAE2D3;
+    }
+    html { scroll-behavior:smooth; }
+    html, body {
+      margin:0; padding:0; overflow-x:clip; font-family:'Plus Jakarta Sans',sans-serif;
+      background-color:var(--bg-main); color:var(--text-main);
+      transition:background-color .3s ease, color .3s ease;
+    }
+    ::selection { background-color:rgba(229,184,105,0.35); color:inherit; }
+    *:focus-visible { outline:2px solid var(--accent-gold); outline-offset:2px; }
+    .sec-color-a { background-color:var(--sec-a-bg); }
+    .sec-color-b { background-color:var(--sec-b-bg); }
+    .card-in-sec-a { background-color:var(--card-a-bg); border-color:var(--border-color); }
+    .card-in-sec-b { background-color:var(--card-b-bg); border-color:var(--border-color); }
+    .theme-header { background-color:var(--bg-header); border-color:var(--border-color); }
+    .theme-card { background-color:var(--card-bg); border-color:var(--border-color); }
+    .theme-inner { background-color:var(--card-inner); border-color:var(--border-color); }
+    .theme-text-sub { color:var(--text-sub); }
+    .theme-handwritten { color:var(--handwritten-accent); }
+    .theme-gold { color:var(--accent-gold); }
+    .theme-green { color:var(--accent-green); }
+    .theme-chip {
+      background-color:var(--chip-bg); border-color:var(--chip-border); color:var(--text-main);
+      transition:transform 260ms cubic-bezier(0.16,1,0.3,1), background-color 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
+    }
+    .theme-chip:hover {
+      background-color:var(--chip-hover); border-color:var(--accent-green);
+      transform:translateY(-2px); box-shadow:0 6px 16px -4px rgba(0,0,0,0.12);
+    }
+
+    nav.theme-nav { background-color:var(--bg-nav); border:1px solid var(--border-color); box-shadow:0 1px 4px rgba(0,0,0,0.06); }
+    html[data-theme="night"] nav.theme-nav { box-shadow:0 2px 10px rgba(0,0,0,0.45); }
+    nav.theme-nav a { transition:all 180ms ease; text-decoration:none; display:inline-flex; align-items:center; justify-content:center; line-height:1; }
+    html[data-theme="day"] nav.theme-nav a.active { background-color:#2E5339; color:#FAF6EE; border:1px solid #23442C; font-weight:600; box-shadow:0 2px 6px rgba(46,83,57,0.25); }
+    html[data-theme="day"] nav.theme-nav a:not(.active) { color:#4A564E; }
+    html[data-theme="day"] nav.theme-nav a:not(.active):hover { background-color:rgba(194,142,58,0.14); color:#201B16; }
+    html[data-theme="night"] nav.theme-nav a.active { background-color:rgba(146,192,165,0.2); color:#92C0A5; border:1px solid rgba(146,192,165,0.45); font-weight:600; }
+    html[data-theme="night"] nav.theme-nav a:not(.active) { color:#A6B8C7; }
+    html[data-theme="night"] nav.theme-nav a:not(.active):hover { background-color:rgba(229,178,93,0.12); color:#E5B25D; }
+
+    #theme-btn {
+      position:relative; width:68px; height:34px; border-radius:9999px; padding:3px;
+      display:inline-flex; align-items:center; justify-content:space-between;
+      background-color:#E2D7C8; border:1.5px solid rgba(195,183,168,0.75);
+      box-shadow:inset 0 1px 3px rgba(0,0,0,0.08); cursor:pointer;
+      transition:background-color .3s ease, border-color .3s ease;
+    }
+    html[data-theme="night"] #theme-btn { background-color:#071518; border-color:#1a5640; box-shadow:inset 0 2px 4px rgba(0,0,0,0.5); }
+    #track-sun-slot, #track-moon-slot {
+      width:26px; height:26px; display:flex; align-items:center; justify-content:center;
+      z-index:1; pointer-events:none; transition:opacity .25s ease;
+    }
+    #track-sun-slot { opacity:0; color:#F59E0B; }
+    #track-moon-slot { opacity:1; color:#D99B43; }
+    html[data-theme="night"] #track-sun-slot { opacity:1; }
+    html[data-theme="night"] #track-moon-slot { opacity:0; }
+    #theme-knob {
+      position:absolute; top:2.5px; left:2.5px; width:26px; height:26px; border-radius:9999px;
+      background-color:#FFF; border:1px solid rgba(0,0,0,0.06); box-shadow:0 2px 6px rgba(0,0,0,0.16);
+      display:flex; align-items:center; justify-content:center; z-index:2; transform:translateX(0px);
+      transition:transform .38s cubic-bezier(0.4,0,0.2,1), background-color .32s ease, border-color .32s ease, box-shadow .32s ease;
+    }
+    #knob-sun { display:block; color:#8C6227; }
+    #knob-moon { display:none; color:#F59E0B; }
+    html[data-theme="night"] #theme-knob {
+      transform:translateX(34px); background-color:#0f382a; border:1.5px solid #287455;
+      box-shadow:0 0 10px rgba(40,116,85,0.45), 0 2px 6px rgba(0,0,0,0.5);
+    }
+    html[data-theme="night"] #knob-sun { display:none; }
+    html[data-theme="night"] #knob-moon { display:block; }
+
+    @keyframes twinkle { 0%,100%{opacity:.25;transform:scale(.9)} 50%{opacity:1;transform:scale(1.25)} }
+    @keyframes float-firefly { 0%,100%{transform:translate(0,0);opacity:.3} 50%{transform:translate(14px,-22px);opacity:.9} }
+    @keyframes slow-spin { from{transform:rotate(0)} to{transform:rotate(360deg)} }
+    @keyframes cloud-drift { 0%,100%{transform:translateX(0)} 50%{transform:translateX(18px)} }
+    .star-1 { animation:twinkle 3s ease-in-out infinite; }
+    .star-2 { animation:twinkle 4.5s ease-in-out infinite 1.2s; }
+    .star-3 { animation:twinkle 3.8s ease-in-out infinite 2s; }
+    .firefly { animation:float-firefly 6s ease-in-out infinite; }
+    .sun-rays-spin { animation:slow-spin 42s linear infinite; }
+    .cloud-drift-slow { animation:cloud-drift 18s ease-in-out infinite; }
+    .cloud-drift-mid { animation:cloud-drift 14s ease-in-out infinite reverse; }
+    .cloud-drift-fast { animation:cloud-drift 11s ease-in-out infinite 1.5s; }
+    html[data-theme="night"] #day-clouds-layer, html[data-theme="night"] #celestial-sun { display:none !important; }
+    html[data-theme="night"] #celestial-moon, html[data-theme="night"] #moon-glow { display:block !important; }
+    html[data-theme="day"] #celestial-moon, html[data-theme="day"] #moon-glow { display:none !important; }
+
+    .terminal-container { background-color:#12202C; border:1px solid #233547; color:#E2E8F0; }
+    .terminal-header { background-color:#152737; border-color:#233547; color:#94A3B8; }
+    .terminal-toolbar { background-color:#0D1822; border-color:#233547; color:#94A3B8; }
+    .terminal-chip-btn { background-color:rgba(30,41,59,0.8); border:1px solid #334155; color:#94A3B8; }
+    .terminal-chip-btn:hover { background-color:#1E3A32; color:#F8FAFC; border-color:#34D399; }
+    .terminal-prompt { color:#34D399; }
+    .terminal-output-text { color:#E2E8F0; }
+    .terminal-muted { color:#94A3B8; }
+    .terminal-gold { color:#F6C467; }
+    .terminal-cursor { background-color:#34D399; }
+
+    html[data-theme="day"] #projects .project-header-badge, html[data-theme="day"] #project-brief-view .project-header-badge { background-color:#e5efe8; color:#1b4931; border:1px solid #b7d6c4; }
+    html[data-theme="night"] #projects .project-header-badge, html[data-theme="night"] #project-brief-view .project-header-badge { background-color:rgba(18,48,38,0.95); color:#5eead4; border:1px solid rgba(45,212,191,0.35); }
+    html[data-theme="day"] #projects .project-tech-pill { background-color:#FAF7F0; color:#36443A; border:1px solid #DCD0BD; }
+    html[data-theme="night"] #projects .project-tech-pill { background-color:#112830; color:#b8d0d9; border:1px solid rgba(52,211,153,0.16); }
+    html[data-theme="night"] #projects .project-btn-live, html[data-theme="night"] #projects .project-gh-btn { background-color:#151E2B; color:#fff; border:1px solid #46516A; }
+    html[data-theme="night"] #projects .project-btn-live:hover, html[data-theme="night"] #projects .project-gh-btn:hover { background-color:#1E2B3D; border-color:#5d6c8b; }
+    html[data-theme="day"] #projects .project-btn-live { background-color:#1C4830; color:#fff; }
+    html[data-theme="day"] #projects .project-gh-btn { background-color:#FFF; color:#1E2E23; border:1px solid #DCD3C1; }
+    @keyframes project-spotlight { 0%{box-shadow:0 0 0 0 rgba(229,184,105,0.7)} 50%{box-shadow:0 0 0 8px rgba(229,184,105,0.15)} 100%{box-shadow:0 0 0 0 rgba(229,184,105,0)} }
+    .project-spotlight { animation:project-spotlight 1.4s ease-out; }
+
+    #lab .lab-canvas-wrap { position:relative; width:100%; border-radius:12px; border:1px solid var(--border-color); background-color:var(--card-inner); overflow:hidden; }
+    #lab canvas.lab-canvas { display:block; width:100%; height:210px; cursor:crosshair; touch-action:none; }
+    #lab canvas.lab-canvas-drag { cursor:grab; }
+    #lab canvas.lab-canvas-drag:active { cursor:grabbing; }
+    #lab .lab-metrics-strip { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; margin-bottom:10px; }
+    #lab .lab-metric-box { padding:7px 8px; border-radius:9px; border:1px solid var(--border-color); background:var(--card-inner); min-width:0; }
+    #lab .lab-metric-k { display:block; font-family:'JetBrains Mono',monospace; font-size:9px; text-transform:uppercase; letter-spacing:.04em; color:var(--text-sub); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    #lab .lab-metric-v { display:block; font-family:'JetBrains Mono',monospace; font-size:14px; font-weight:700; font-variant-numeric:tabular-nums; color:var(--text-main); margin-top:2px; }
+    #lab .lab-cm-grid { display:grid; grid-template-columns:18px repeat(2,minmax(0,1fr)); grid-template-rows:auto repeat(2,minmax(0,1fr)); gap:5px; align-items:center; }
+    #lab .lab-cm-axis { font-family:'JetBrains Mono',monospace; font-size:8.5px; text-transform:uppercase; letter-spacing:.05em; color:var(--text-sub); text-align:center; }
+    #lab .lab-cm-cell { border-radius:9px; padding:10px 8px; border:1px solid var(--border-color); text-align:center; transition:background-color .2s ease; }
+    #lab .lab-cm-num { font-family:'JetBrains Mono',monospace; font-size:16px; font-weight:700; line-height:1.1; font-variant-numeric:tabular-nums; }
+    #lab .lab-cm-tag { font-family:'JetBrains Mono',monospace; font-size:9px; opacity:.85; margin-top:2px; }
+    #lab .lab-row { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:8px; margin-bottom:2px; }
+    #lab .lab-label { font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--text-sub); }
+    #lab .lab-val { font-family:'JetBrains Mono',monospace; font-size:11px; font-weight:700; color:var(--text-main); font-variant-numeric:tabular-nums; }
+    #lab .lab-range { width:100%; height:20px; margin:0; cursor:pointer; accent-color:var(--accent-green); background:transparent; }
+    #lab .lab-chips { display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; }
+    #lab .lab-chip {
+      font-family:'JetBrains Mono',monospace; font-size:10px; line-height:1; padding:6px 10px; border-radius:999px;
+      border:1px solid var(--chip-border); background:var(--card-bg); color:var(--text-main); cursor:pointer;
+      transition:all .18s ease; display:inline-flex; align-items:center; gap:5px; min-height:28px;
+    }
+    #lab .lab-chip:hover { background:var(--chip-hover); border-color:var(--accent-green); }
+    #lab .lab-chip[aria-pressed="true"] { background:var(--accent-green); border-color:var(--accent-green); color:var(--btn-primary-text); font-weight:700; }
+    #lab .lab-badge-status { font-family:'JetBrains Mono',monospace; font-size:10px; font-weight:600; padding:3px 8px; border-radius:999px; border:1px solid var(--border-color); }
+    #lab .lab-elbow-svg { width:100%; height:62px; display:block; }
+    @media (max-width:639px) { #lab .lab-metrics-strip { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+    @media (prefers-reduced-motion:reduce) { .star-1,.star-2,.star-3,.firefly,.sun-rays-spin,.cloud-drift-slow,.cloud-drift-mid,.cloud-drift-fast { animation:none !important; } }
+  <style id="projects-theme-css">
+    html[data-theme="night"] #projects, body.theme-night #projects { background-color: #07121e !important; }
+    html[data-theme="night"] #project-churn, html[data-theme="night"] #project-flight, html[data-theme="night"] #project-nassau, html[data-theme="night"] #project-coffee, body.theme-night #project-churn, body.theme-night #project-flight, body.theme-night #project-nassau, body.theme-night #project-coffee { background-color: #0d1e26 !important; border: 1px solid rgba(52, 211, 153, 0.2) !important; box-shadow: 0 10px 28px -4px rgba(0, 0, 0, 0.6) !important; color: #cbd5e1 !important; }
+    html[data-theme="night"] #projects h3 { color: #f1f5f9 !important; }
+    html[data-theme="night"] #projects p.leading-relaxed { color: #94a3b8 !important; }
+    html[data-theme="night"] #projects .font-['Caveat'] { color: #f6bc63 !important; }
+    html[data-theme="night"] #projects .project-mentor-label { color: #7dd3fc !important; opacity: 0.9; }
+    html[data-theme="night"] #projects .project-header-badge, html[data-theme="night"] #project-brief-view .project-header-badge { background-color: rgba(18, 48, 38, 0.95) !important; color: #5eead4 !important; border-color: rgba(45, 212, 191, 0.35) !important; }
+    html[data-theme="day"] #projects .project-header-badge, html[data-theme="day"] #project-brief-view .project-header-badge { background-color: #e5efe8 !important; color: #1b4931 !important; border: 1px solid #b7d6c4 !important; }
+    html[data-theme="day"] #projects .project-mentor-label { color: #43624e !important; }
+    html[data-theme="day"] #projects .font-['Caveat'] { color: var(--accent-gold) !important; }
+    html[data-theme="night"] #projects .grid.grid-cols-3, body.theme-night #projects .grid.grid-cols-3 { background-color: #08151c !important; border: 1px solid rgba(52, 211, 153, 0.15) !important; box-shadow: none !important; }
+    html[data-theme="night"] #projects .grid.grid-cols-3 p.font-mono { color: #7e9ca9 !important; }
+    html[data-theme="night"] #projects .grid.grid-cols-3 p.font-bold { color: #f8fafc !important; }
+    html[data-theme="night"] #projects .project-tech-pill, body.theme-night #projects .project-tech-pill { background-color: #112830 !important; color: #b8d0d9 !important; border: 1px solid rgba(52, 211, 153, 0.16) !important; }
+    html[data-theme="night"] #projects .project-card-footer, body.theme-night #projects .project-card-footer { border-top: 1px solid rgba(52, 211, 153, 0.16) !important; }
+    html[data-theme="night"] #projects .project-card-footer a[href^="http"]:first-child, body.theme-night #projects .project-card-footer a[href^="http"]:first-child { background-color: #151E2B !important; background-image: none !important; color: #ffffff !important; border: 1px solid #46516A !important; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25) !important; height: 40px !important; width: 120px !important; min-width: 120px !important; border-radius: 8px !important; transition: all 0.2s ease-in-out !important; }
+    html[data-theme="night"] #projects .project-card-footer a[href^="http"]:first-child:hover, body.theme-night #projects .project-card-footer a[href^="http"]:first-child:hover { background-color: #1E2B3D !important; border-color: #5d6c8b !important; color: #ffffff !important; box-shadow: 0 4px 12px rgba(21, 30, 43, 0.45) !important; }
+    html[data-theme="night"] #projects .project-card-footer a[href^="http"]:first-child span.material-symbols-outlined, body.theme-night #projects .project-card-footer a[href^="http"]:first-child span.material-symbols-outlined { color: #ffffff !important; opacity: 1 !important; font-size: 15px !important; }
+    html[data-theme="night"] #projects .project-gh-btn, body.theme-night #projects .project-gh-btn { background-color: #151E2B !important; color: #ffffff !important; border: 1px solid #46516A !important; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25) !important; height: 40px !important; width: 120px !important; min-width: 120px !important; border-radius: 8px !important; transition: all 0.2s ease-in-out !important; }
+    html[data-theme="night"] #projects .project-gh-btn:hover, body.theme-night #projects .project-gh-btn:hover { background-color: #1E2B3D !important; border-color: #5d6c8b !important; color: #ffffff !important; box-shadow: 0 4px 12px rgba(21, 30, 43, 0.45) !important; }
+    html[data-theme="night"] #projects .project-gh-btn svg, body.theme-night #projects .project-gh-btn svg { color: #ffffff !important; opacity: 1 !important; }
+    html[data-theme="night"] #projects .project-brief-btn { color: #5eead4 !important; }
+    html[data-theme="night"] #project-brief-view .card-in-sec-a { background-color: #0d1e26 !important; border: 1px solid rgba(52, 211, 153, 0.22) !important; color: #f1f5f9 !important; }
+    html[data-theme="night"] #project-brief-view .theme-inner { background-color: #08151c !important; border-color: rgba(52, 211, 153, 0.16) !important; }
+    html[data-theme="day"] #projects { background-color: #FAF7F0 !important; }
+    html[data-theme="day"] #projects .card-in-sec-a { background-color: #EFE8DC !important; border: 1px solid #D6CBB8 !important; box-shadow: 0 8px 24px -4px rgba(60, 50, 40, 0.08) !important; }
+    html[data-theme="day"] #projects .grid.grid-cols-3 { background-color: #FAF7F0 !important; border: 1px solid #DCD0BD !important; box-shadow: none !important; }
+    html[data-theme="day"] #projects .grid.grid-cols-3 p.font-mono { color: #5A6F62 !important; }
+    html[data-theme="day"] #projects .grid.grid-cols-3 p.font-bold { color: #1E3A2B !important; }
+    html[data-theme="day"] #projects .project-tech-pill { background-color: #FAF7F0 !important; border: 1px solid #DCD0BD !important; }
+    html[data-theme="day"] #experience a[href^="#project"] { background-color: #EFE8DC !important; border: 1px solid #D6CBB8 !important; }
+    html[data-theme="day"] #experience a[href^="#project"]:hover { background-color: #E5DEC8 !important; border-color: #2F5233 !important; }
+    html[data-theme="day"] #projects .kpi-val-green { color: #1C4830 !important; text-shadow: none !important; }
+    html[data-theme="day"] #projects .kpi-val-gold { color: #9A6A12 !important; text-shadow: none !important; }
+    html[data-theme="day"] #projects .kpi-val-teal { color: #1E5D6A !important; text-shadow: none !important; }
+    html[data-theme="day"] #projects .kpi-label { color: #5A6F62 !important; text-shadow: none !important; }
+    html[data-theme="night"] #projects .kpi-val-green, body.theme-night #projects .kpi-val-green { color: #34D399 !important; text-shadow: none !important; filter: none !important; }
+    html[data-theme="night"] #projects .kpi-val-gold, body.theme-night #projects .kpi-val-gold { color: #FBBF24 !important; text-shadow: none !important; filter: none !important; }
+    html[data-theme="night"] #projects .kpi-val-teal, body.theme-night #projects .kpi-val-teal { color: #38BDF8 !important; text-shadow: none !important; filter: none !important; }
+    html[data-theme="night"] #projects .kpi-label, body.theme-night #projects .kpi-label { color: #94A3B8 !important; text-shadow: none !important; filter: none !important; }
+  </style>
+  <style id="day-sky-project-label-override">html[data-theme="day"] #project-cards-grid .flex.flex-nowrap > span.whitespace-nowrap { color: #9A6A12 !important; }</style>
+  <style id="cp-charts-css">
+.cp-chart{--green:#2F5233;--gold:#855A0D;--subtle:#66705F;--muted:#4A5A50;--border:#DDD2BD;--mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;margin:1.4rem 0 1.6rem}
+html[data-theme="night"] .cp-chart{--green:#92C0A5;--gold:#E5B869;--subtle:#8FA3B5;--muted:#B3C3D1;--border:#1F3A40}
+.cp-chart{margin:1.4rem 0 1.6rem}
+.cp-chart svg{display:block;width:100%;height:auto;overflow:visible}
+.cp-chart figcaption{font:400 .66rem var(--mono);color:var(--subtle);margin-top:.35rem}
+.cp-chart text{font-family:var(--mono);font-size:10px;fill:var(--muted)}
+</style>
+  </style>
+<style id="restored-skills-section">
+/* ---------- 1. skills filters ---------- */
+#skill-filters { scroll-margin-top: 6rem; }
+.skill-filter {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1;
+  padding: 9px 14px;
+  border-radius: 9999px;
+  border: 1px solid var(--border-color);
+  background-color: transparent;
+  color: var(--text-sub);
+  cursor: pointer;
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease, transform 180ms ease;
+  min-height: 34px;
+}
+.skill-filter:hover { border-color: var(--accent-gold); color: var(--text-main); }
+.skill-filter.is-active {
+  font-weight: 600;
+  background-color: #2E5339;
+  border-color: #23442C;
+  color: #FAF6EE;
+  box-shadow: 0 2px 6px rgba(46, 83, 57, 0.25);
+}
+html[data-theme="night"] .skill-filter.is-active {
+  background-color: rgba(146, 192, 165, 0.2);
+  border-color: rgba(146, 192, 165, 0.45);
+  color: #92C0A5;
+  box-shadow: none;
+}
+
+/* chips hidden by a filter */
+#skills-grid .theme-chip.is-hidden { display: none !important; }
+/* the export centres the last row with col-start hacks; drop them while filtering */
+#skills-grid.is-filtered > .theme-chip,
+#skills-grid.is-filtered > a.theme-chip { grid-column: auto !important; }
+
+/* inspector note */
+#skill-inspector { transition: opacity 200ms ease; }
+#skill-inspector .skill-inspector-body { transition: border-color 220ms ease; }
+#skill-inspector.is-live { border-color: var(--accent-gold) !important; }
+#skill-inspector-name { letter-spacing: 0.08em; }
+
+@media (max-width: 640px) {
+  #skill-filters { gap: 6px; }
+  .skill-filter { font-size: 10px; padding: 8px 11px; }
+}
+
+</style>
+
+  <style id="prompt-refine">
+    /* Prompt 1 - visual hierarchy of the first screen.
+       One headline, one main button; everything else steps back. */
+    #home .hero-edition-pill { display: none; }
+    #home .hero-musings {
+      transform: none;
+      font-size: 1rem;
+      line-height: 1.4;
+      letter-spacing: .03em;
+      margin-bottom: .5rem;
+      opacity: .9;
+    }
+    #home .hero-title { margin-top: .25rem; margin-bottom: 1.35rem; }
+    #home .hero-cta-secondary {
+      color: var(--text-sub);
+      background: none;
+      border: 0;
+      padding: .6rem 0;
+      min-height: 44px;
+      text-decoration: none;
+    }
+    #home .hero-cta-secondary:hover { color: var(--accent-green); text-decoration: underline; text-underline-offset: 4px; }
+    #home .hero-cta-secondary .material-symbols-outlined { color: currentColor; }
+    #home .hero-facts { margin-top: 2.25rem; padding-top: .9rem; opacity: .8; }
+    #home .hero-facts .block { font-size: 12px; }
+  </style>
+
+  <style id="prompt-grid">
+    :root {
+      --grid-cols: 12;
+      --grid-gap: 24px;
+      --grid-margin: 72px;
+      --grid-max: 1296px;
+      --sp-1: 4px;
+      --sp-2: 8px;
+      --sp-3: 16px;
+      --sp-4: 24px;
+      --sp-5: 48px;
+      --sp-6: 96px;
+    }
+    @media (max-width: 767px) {
+      :root { --grid-cols: 4; --grid-gap: 20px; --grid-margin: 20px; }
+    }
+
+    header > div,
+    main > section > div:not(.absolute),
+    footer > div {
+      width: 100%;
+      max-width: min(var(--grid-max), calc(100% - (2 * var(--grid-margin))));
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: 0 !important;
+      padding-right: 0 !important;
+    }
+
+    main > section {
+      padding-left: 0 !important;
+      padding-right: 0 !important;
+      padding-top: var(--sp-6) !important;
+      padding-bottom: var(--sp-6) !important;
+    }
+    #home { padding-top: 0 !important; padding-bottom: 0 !important; }
+    @media (max-width: 767px) {
+      main > section { padding-top: var(--sp-5) !important; padding-bottom: var(--sp-5) !important; }
+    }
+
+    header > div, footer > div {
+      max-width: min(var(--grid-max), calc(100% - (2 * var(--grid-margin)))) !important;
+      margin-left: auto !important;
+      margin-right: auto !important;
+      padding-left: 0 !important;
+      padding-right: 0 !important;
+    }
+
+    main .max-w-6xl, main .max-w-5xl { max-width: none; }
+    main .max-w-2xl { max-width: 65ch; }
+
+    .grid-12 {
+      display: grid !important;
+      grid-template-columns: repeat(var(--grid-cols), minmax(0, 1fr));
+      column-gap: var(--grid-gap);
+      row-gap: var(--sp-3);
+    }
+    .grid-12 > * { grid-column: 1 / -1; }
+    .grid-12 > p { grid-column: 1 / span 7; max-width: 65ch; }
+    @media (max-width: 767px) {
+      .grid-12 > p { grid-column: 1 / -1; }
+    }
+
+    main p, main li { max-width: 65ch; }
+    #terminal p, #terminal li, #home .terminal-output-text p, .terminal-container p,
+    .landscape-caption span, footer p { max-width: none; }
+
+    #home .grid.lg\:grid-cols-12, #about .grid.lg\:grid-cols-12 { column-gap: var(--grid-gap) !important; }
+
+    .landscape-caption { line-height: 1.5; flex-wrap: wrap; row-gap: 2px; }
+    @media (max-width: 767px) { .landscape-caption { font-size: 10px; } }
+
+    #grid-overlay {
+      position: fixed; inset: 0; z-index: 9999; pointer-events: none; display: none;
+      width: 100%;
+      max-width: min(var(--grid-max), calc(100% - (2 * var(--grid-margin))));
+      margin-inline: auto;
+      grid-template-columns: repeat(var(--grid-cols), minmax(0, 1fr));
+      column-gap: var(--grid-gap);
+    }
+    #grid-overlay.on { display: grid; }
+    #grid-overlay > i { background: rgba(47,82,51,.10); outline: 1px solid rgba(47,82,51,.25); }
+  </style>
+
+  <style id="prompt-type">
+    :root {
+      --fs-display: clamp(2.6rem, 1.55rem + 3.4vw, 4.5rem);
+      --fs-h2: clamp(1.9rem, 1.45rem + 1.5vw, 3rem);
+      --fs-body: clamp(1rem, 0.95rem + 0.2vw, 1.125rem);
+      --fs-label: 0.75rem;
+      --fs-ui: 0.875rem;
+      --lh-display: 1.06;
+      --lh-h2: 1.1;
+      --lh-body: 1.5;
+      --ls-display: -0.02em;
+      --ls-h2: -0.015em;
+    }
+    #home .hero-title {
+      font-size: var(--fs-display) !important;
+      line-height: var(--lh-display);
+      letter-spacing: var(--ls-display);
+    }
+    #home .lg\:col-span-7 > p {
+      font-size: var(--fs-body) !important;
+      line-height: var(--lh-body);
+    }
+    #home .hero-musings { font-size: var(--fs-label) !important; line-height: 1.45; }
+    #home .hero-facts { font-size: var(--fs-label) !important; }
+    #home .hero-facts .block { font-size: var(--fs-label) !important; }
+    #home a[href="#projects"] { font-size: var(--fs-ui) !important; }
+    #home .hero-cta-secondary { font-size: var(--fs-ui) !important; }
+    main h2 {
+      font-size: var(--fs-h2) !important;
+      line-height: var(--lh-h2);
+      letter-spacing: var(--ls-h2);
+    }
+    main .grid-12 > p { font-size: var(--fs-body); line-height: var(--lh-body); }
+    #home .terminal-container { font-size: var(--fs-label); }
+  </style>
+
+  <style id="prompt-accent">
+    /* Prompt 4 - one accent colour for everything interactive or status.
+       The accent is the site's own moss green. Neutrals stay as they are.
+       Left alone on purpose: the hero sky gradient, the landscape illustration,
+       the gold handwritten accents (one small detail per screen), and the
+       coral that marks a false negative or an outlier in the Workbench, where
+       the colour carries meaning rather than decoration. */
+    main .grid-12 .font-mono.theme-gold,
+    main .grid-12 > .theme-gold {
+      color: var(--accent-green);
+    }
+    main span[class*="bg-[#9A6A12]"] {
+      background-color: var(--accent-green) !important;
+      color: var(--btn-primary-text) !important;
+    }
+    *:focus-visible {
+      outline: 2px solid var(--accent-green) !important;
+      outline-offset: 2px;
+    }
+  </style>
+
+  <style id="prompt-interactions">
+    :root {
+      --dur-fast: 150ms;
+      --dur-press: 120ms;
+      --ease-ui: cubic-bezier(.16, 1, .3, 1);
+      --press-scale: .97;
+      --arrow-shift: 2px;
+    }
+    a, button, summary, [role="button"], input[type="range"] {
+      transition:
+        color var(--dur-fast) var(--ease-ui),
+        background-color var(--dur-fast) var(--ease-ui),
+        border-color var(--dur-fast) var(--ease-ui),
+        opacity var(--dur-fast) var(--ease-ui),
+        box-shadow var(--dur-fast) var(--ease-ui),
+        transform var(--dur-press) var(--ease-ui);
+    }
+    a:active, button:active { transform: scale(var(--press-scale)) !important; }
+    .mi-arrow { transition: transform var(--dur-fast) var(--ease-ui); }
+    a:hover .mi-arrow, button:hover .mi-arrow { transform: translateX(var(--arrow-shift)); }
+    a[style*="btn-secondary"], button[style*="btn-secondary"] { color: var(--btn-secondary-text); }
+    a[style*="btn-secondary"]:hover, button[style*="btn-secondary"]:hover {
+      background-color: var(--accent-green) !important;
+      color: var(--btn-primary-text) !important;
+      border-color: var(--accent-green) !important;
+    }
+    #hero-term-input:focus-visible, #cli-input:focus-visible {
+      outline: 2px solid var(--accent-green) !important;
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+  </style>
+</head><body class="antialiased">
+  <header class="fixed top-0 left-0 w-full z-50 theme-header backdrop-blur-xl border-b transition-colors">
+    <div class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 flex items-center justify-between gap-2 relative h-14 lg:h-20">
+      <div class="flex items-center flex-shrink-0 z-10">
+        <a class="inline-flex items-center gap-1.5 sm:gap-2 group cursor-pointer whitespace-nowrap min-h-[40px]" href="#home">
+          <span class="w-2 sm:w-2.5 h-2 sm:h-2.5 rounded-full animate-pulse flex-shrink-0" style="background-color:var(--accent-green);"></span>
+          <span class="font-['Fraunces'] font-semibold text-lg sm:text-xl tracking-tight">pratham.ds</span>
+          <span class="font-['Caveat'] text-xl sm:text-2xl theme-handwritten -rotate-2 select-none flex-shrink-0">notebook</span>
+        </a>
+      </div>
+
+      <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-1 rounded-full p-1.5 theme-nav transition-colors mx-auto" id="desktop-nav">
+        <a class="active px-3.5 py-2 rounded-full text-xs font-mono font-semibold cursor-pointer" href="#home" data-section="home">Home</a>
+        <a class="px-3.5 py-2 rounded-full text-xs font-mono font-medium cursor-pointer" href="#about" data-section="about">About</a>
+        <a class="px-3.5 py-2 rounded-full text-xs font-mono font-medium cursor-pointer" href="#skills" data-section="skills">Skills</a>
+        <a class="px-3.5 py-2 rounded-full text-xs font-mono font-medium cursor-pointer" href="#projects" data-section="projects">Projects</a>
+        <a class="px-3.5 py-2 rounded-full text-xs font-mono font-medium cursor-pointer" href="#experience" data-section="experience">Experience</a>
+        <a class="px-3.5 py-2 rounded-full text-xs font-mono font-medium cursor-pointer" href="#terminal" data-section="terminal">Terminal</a>
+        <a class="px-3.5 py-2 rounded-full text-xs font-mono font-medium cursor-pointer" href="#lab" data-section="lab">Lab</a>
+        <a class="px-3.5 py-2 rounded-full text-xs font-mono font-medium cursor-pointer" href="#contact" data-section="contact">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5 flex-shrink-0 ml-auto lg:ml-0 z-10">
+        <button aria-label="Toggle theme between Day Sky and Night Sky" id="theme-btn" onclick="toggleTheme()" type="button">
+          <div id="theme-knob">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" id="knob-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>
+            <svg class="w-3.5 h-3.5" fill="currentColor" id="knob-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.2 3.1c.3-.1.6.2.5.5A9.2 9.2 0 0 0 20.4 13.3c.3 0 .4.4.2.6A9.8 9.8 0 1 1 10.2 3.1z"/></svg>
+          </div>
+          <div id="track-sun-slot" aria-hidden="true"><svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg></div>
+          <div id="track-moon-slot" aria-hidden="true"><svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M10.2 3.1c.3-.1.6.2.5.5A9.2 9.2 0 0 0 20.4 13.3c.3 0 .4.4.2.6A9.8 9.8 0 1 1 10.2 3.1z"/></svg></div>
+        </button>
+        <button aria-label="Open mobile navigation menu" aria-expanded="false" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-full border theme-inner" id="mobile-menu-btn" onclick="toggleMobileMenu()" type="button">
+          <span class="material-symbols-outlined text-[20px]" id="mobile-menu-icon">menu</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="hidden lg:hidden border-t border-[var(--border-color)] theme-header px-4 py-3" id="mobile-nav-drawer">
+      <nav aria-label="Mobile Navigation" class="grid grid-cols-4 gap-1.5 text-center font-mono text-xs">
+        <a class="py-2 rounded-lg theme-inner border border-[var(--border-color)]" href="#home" onclick="closeMobileMenu()">Home</a>
+        <a class="py-2 rounded-lg theme-inner border border-[var(--border-color)]" href="#about" onclick="closeMobileMenu()">About</a>
+        <a class="py-2 rounded-lg theme-inner border border-[var(--border-color)]" href="#skills" onclick="closeMobileMenu()">Skills</a>
+        <a class="py-2 rounded-lg theme-inner border border-[var(--border-color)]" href="#projects" onclick="closeMobileMenu()">Projects</a>
+        <a class="py-2 rounded-lg theme-inner border border-[var(--border-color)]" href="#experience" onclick="closeMobileMenu()">Exp</a>
+        <a class="py-2 rounded-lg theme-inner border border-[var(--border-color)]" href="#terminal" onclick="closeMobileMenu()">CLI</a>
+        <a class="py-2 rounded-lg theme-inner border border-[var(--border-color)] font-semibold theme-gold" href="#lab" onclick="closeMobileMenu()">DS Lab</a>
+        <a class="py-2 rounded-lg theme-inner border border-[var(--border-color)]" href="#contact" onclick="closeMobileMenu()">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="w-full pt-14 lg:pt-20">
+    <!-- 01: HERO SECTION -->
+    <section class="relative w-full overflow-hidden transition-all duration-300" id="home" style="background:var(--hero-bg);">
+      <div class="absolute inset-0 pointer-events-none select-none z-0">
+        <div class="absolute top-8 sm:top-10 right-10 lg:right-28 flex items-center justify-center">
+          <div class="absolute w-36 h-36 rounded-full bg-[#E5B869]/15 blur-2xl hidden" id="moon-glow"></div>
+          <svg class="w-20 h-20 text-[#F6BC63] relative z-10 hidden" fill="currentColor" id="celestial-moon" style="filter:drop-shadow(0 0 18px rgba(246,188,99,0.6));" viewBox="0 0 24 24"><path d="M12.3 2a10 10 0 0 0-.19 14 10 10 0 0 0 11.89 2.76A10 10 0 1 1 12.3 2z"/></svg>
+          <div class="relative flex items-center justify-center" id="celestial-sun">
+            <svg class="absolute w-36 h-36 sm:w-44 sm:h-44 text-[#F2B84B] opacity-40 sun-rays-spin" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5" viewBox="0 0 100 100">
+              <line opacity=".7" x1="50" x2="50" y1="6" y2="16"/><line opacity=".7" x1="50" x2="50" y1="84" y2="94"/>
+              <line opacity=".7" x1="6" x2="16" y1="50" y2="50"/><line opacity=".7" x1="84" x2="94" y1="50" y2="50"/>
+              <line opacity=".5" x1="19" x2="26" y1="19" y2="26"/><line opacity=".5" x1="74" x2="81" y1="74" y2="81"/>
+              <line opacity=".5" x1="19" x2="26" y1="81" y2="74"/><line opacity=".5" x1="74" x2="81" y1="26" y2="19"/>
+            </svg>
+            <div class="absolute w-28 h-28 sm:w-36 sm:h-36 rounded-full blur-xl" style="background:radial-gradient(circle,rgba(255,233,168,0.8) 0%,rgba(242,184,75,0.35) 45%,transparent 70%);"></div>
+            <div class="relative w-16 h-16 sm:w-20 sm:h-20 rounded-full border border-white/60 shadow-[0_0_35px_rgba(242,184,75,0.7)]" style="background:radial-gradient(circle at 35% 35%,#FFF0BE 0%,#F5C158 45%,#E5A432 100%);"></div>
+          </div>
+        </div>
+        <div class="absolute inset-0 overflow-hidden z-0" id="day-clouds-layer">
+          <div class="absolute top-6 -left-6 sm:left-[4%] w-60 sm:w-80 h-28 opacity-85 cloud-drift-slow"><svg class="w-full h-full drop-shadow-[0_8px_16px_rgba(180,205,225,0.35)]" fill="none" viewBox="0 0 320 120"><path d="M50 90 Q30 90 20 75 Q10 60 25 45 Q40 30 65 38 Q85 15 125 18 Q165 20 180 42 Q205 32 230 45 Q255 58 245 78 Q260 88 245 95 Q230 100 190 98 Q140 100 50 90 Z" fill="#FFF" fill-opacity="0.88"/></svg></div>
+          <div class="absolute top-28 sm:top-20 right-[-5%] sm:right-[6%] w-72 sm:w-[420px] h-32 opacity-80 cloud-drift-mid"><svg class="w-full h-full drop-shadow-[0_10px_20px_rgba(175,200,225,0.3)]" fill="none" viewBox="0 0 400 130"><path d="M60 95 C35 95 20 78 30 60 C38 45 60 48 75 52 C90 25 140 20 175 40 C195 24 235 22 260 38 C285 30 320 42 325 65 C345 70 355 88 340 100 C325 110 280 102 240 102 C170 104 110 100 60 95 Z" fill="#FFF" fill-opacity="0.85"/></svg></div>
+          <div class="hidden sm:block absolute top-[44%] left-[22%] w-64 sm:w-72 h-24 opacity-60 cloud-drift-fast"><svg class="w-full h-full" fill="none" viewBox="0 0 300 100"><path d="M40 75 Q20 75 18 60 Q15 48 30 40 Q45 28 68 35 Q85 18 120 22 Q150 25 165 42 Q185 35 210 46 Q230 55 225 72 Q215 82 170 80 Q110 82 40 75 Z" fill="#FFF" fill-opacity="0.72"/></svg></div>
+        </div>
+        <div id="stars-layer" style="opacity:0.12; transition:opacity .4s ease;">
+          <div class="absolute top-16 left-1/4 w-1.5 h-1.5 rounded-full bg-[#F0F4FA] star-1 shadow-[0_0_8px_#F0F4FA]"></div>
+          <div class="absolute top-28 left-[18%] w-1 h-1 rounded-full bg-[#A6B8C7] star-2"></div>
+          <div class="absolute top-36 left-1/2 w-2 h-2 rounded-full bg-[#E5B869] star-3 shadow-[0_0_10px_#E5B869]"></div>
+          <div class="absolute top-20 right-1/3 w-1.5 h-1.5 rounded-full bg-[#F0F4FA] star-2"></div>
+          <div class="absolute top-44 right-1/4 w-1 h-1 rounded-full bg-[#92C0A5] star-1 shadow-[0_0_6px_#92C0A5]"></div>
+          <div class="absolute top-10 left-[8%] w-2 h-2 rounded-full bg-[#F0F4FA] star-3"></div>
+          <div class="firefly absolute top-[42%] left-[12%] w-2 h-2 rounded-full bg-[#E5B869] shadow-[0_0_14px_4px_rgba(226,184,103,0.8)]"></div>
+          <div class="firefly absolute top-[48%] left-[24%] w-2.5 h-2.5 rounded-full bg-[#92C0A5] shadow-[0_0_16px_4px_rgba(146,192,165,0.7)]"></div>
+          <div class="firefly absolute top-[55%] right-[22%] w-2 h-2 rounded-full bg-[#E5B869] shadow-[0_0_14px_3px_rgba(226,184,103,0.75)]"></div>
+        </div>
+      </div>
+
+      <div class="relative z-10 max-w-7xl mx-auto px-6 lg:px-12 pt-14 lg:pt-20 pb-16">
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full backdrop-blur-md shadow-sm border" style="background-color:var(--badge-bg); border-color:var(--badge-border); color:var(--badge-text);">
+            <span class="w-2 h-2 rounded-full animate-ping" style="background-color:var(--accent-green);"></span>
+            <span class="text-xs font-medium tracking-wide">Available for Data Science Internships</span>
+          </div>
+          <div class="hero-edition-pill inline-flex items-center gap-1.5 px-3 py-1 rounded-full backdrop-blur-md border text-[11px] font-mono" style="background-color:var(--badge-bg); border-color:var(--badge-border); color:var(--text-sub);">
+            <span class="material-symbols-outlined text-[15px]" id="hero-edition-icon" style="color:var(--accent-gold);">light_mode</span>
+            <span id="hero-edition-text">Day Sky Edition</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-start mb-12">
+          <div class="lg:col-span-7 flex flex-col items-start">
+            <div class="hero-musings inline-block mb-2 font-['Caveat'] text-2xl lg:text-3xl theme-handwritten tracking-wide" id="hero-musings">✦ sunlit meadows; terminal online</div>
+            <h1 class="hero-title font-['Fraunces'] text-5xl sm:text-6xl lg:text-7xl font-normal leading-[1.08] tracking-tight mb-6">
+              Pratham <br class="hidden sm:inline" /><span class="italic font-light" style="color:var(--name-line2);">Rangoonwala</span>
+            </h1>
+            <p class="text-lg lg:text-xl theme-text-sub leading-relaxed max-w-xl mb-10">
+              Integrated MSc IT student in Surat, India. I turn messy distributions into clean signals and build data tools people actually enjoy using.
+            </p>
+            <div class="flex flex-wrap items-center gap-4 w-full sm:w-auto">
+              <a class="inline-flex items-center justify-center gap-2 min-h-[44px] px-7 py-3.5 rounded-xl font-semibold text-sm tracking-wide shadow-lg hover:opacity-95 active:scale-95 transition-all cursor-pointer" href="#projects" style="background-color:var(--btn-primary-bg); color:var(--btn-primary-text);">
+                <span class="material-symbols-outlined text-[18px]">explore</span><span>Explore projects</span>
+              </a>
+              <a class="hero-cta-secondary inline-flex items-center gap-1.5 font-medium text-sm cursor-pointer" href="#lab">
+                <span>Open DS Lab</span><span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+              </a>
+            </div>
+            <div class="hero-facts mt-10 pt-6 flex flex-wrap items-center gap-6 text-xs theme-text-sub font-mono border-t border-[var(--border-color)] w-full max-w-xl">
+              <div><span class="block text-sm font-semibold" style="color:var(--accent-gold);">Integrated MSc IT</span><span class="whitespace-nowrap">SDJ International College, Surat</span></div>
+              <div class="hidden sm:block w-px h-8 bg-current opacity-20"></div>
+              <div><span class="block text-sm font-semibold" style="color:var(--accent-green);">Core Stack</span><span>Python • SQL • Pandas • Scikit-Learn</span></div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 relative w-full pt-4" id="playground-terminal">
+            <div class="relative w-full rounded-2xl terminal-container shadow-2xl overflow-hidden backdrop-blur-md">
+              <div class="px-4 py-3 terminal-header flex items-center justify-between gap-2 border-b">
+                <div class="flex items-center gap-2 flex-shrink-0"><span class="w-3 h-3 rounded-full bg-[#E57373]"></span><span class="w-3 h-3 rounded-full bg-[#E5B869]"></span><span class="w-3 h-3 rounded-full bg-[#34D399]"></span></div>
+                <div class="font-['JetBrains_Mono'] text-[11px] terminal-muted font-medium truncate">pratham@datascience: ~/playground</div>
+                <div class="w-2"></div>
+              </div>
+              <div class="px-4 py-2.5 terminal-toolbar flex items-center gap-2 overflow-x-auto border-b">
+                <span class="text-[10px] font-mono terminal-muted uppercase tracking-wider mr-1">RUNS:</span>
+                <button class="min-h-[30px] px-2.5 py-1 rounded-full text-xs font-mono terminal-chip-btn cursor-pointer" onclick="handleHeroRun('help')" type="button">help</button>
+                <button class="min-h-[30px] px-2.5 py-1 rounded-full text-xs font-mono terminal-chip-btn text-[#34D399] cursor-pointer" onclick="handleHeroRun('projects')" type="button">projects</button>
+                <button class="min-h-[30px] px-2.5 py-1 rounded-full text-xs font-mono terminal-chip-btn cursor-pointer" onclick="handleHeroRun('skills')" type="button">skills</button>
+                <button class="min-h-[30px] px-2.5 py-1 rounded-full text-xs font-mono terminal-chip-btn cursor-pointer" onclick="handleHeroRun('github')" type="button">github</button>
+                <button class="min-h-[30px] px-2.5 py-1 rounded-full text-xs font-mono terminal-chip-btn cursor-pointer" onclick="handleHeroRun('linkedin')" type="button">linkedin</button>
+              </div>
+              <div class="p-5 font-['JetBrains_Mono'] text-xs leading-relaxed terminal-output-text min-h-[290px] flex flex-col justify-between">
+                <div class="space-y-2 max-h-[210px] overflow-y-auto pr-1" id="hero-term-body">
+                  <div><span class="terminal-prompt font-semibold">pratham:~$</span> <span class="text-[#F1F5F9]" id="hero-term-cmd">python -m day_watch</span><span class="inline-block w-2 h-3.5 terminal-cursor align-middle ml-1 animate-pulse"></span></div>
+                  <div class="pt-2 text-xs space-y-1.5">
+                    <p class="terminal-muted"><span class="terminal-gold">&gt;</span> Loading weights: <span class="terminal-prompt" id="hero-term-weights">curiosity_day_mode.bin</span></p>
+                    <p class="terminal-muted"><span class="terminal-gold">&gt;</span> Current query: <span class="text-[#F1F5F9]">"Find high-impact data intern"</span></p>
+                    <div class="p-2.5 rounded-lg bg-[#192E40] text-[#F1F5F9] text-[11px] my-2 border border-[#2A4259]">
+                      <span class="terminal-prompt font-semibold">✔ Match found:</span> Pratham Rangoonwala <br /><span class="terminal-muted text-[10px]">Location: Surat, IN | Remote ready | Latency: 12ms</span>
+                    </div>
+                    <p class="text-[11px] terminal-muted"><span class="terminal-prompt">status:</span> Ready for analytical rigor, pipeline builds, and production inference.</p>
+                  </div>
+                </div>
+                <div class="pt-3 mt-2 flex items-center gap-2 text-xs border-t border-[#233547]">
+                  <span class="terminal-prompt font-semibold">pratham:~$</span>
+                  <input aria-label="Hero playground command input" class="bg-transparent text-[#F1F5F9] focus:outline-none w-full text-xs font-mono placeholder-[#94A3B8]/60" id="hero-term-input" onkeydown="handleHeroInput(event)" placeholder="type command (help, skills, projects, clear)..." type="text" />
+                </div>
+              </div>
+              <div class="px-4 py-2 terminal-toolbar font-mono text-[11px] sm:text-xs flex justify-between items-center border-t border-[#233547] text-[#94A3B8]">
+                <span class="opacity-90">Python 3.11 • Streamlit • Pandas</span>
+                <span class="flex items-center gap-1.5 opacity-90"><span class="w-1.5 h-1.5 rounded-full bg-[#34D399] inline-block"></span><span>0 errors</span></span>
+              </div>
+            </div>
+            <div class="mt-2 font-['Caveat'] text-xl theme-handwritten -rotate-1 pointer-events-none hidden sm:block">↳ try typing 'skills' or 'projects'</div>
+          </div>
+        </div>
+
+        <div class="relative w-full rounded-3xl overflow-hidden border border-[var(--border-color)] shadow-xl mt-4" style="background-color:var(--landscape-bg);">
+          <div class="relative w-full h-44 sm:h-56 md:h-64 flex flex-col justify-end p-6 select-none">
+            <svg class="absolute inset-0 w-full h-full" fill="currentColor" preserveAspectRatio="none" style="color:var(--landscape-hill);" viewBox="0 0 1000 300">
+              <path d="M0,190 C220,130 380,240 620,170 C800,120 920,190 1000,150 L1000,300 L0,300 Z" opacity="0.6"></path>
+              <path d="M0,220 C280,180 500,260 760,200 C880,175 960,210 1000,190 L1000,300 L0,300 Z" opacity="0.85"></path>
+              <path d="M0,250 C320,230 640,270 1000,240 L1000,300 L0,300 Z" opacity="0.95"></path>
+              <polygon points="155,230 160,215 165,230" style="fill:var(--landscape-pine);"></polygon>
+              <polygon points="168,232 173,218 178,232" style="fill:var(--landscape-pine);"></polygon>
+              <polygon points="630,225 636,206 642,225" style="fill:var(--landscape-pine);"></polygon>
+              <polygon points="640,226 645,212 650,226" style="fill:var(--landscape-pine);"></polygon>
+              <polygon points="440,232 447,222 454,232" style="fill:var(--landscape-cabin);"></polygon>
+              <rect height="9" style="fill:var(--landscape-cabin);" width="14" x="440" y="232"></rect>
+              <rect height="3" style="fill:var(--landscape-window); filter:drop-shadow(0 0 4px var(--landscape-window));" width="3" x="445" y="235"></rect>
+            </svg>
+            <div class="absolute top-10 left-[20%] w-1.5 h-1.5 rounded-full bg-[#E5B869]/80 animate-pulse"></div>
+            <div class="absolute top-16 right-[30%] w-1 h-1 rounded-full bg-[#92C0A5]/80 animate-pulse"></div>
+            <div class="landscape-caption relative z-10 flex items-center gap-2 font-mono text-xs" style="color:var(--landscape-text);">
+              <span class="w-2 h-2 rounded-full" style="background-color:var(--accent-gold); box-shadow:0 0 8px var(--accent-gold);"></span>
+              <span class="tracking-wide">lat: 21.1702° N, lon: 72.8311° E • Surat Student Lab</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>    <!-- 02: ABOUT SECTION -->
+    <section class="py-20 px-6 lg:px-12 w-full sec-color-a transition-colors" id="about">
+      <div class="max-w-7xl mx-auto">
+        <div class="grid-12 flex flex-col gap-6">
+          <div class="flex items-center gap-2"><span class="font-mono text-xs theme-gold font-bold uppercase tracking-wider">02 // About &amp; Background</span></div>
+          <h2 class="font-['Fraunces'] text-4xl sm:text-5xl font-normal tracking-tight">Curious Mind, Practical Code</h2>
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+            <div class="lg:col-span-8 p-8 sm:p-10 rounded-3xl card-in-sec-a border shadow-xl flex flex-col justify-between w-full">
+              <div>
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-6 border-b border-[var(--border-color)]">
+                  <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full theme-inner text-xs font-mono theme-green border border-[var(--border-color)] w-fit"><span class="w-2 h-2 rounded-full" style="background-color:var(--accent-green);"></span>SDJ International College, Surat</span>
+                  <span class="font-['Caveat'] text-2xl theme-handwritten -rotate-1">Integrated MSc IT</span>
+                </div>
+                <div class="space-y-4 text-base sm:text-lg leading-relaxed theme-text-sub">
+                  <p class="italic text-current font-serif font-medium">“I enjoy turning raw data into meaningful insights and continuously learning through hands-on projects and internships.”</p>
+                  <p>I am an Integrated MSc Information Technology student building a strong foundation in Data Science and Analytics. Whether cleaning unstructured tables, designing Python workflows, writing optimized SQL queries, or building dashboards in Power BI, I love uncovering the quiet stories inside data.</p>
+                  <p>My philosophy aligns with patient craft: deeply understanding problems before modeling solutions, verifying facts through structured EDA, and communicating insights with clarity.</p>
+                </div>
+              </div>
+              <div class="mt-8 pt-6 border-t border-[var(--border-color)] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs font-mono w-full">
+                <div class="flex items-center gap-2 theme-green font-medium"><span class="material-symbols-outlined text-[18px]">location_on</span><span>Surat, Gujarat, India</span></div>
+                <span class="theme-inner px-3 py-1 rounded-full border border-[var(--border-color)] theme-gold font-semibold">Continuous Learning &amp; Hands-on Execution</span>
+              </div>
+            </div>
+            <div class="lg:col-span-4 rounded-3xl p-7 sm:p-8 flex flex-col justify-between card-in-sec-a border shadow-xl relative overflow-hidden">
+              <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#2F5233] via-[#9A6A12] to-[#3E5246]"></div>
+              <div class="space-y-5 pt-2">
+                <div><span class="block font-mono text-[11px] uppercase theme-text-sub font-semibold mb-1">CURRENT ROLE</span><span class="font-['Fraunces'] text-2xl">MSc IT Student</span></div>
+                <div><span class="block font-mono text-[11px] uppercase theme-text-sub font-semibold mb-1">FOCUS</span><span class="font-['Fraunces'] text-2xl theme-gold">Data Science via SQL, Python &amp; Dashboards</span></div>
+                <div><span class="block font-mono text-[11px] uppercase theme-text-sub font-semibold mb-1">EXPERIENCE</span><span class="text-sm font-medium">2 internships • 4 live analytical apps</span></div>
+                <div><span class="block font-mono text-[11px] uppercase theme-text-sub font-semibold mb-1">BASED IN</span><span class="text-sm font-medium">Surat, India (Remote Ready)</span></div>
+                <div>
+                  <span class="block font-mono text-[11px] uppercase theme-text-sub font-semibold mb-1">EMAIL</span>
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <a class="text-sm theme-green font-semibold underline hover:text-[var(--accent-gold)] break-all" href="mailto:prathamrangoon2007@gmail.com">prathamrangoon2007@gmail.com</a>
+                    <button aria-label="Copy email address" class="px-2 py-1 rounded-md theme-inner border border-[var(--border-color)] text-[10px] font-mono theme-text-sub hover:border-[var(--accent-green)] cursor-pointer" onclick="copyEmail(this)" type="button">copy</button>
+                  </div>
+                </div>
+              </div>
+              <div class="pt-6 mt-6 border-t border-[var(--border-color)] flex items-center justify-between text-xs font-mono theme-text-sub">
+                <span><strong>Think. Explore. Analyze.</strong></span>
+                <span class="w-2.5 h-2.5 rounded-full" style="background-color:var(--accent-green); box-shadow:0 0 8px var(--accent-green);"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>    <!-- 03: SKILLS SECTION -->
+    <section class="py-20 px-6 lg:px-12 w-full sec-color-b transition-colors" id="skills">
+<div class="max-w-7xl mx-auto">
+<div class="grid-12 flex flex-col gap-3 mb-10">
+<div class="flex items-center gap-2">
+<span class="font-mono text-xs theme-green font-bold uppercase tracking-wider">03 // Toolkit &amp; Technologies</span>
+</div>
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div>
+<h2 class="font-['Fraunces'] text-4xl sm:text-5xl font-normal tracking-tight">Skills &amp; Technologies</h2>
+<p class="theme-text-sub text-base max-w-2xl mt-2">
+              A toolkit honed through postgraduate coursework, data analysis sprints, and applied projects. Hover each pill to inspect.
+            </p>
+</div>
+<div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full theme-card border text-xs font-mono theme-gold font-semibold w-fit">
+<span class="w-1.5 h-1.5 rounded-full bg-[#2F5233]"></span>
+<span>Interactive Badge Grid</span>
+</div>
+</div>
+</div>
+<!-- Skills Cards / Interactive Pills Grid -->
+<div class="flex flex-wrap items-center gap-2 mb-6 w-full max-w-6xl mx-auto" id="skill-filters" role="group" aria-label="Filter skills by category">
+<span class="font-mono text-[11px] uppercase tracking-wider theme-text-sub mr-1">Filter</span>
+<button class="skill-filter is-active" data-filter="all" type="button" aria-pressed="true">All</button>
+<button class="skill-filter" data-filter="lang" type="button" aria-pressed="false">Languages &amp; SQL</button>
+<button class="skill-filter" data-filter="analytics" type="button" aria-pressed="false">Analytics &amp; ML</button>
+<button class="skill-filter" data-filter="viz" type="button" aria-pressed="false">Viz &amp; Delivery</button>
+</div>
+<div class="grid grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-1.5 sm:gap-2.5 md:gap-3 lg:gap-3.5 mb-8 w-full max-w-6xl mx-auto justify-center" id="skills-grid"> <!-- 1. Python -->
+<div data-skill="Python" data-cat="lang" class="theme-chip p-2 sm:p-2.5 rounded-xl border flex flex-col md:flex-row items-center justify-center text-center md:text-left gap-1 md:gap-2.5 cursor-default group min-w-0 min-h-[82px] md:min-h-0">
+<div class="w-8 h-8 rounded-lg theme-inner border border-[var(--border-color)] flex items-center justify-center font-mono font-bold text-xs theme-green flex-shrink-0 mx-auto md:mx-0 mb-1.5 md:mb-0">
+      Py
+    </div>
+<div class="min-w-0 flex-1 w-full text-center md:text-left">
+<h3 class="font-semibold text-[11px] sm:text-xs md:text-sm leading-tight text-current truncate text-center md:text-left">Python</h3>
+<p class="text-[9px] sm:text-[10px] font-mono theme-text-sub opacity-80 leading-tight truncate max-w-full block mt-0.5 text-center md:text-left">Core Language</p>
+</div>
+</div>
+<!-- 2. SQL -->
+<div data-skill="SQL" data-cat="lang" class="theme-chip p-2 sm:p-2.5 rounded-xl border flex flex-col md:flex-row items-center justify-center text-center md:text-left gap-1 md:gap-2.5 cursor-default group min-w-0 min-h-[82px] md:min-h-0">
+<div class="w-8 h-8 rounded-lg theme-inner border border-[var(--border-color)] flex items-center justify-center font-mono font-bold text-xs theme-gold flex-shrink-0 mx-auto md:mx-0 mb-1.5 md:mb-0">
+      SQL
+    </div>
+<div class="min-w-0 flex-1 w-full text-center md:text-left">
+<h3 class="font-semibold text-[11px] sm:text-xs md:text-sm leading-tight text-current truncate text-center md:text-left">SQL</h3>
+<p class="text-[9px] sm:text-[10px] font-mono theme-text-sub opacity-80 leading-tight truncate max-w-full block mt-0.5 text-center md:text-left">Relational Query</p>
+</div>
+</div>
+<!-- 3. Data Analysis -->
+<div data-skill="Data Analysis" data-cat="analytics" class="theme-chip p-2 sm:p-2.5 rounded-xl border flex flex-col md:flex-row items-center justify-center text-center md:text-left gap-1 md:gap-2.5 cursor-default group min-w-0 min-h-[82px] md:min-h-0">
+<div class="w-8 h-8 rounded-lg theme-inner border border-[var(--border-color)] flex items-center justify-center theme-green flex-shrink-0 mx-auto md:mx-0 mb-1.5 md:mb-0">
+<span class="material-symbols-outlined text-[17px]">query_stats</span>
+</div>
+<div class="min-w-0 flex-1 w-full text-center md:text-left">
+<h3 class="font-semibold text-[11px] sm:text-xs md:text-sm leading-tight text-current truncate text-center md:text-left">Data Analysis</h3>
+<p class="text-[9px] sm:text-[10px] font-mono theme-text-sub opacity-80 leading-tight truncate max-w-full block mt-0.5 text-center md:text-left">Inference &amp; Trends</p>
+</div>
+</div>
+<!-- 4. EDA -->
+<div data-skill="EDA" data-cat="analytics" class="theme-chip p-2 sm:p-2.5 rounded-xl border flex flex-col md:flex-row items-center justify-center text-center md:text-left gap-1 md:gap-2.5 cursor-default group min-w-0 min-h-[82px] md:min-h-0">
+<div class="w-8 h-8 rounded-lg theme-inner border border-[var(--border-color)] flex items-center justify-center theme-gold flex-shrink-0 mx-auto md:mx-0 mb-1.5 md:mb-0">
+<span class="material-symbols-outlined text-[17px]">explore</span>
+</div>
+<div class="min-w-0 flex-1 w-full text-center md:text-left">
+<h3 class="font-semibold text-[11px] sm:text-xs md:text-sm leading-tight text-current truncate text-center md:text-left">EDA</h3>
+<p class="text-[9px] sm:text-[10px] font-mono theme-text-sub opacity-80 leading-tight truncate max-w-full block mt-0.5 text-center md:text-left">Data Discovery</p>
+</div>
+</div>
+<!-- 5. Pandas -->
+<div data-skill="Pandas" data-cat="analytics" class="theme-chip p-2 sm:p-2.5 rounded-xl border flex flex-col md:flex-row items-center justify-center text-center md:text-left gap-1 md:gap-2.5 cursor-default group min-w-0 min-h-[82px] md:min-h-0">
+<div class="w-8 h-8 rounded-lg theme-inner border border-[var(--border-color)] flex items-center justify-center font-mono font-bold text-xs theme-green flex-shrink-0 mx-auto md:mx-0 mb-1.5 md:mb-0">
+      Pd
+    </div>
+<div class="min-w-0 flex-1 w-full text-center md:text-left">
+<h3 class="font-semibold text-[11px] sm:text-xs md:text-sm leading-tight text-current truncate text-center md:text-left">Pandas</h3>
+<p class="text-[9px] sm:text-[10px] font-mono theme-text-sub opacity-80 leading-tight truncate max-w-full block mt-0.5 text-center md:text-left">Data Wrangling</p>
+</div>
+</div>
+<!-- 6. NumPy -->
+<div data-skill="NumPy" data-cat="analytics" class="theme-chip p-2 sm:p-2.5 rounded-xl border flex flex-col md:flex-row items-center justify-center text-center md:text-left gap-1 md:gap-2.5 cursor-default group min-w-0 min-h-[82px] md:min-h-0">
+<div class="w-8 h-8 rounded-lg theme-inner border border-[var(--border-color)] flex items-center justify-center font-mono font-bold text-xs theme-gold flex-shrink-0 mx-auto md:mx-0 mb-1.5 md:mb-0">
+      NP
+    </div>
+<div class="min-w-0 flex-1 w-full text-center md:text-left">
+<h3 class="font-semibold text-[11px] sm:text-xs md:text-sm leading-tight text-current truncate text-center md:text-left">NumPy</h3>
+<p class="text-[9px] sm:text-[10px] font-mono theme-text-sub opacity-80 leading-tight truncate max-w-full block mt-0.5 text-center md:text-left">Vector Arrays</p>
+</div>
+</div>
+<!-- 7. Matplotlib -->
+<div data-skill="Matplotlib" data-cat="viz" class="theme-chip p-2 sm:p-2.5 rounded-xl border flex flex-col md:flex-row items-center justify-center text-center md:text-left gap-1 md:gap-2.5 cursor-default group min-w-0 min-h-[82px] md:min-h-0">
+<div class="w-8 h-8 rounded-lg theme-inner border border-[var(--border-color)] flex items-center justify-center theme-green flex-shrink-0 mx-auto md:mx-0 mb-1.5 md:mb-0">
+<span class="material-symbols-outlined text-[17px]">show_chart</span>
+</div>
+<div class="min-w-0 flex-1 w-full text-center md:text-left">
+<h3 class="font-semibold text-[11px] sm:text-xs md:text-sm leading-tight text-current truncate text-center md:text-left">Matplotlib</h3>
+<p class="text-[9px] sm:text-[10px] font-mono theme-text-sub opacity-80 leading-tight truncate max-w-full block mt-0.5 text-center md:text-left">Plotting Canvas</p>
+</div>
+</div>
+<!-- 8. Seaborn -->
+<div data-skill="Seaborn" data-cat="viz" class="theme-chip p-2 sm:p-2.5 rounded-xl border flex flex-col md:flex-row items-center justify-center text-center md:text-left gap-1 md:gap-2.5 cursor-default group min-w-0 min-h-[82px] md:min-h-0">
+<div class="w-8 h-8 rounded-lg theme-inner border border-[var(--border-color)] flex items-center justify-center theme-gold flex-shrink-0 mx-auto md:mx-0 mb-1.5 md:mb-0">
+<span class="material-symbols-outlined text-[17px]">water_drop</span>
+</div>
+<div class="min-w-0 flex-1 w-full text-center md:text-left">
+<h3 class="font-semibold text-[11px] sm:text-xs md:text-sm leading-tight text-current truncate text-center md:text-left">Seaborn</h3>
+<p class="text-[9px] sm:text-[10px] font-mono theme-text-sub opacity-80 leading-tight truncate max-w-full block mt-0.5 text-center md:text-left">Statistical Visuals</p>
+</div>
+</div>
+<!-- 9. Data Visualization -->
+<div data-skill="Data Viz" data-cat="viz" class="theme-chip p-2 sm:p-2.5 rounded-xl border flex flex-col md:flex-row items-center justify-center text-center md:text-left gap-1 md:gap-2.5 cursor-default group min-w-0 min-h-[82px] md:min-h-0">
+<div class="w-8 h-8 rounded-lg theme-inner border border-[var(--border-color)] flex items-center justify-center theme-green flex-shrink-0 mx-auto md:mx-0 mb-1.5 md:mb-0">
+<span class="material-symbols-outlined text-[17px]">bar_chart</span>
+</div>
+<div class="min-w-0 flex-1 w-full text-center md:text-left">
+<h3 class="font-semibold text-[11px] sm:text-xs md:text-sm leading-tight text-current truncate text-center md:text-left">Data Viz</h3>
+<p class="text-[9px] sm:text-[10px] font-mono theme-text-sub opacity-80 leading-tight truncate max-w-full block mt-0.5 text-center md:text-left">Storytelling</p>
+</div>
+</div>
+<!-- 10. Power BI -->
+<div data-skill="Power BI" data-cat="viz" class="theme-chip p-2 sm:p-2.5 rounded-xl border flex flex-col md:flex-row items-center justify-center text-center md:text-left gap-1 md:gap-2.5 cursor-default group min-w-0 min-h-[82px] md:min-h-0">
+<div class="w-8 h-8 rounded-lg theme-inner border border-[var(--border-color)] flex items-center justify-center font-mono font-bold text-xs theme-gold flex-shrink-0 mx-auto md:mx-0 mb-1.5 md:mb-0">
+      BI
+    </div>
+<div class="min-w-0 flex-1 w-full text-center md:text-left">
+<h3 class="font-semibold text-[11px] sm:text-xs md:text-sm leading-tight text-current truncate text-center md:text-left">Power BI</h3>
+<p class="text-[9px] sm:text-[10px] font-mono theme-text-sub opacity-80 leading-tight truncate max-w-full block mt-0.5 text-center md:text-left">BI Dashboards</p>
+</div>
+</div>
+<!-- 11. MySQL / MariaDB -->
+<div data-skill="MySQL / MariaDB" data-cat="lang" class="theme-chip p-2 sm:p-2.5 rounded-xl border flex flex-col md:flex-row items-center justify-center text-center md:text-left gap-1 md:gap-2.5 cursor-default group min-w-0 min-h-[82px] md:min-h-0 lg:col-start-2">
+<div class="w-8 h-8 rounded-lg theme-inner border border-[var(--border-color)] flex items-center justify-center theme-green flex-shrink-0 mx-auto md:mx-0 mb-1.5 md:mb-0">
+<span class="material-symbols-outlined text-[17px]">database</span>
+</div>
+<div class="min-w-0 flex-1 w-full text-center md:text-left">
+<h3 class="font-semibold text-[11px] sm:text-xs md:text-sm leading-tight text-current truncate text-center md:text-left">MySQL / MariaDB</h3>
+<p class="text-[9px] sm:text-[10px] font-mono theme-text-sub opacity-80 leading-tight truncate max-w-full block mt-0.5 text-center md:text-left">RDBMS Storage</p>
+</div>
+</div>
+<!-- 12. Git / GitHub -->
+<div data-skill="Git / GitHub" data-cat="viz" class="theme-chip p-2 sm:p-2.5 rounded-xl border flex flex-col md:flex-row items-center justify-center text-center md:text-left gap-1 md:gap-2.5 cursor-default group min-w-0 min-h-[82px] md:min-h-0">
+<div class="w-8 h-8 rounded-lg theme-inner border border-[var(--border-color)] flex items-center justify-center theme-gold flex-shrink-0 mx-auto md:mx-0 mb-1.5 md:mb-0">
+<span class="material-symbols-outlined text-[17px]">hub</span>
+</div>
+<div class="min-w-0 flex-1 w-full text-center md:text-left">
+<h3 class="font-semibold text-[11px] sm:text-xs md:text-sm leading-tight text-current truncate text-center md:text-left">Git / GitHub</h3>
+<p class="text-[9px] sm:text-[10px] font-mono theme-text-sub opacity-80 leading-tight truncate max-w-full block mt-0.5 text-center md:text-left">Version Control</p>
+</div>
+</div>
+<!-- 13. Streamlit -->
+<div data-skill="Streamlit" data-cat="viz" class="theme-chip p-2 sm:p-2.5 rounded-xl border flex flex-col md:flex-row items-center justify-center text-center md:text-left gap-1 md:gap-2.5 cursor-default group min-w-0 min-h-[82px] md:min-h-0 col-start-2 md:col-start-auto">
+<div class="w-8 h-8 rounded-lg theme-inner border border-[var(--border-color)] flex items-center justify-center theme-green flex-shrink-0 mx-auto md:mx-0 mb-1.5 md:mb-0">
+<span class="material-symbols-outlined text-[17px]">rocket_launch</span>
+</div>
+<div class="min-w-0 flex-1 w-full text-center md:text-left">
+<h3 class="font-semibold text-[11px] sm:text-xs md:text-sm leading-tight text-current truncate text-center md:text-left">Streamlit</h3>
+<p class="text-[9px] sm:text-[10px] font-mono theme-text-sub opacity-80 leading-tight truncate max-w-full block mt-0.5 text-center md:text-left">Web App Delivery</p>
+</div>
+</div></div>
+<div class="w-full max-w-6xl mx-auto mb-8" id="skill-inspector" aria-live="polite">
+<div class="p-4 sm:p-5 rounded-xl theme-inner border border-[var(--border-color)] flex flex-col sm:flex-row sm:items-baseline gap-1.5 sm:gap-4">
+<span class="font-mono text-[11px] font-bold uppercase tracking-wider theme-gold whitespace-nowrap" id="skill-inspector-name">Where it was used</span>
+<p class="text-xs sm:text-sm theme-text-sub leading-relaxed" id="skill-inspector-note">Hover, focus or tap a tool to see where it went to work.</p>
+</div>
+</div>
+<!-- Signature Quote Banner (Replicated directly from live site) -->
+<div class="p-5 sm:p-6 rounded-2xl card-in-sec-b border flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left shadow-sm"><div class="flex items-center gap-3"><span class="w-2.5 h-2.5 rounded-full bg-[#9A6A12] animate-pulse"></span><p class="font-['Caveat'] text-xl sm:text-2xl theme-handwritten tracking-wide">✦ “Always keep your curiosity alive.”—Always learning, exploring newer models, algorithms, and analytical pipelines.</p></div></div>
+</div>
+</section>    <!-- 04: SELECTED PROJECTS SECTION -->
+    <section class="py-20 px-4 sm:px-6 lg:px-12 w-full sec-color-a transition-colors" id="projects"><div class="max-w-7xl mx-auto"><div class="grid-12 flex flex-col gap-3 mb-12"><div class="flex items-center gap-2"><span class="font-mono text-xs theme-gold font-bold uppercase tracking-wider">04 // Applied Folio</span></div><h2 class="font-['Fraunces'] text-4xl sm:text-5xl font-normal tracking-tight">Selected Projects</h2><p class="theme-text-sub text-base max-w-2xl">Machine learning and retail analytics projects built during internships, with live interactive dashboards and public source code.</p></div><div class="grid grid-cols-1 md:grid-cols-2 gap-8 w-full" id="project-cards-grid"><!-- PROJECT 1: Flight Fare Intelligence --><div class="p-5 sm:p-7 rounded-2xl card-in-sec-a border shadow-lg flex flex-col justify-between hover:scale-[1.01] transition-all w-full" id="project-flight"><div><div class="flex flex-row items-center justify-between gap-2 mb-3.5 w-full flex-nowrap"><div class="flex items-center flex-shrink-0"><span class="px-2.5 sm:px-3 py-1 rounded-full text-[10px] sm:text-[11px] font-mono font-semibold tracking-wide project-header-badge whitespace-nowrap" style="background-color: rgba(30, 68, 50, 0.85); color: rgb(110, 231, 183); border: 1px solid rgba(52, 211, 153, 0.3);">NAVIOTECH PROJECT</span></div><span class="font-['Caveat'] text-xl sm:text-2xl font-bold tracking-wide whitespace-nowrap flex-shrink-0" style="color: rgb(246, 188, 99);">Fares, decoded</span></div><h3 class="font-['Fraunces'] text-2xl mb-2 font-normal" style="color: rgb(31, 59, 43);">Flight Fare Intelligence &amp; Hedging</h3><p class="text-[14px] mb-6 leading-relaxed" style="color: rgb(74, 85, 77);">End-to-end fare project: analysed domestic flight fares, built a HistGradientBoosting regression model, and deployed a Streamlit dashboard with a fare predictor.</p><div class="grid grid-cols-3 gap-1.5 sm:gap-3 my-6 p-2.5 sm:p-4 rounded-xl shadow-sm w-full" style="background-color: var(--kpi-bg); border: 1px solid var(--kpi-border);"><div class="min-w-0 flex flex-col"><p class="font-mono text-[10px] sm:text-xs font-medium mb-1 kpi-label text-[#5A6F62] leading-tight">R² Score</p><p class="text-sm sm:text-xl font-bold font-['Plus_Jakarta_Sans',sans-serif] kpi-val-green text-[#1C4830] leading-none">0.953</p></div><div class="min-w-0 flex flex-col"><p class="font-mono text-[10px] sm:text-xs font-medium mb-1 kpi-label text-[#5A6F62] leading-tight">MAE</p><p class="text-sm sm:text-xl font-bold font-['Plus_Jakarta_Sans',sans-serif] kpi-val-gold text-[#9A6A12] leading-none">₹2,386</p></div><div class="min-w-0 flex flex-col"><p class="font-mono text-[10px] sm:text-xs font-medium mb-1 kpi-label text-[#5A6F62] leading-tight">Corpus</p><p class="text-sm sm:text-xl font-bold font-['Plus_Jakarta_Sans',sans-serif] kpi-val-teal text-[#1E5D6A] leading-none">445k</p></div></div><figure class="viz cp-chart"><div data-viz="flight"></div><figcaption>Average fare by class, as a multiple of Economy (&#8377;10,164).</figcaption></figure><div class="flex flex-wrap gap-1.5 mb-6"><span class="project-tech-pill px-2.5 py-1 rounded-md text-[11px] font-mono font-medium" style="background-color: rgb(239, 232, 218); color: rgb(54, 68, 58);">Python</span><span class="project-tech-pill px-2.5 py-1 rounded-md text-[11px] font-mono font-medium" style="background-color: rgb(239, 232, 218); color: rgb(54, 68, 58);">Streamlit</span><span class="project-tech-pill px-2.5 py-1 rounded-md text-[11px] font-mono font-medium" style="background-color: rgb(239, 232, 218); color: rgb(54, 68, 58);">Plotly</span><span class="project-tech-pill px-2.5 py-1 rounded-md text-[11px] font-mono font-medium" style="background-color: rgb(239, 232, 218); color: rgb(54, 68, 58);">HistGradientBoosting</span></div></div><div class="project-card-footer pt-4 border-t flex flex-wrap items-center justify-between gap-3" style="border-color: rgb(234, 224, 207);"><div class="flex items-center gap-2.5"><a class="w-[120px] h-[40px] rounded-[8px] text-white text-[13px] font-semibold font-mono hover:opacity-90 flex items-center justify-center gap-1.5 shadow cursor-pointer text-center" href="https://flight-fare-intelligence.streamlit.app" rel="noopener noreferrer" style="background-color: rgb(28, 72, 48);" target="_blank"><span class="material-symbols-outlined text-[15px]">open_in_new</span><span>Live app</span></a><a class="project-gh-btn w-[120px] h-[40px] rounded-[8px] text-[13px] font-semibold font-mono hover:border-[#1C4830] flex items-center justify-center gap-1.5 cursor-pointer text-center shadow-sm" href="https://github.com/Pratham719/flight-fare-intelligence" rel="noopener noreferrer" style="background-color: rgb(255, 255, 255); color: rgb(30, 46, 35); border: 1px solid rgb(220, 211, 193);" target="_blank"><svg class="w-4 h-4 flex-shrink-0 text-current" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><rect height="16" rx="3" width="20" x="2" y="4"></rect><line x1="2" x2="22" y1="8" y2="8"></line><path d="M5.5 12l2.5 2-2.5 2"></path><line x1="11" x2="15" y1="16" y2="16"></line></svg><span>GitHub</span></a></div><button class="project-brief-btn text-xs font-mono underline hover:opacity-80 transition-colors cursor-pointer min-h-[40px] flex items-center font-semibold" onclick="openProjectBrief('flight')" style="color: rgb(46, 83, 57);" type="button">Read Briefing</button></div></div><!-- PROJECT 2: SaaS Churn --><div class="p-5 sm:p-7 rounded-2xl card-in-sec-a border shadow-lg flex flex-col justify-between hover:scale-[1.01] transition-all w-full" id="project-churn"><div><div class="flex flex-row items-center justify-between gap-2 mb-3.5 w-full flex-nowrap"><div class="flex items-center flex-shrink-0"><span class="px-2.5 sm:px-3 py-1 rounded-full text-[10px] sm:text-[11px] font-mono font-semibold tracking-wide project-header-badge whitespace-nowrap" style="background-color: rgba(30, 68, 50, 0.85); color: rgb(110, 231, 183); border: 1px solid rgba(52, 211, 153, 0.3);">NAVIOTECH PROJECT</span></div><span class="font-['Caveat'] text-xl sm:text-2xl font-bold tracking-wide whitespace-nowrap flex-shrink-0" style="color: rgb(246, 188, 99);">Churn risk, scored</span></div><h3 class="font-['Fraunces'] text-2xl mb-2 font-normal" style="color: rgb(31, 59, 43);">SaaS Churn Prediction Engine</h3><p class="text-[14px] mb-6 leading-relaxed" style="color: rgb(74, 85, 77);">End-to-end churn project: explored account data, trained and evaluated a Gradient Boosting classifier, and shipped it as a six-tab Streamlit dashboard.</p><div class="grid grid-cols-3 gap-1.5 sm:gap-3 my-6 p-2.5 sm:p-4 rounded-xl shadow-sm w-full" style="background-color: var(--kpi-bg); border: 1px solid var(--kpi-border);"><div class="min-w-0 flex flex-col"><p class="font-mono text-[10px] sm:text-xs font-medium mb-1 kpi-label text-[#5A6F62] leading-tight">F1-Score</p><p class="text-sm sm:text-xl font-bold font-['Plus_Jakarta_Sans',sans-serif] kpi-val-green text-[#1C4830] leading-none">0.762</p></div><div class="min-w-0 flex flex-col"><p class="font-mono text-[10px] sm:text-xs font-medium mb-1 kpi-label text-[#5A6F62] leading-tight">ROC-AUC</p><p class="text-sm sm:text-xl font-bold font-['Plus_Jakarta_Sans',sans-serif] kpi-val-gold text-[#9A6A12] leading-none">0.876</p></div><div class="min-w-0 flex flex-col"><p class="font-mono text-[10px] sm:text-xs font-medium mb-1 kpi-label text-[#5A6F62] leading-tight">Dashboard</p><p class="text-sm sm:text-xl font-bold font-['Plus_Jakarta_Sans',sans-serif] kpi-val-teal text-[#1E5D6A] leading-none">6 Tabs</p></div></div><figure class="viz cp-chart"><div data-viz="churn"></div><figcaption>ROC-AUC. Gradient Boosting scored 0.876 on the held-out test set; 0.50 means random guessing.</figcaption></figure><div class="flex flex-wrap gap-1.5 mb-6"><span class="project-tech-pill px-2.5 py-1 rounded-md text-[11px] font-mono font-medium" style="background-color: rgb(239, 232, 218); color: rgb(54, 68, 58);">Python</span><span class="project-tech-pill px-2.5 py-1 rounded-md text-[11px] font-mono font-medium" style="background-color: rgb(239, 232, 218); color: rgb(54, 68, 58);">Gradient Boosting</span><span class="project-tech-pill px-2.5 py-1 rounded-md text-[11px] font-mono font-medium" style="background-color: rgb(239, 232, 218); color: rgb(54, 68, 58);">Streamlit</span><span class="project-tech-pill px-2.5 py-1 rounded-md text-[11px] font-mono font-medium" style="background-color: rgb(239, 232, 218); color: rgb(54, 68, 58);">Plotly</span></div></div><div class="project-card-footer pt-4 border-t flex flex-wrap items-center justify-between gap-3" style="border-color: rgb(234, 224, 207);"><div class="flex items-center gap-2.5"><a class="w-[120px] h-[40px] rounded-[8px] text-white text-[13px] font-semibold font-mono hover:opacity-90 flex items-center justify-center gap-1.5 shadow cursor-pointer text-center" href="https://saas-churn-prediction719.streamlit.app" rel="noopener noreferrer" style="background-color: rgb(28, 72, 48);" target="_blank"><span class="material-symbols-outlined text-[15px]">open_in_new</span><span>Live app</span></a><a class="project-gh-btn w-[120px] h-[40px] rounded-[8px] text-[13px] font-semibold font-mono hover:border-[#1C4830] flex items-center justify-center gap-1.5 cursor-pointer text-center shadow-sm" href="https://github.com/Pratham719/saas-churn-prediction" rel="noopener noreferrer" style="background-color: rgb(255, 255, 255); color: rgb(30, 46, 35); border: 1px solid rgb(220, 211, 193);" target="_blank"><svg class="w-4 h-4 flex-shrink-0 text-current" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><rect height="16" rx="3" width="20" x="2" y="4"></rect><line x1="2" x2="22" y1="8" y2="8"></line><path d="M5.5 12l2.5 2-2.5 2"></path><line x1="11" x2="15" y1="16" y2="16"></line></svg><span>GitHub</span></a></div><button class="project-brief-btn text-xs font-mono underline hover:opacity-80 transition-colors cursor-pointer min-h-[40px] flex items-center font-semibold" onclick="openProjectBrief('churn')" style="color: rgb(46, 83, 57);" type="button">Read Briefing</button></div></div><!-- PROJECT 3: Nassau Candy Margin --><div class="p-5 sm:p-7 rounded-2xl card-in-sec-a border shadow-lg flex flex-col justify-between hover:scale-[1.01] transition-all w-full" id="project-nassau"><div><div class="flex flex-row items-center justify-between gap-2 mb-3.5 w-full flex-nowrap"><div class="flex items-center flex-shrink-0"><span class="px-2.5 sm:px-3 py-1 rounded-full text-[10px] sm:text-[11px] font-mono font-semibold tracking-wide project-header-badge whitespace-nowrap" style="background-color: rgba(30, 68, 50, 0.85); color: rgb(110, 231, 183); border: 1px solid rgba(52, 211, 153, 0.3);">UNIFIED MENTOR</span></div><span class="font-['Caveat'] text-xl sm:text-2xl font-bold tracking-wide whitespace-nowrap flex-shrink-0" style="color: rgb(246, 188, 99);">Where profit sits</span></div><h3 class="font-['Fraunces'] text-2xl mb-2 font-normal" style="color: rgb(31, 59, 43);">Nassau Candy Margin and Profitability</h3><p class="text-[14px] mb-6 leading-relaxed" style="color: rgb(74, 85, 77);">Profitability analysis in Python: calculated margins by division and product, identified where profit concentrates, and delivered the findings in an interactive Streamlit dashboard.</p><div class="grid grid-cols-3 gap-1.5 sm:gap-3 my-6 p-2.5 sm:p-4 rounded-xl shadow-sm w-full" style="background-color: var(--kpi-bg); border: 1px solid var(--kpi-border);"><div class="min-w-0 flex flex-col"><p class="font-mono text-[10px] sm:text-xs font-medium mb-1 kpi-label text-[#5A6F62] leading-tight">Chocolate Share</p><p class="text-sm sm:text-xl font-bold font-['Plus_Jakarta_Sans',sans-serif] kpi-val-green text-[#1C4830] leading-none">95%+</p></div><div class="min-w-0 flex flex-col"><p class="font-mono text-[10px] sm:text-xs font-medium mb-1 kpi-label text-[#5A6F62] leading-tight">Top 5 SKU</p><p class="text-sm sm:text-xl font-bold font-['Plus_Jakarta_Sans',sans-serif] kpi-val-gold text-[#9A6A12] leading-none">~95%</p></div><div class="min-w-0 flex flex-col"><p class="font-mono text-[10px] sm:text-xs font-medium mb-1 kpi-label text-[#5A6F62] leading-tight">Analysis</p><p class="text-sm sm:text-xl font-bold font-['Plus_Jakarta_Sans',sans-serif] kpi-val-teal text-[#1E5D6A] leading-none">Gross Margin</p></div></div><figure class="viz cp-chart"><div data-viz="nassau"></div><figcaption>Share of gross profit by product, all 15.</figcaption></figure><div class="flex flex-wrap gap-1.5 mb-6"><span class="project-tech-pill px-2.5 py-1 rounded-md text-[11px] font-mono font-medium" style="background-color: rgb(239, 232, 218); color: rgb(54, 68, 58);">Python</span><span class="project-tech-pill px-2.5 py-1 rounded-md text-[11px] font-mono font-medium" style="background-color: rgb(239, 232, 218); color: rgb(54, 68, 58);">Pandas</span><span class="project-tech-pill px-2.5 py-1 rounded-md text-[11px] font-mono font-medium" style="background-color: rgb(239, 232, 218); color: rgb(54, 68, 58);">Streamlit</span><span class="project-tech-pill px-2.5 py-1 rounded-md text-[11px] font-mono font-medium" style="background-color: rgb(239, 232, 218); color: rgb(54, 68, 58);">Plotly</span></div></div><div class="project-card-footer pt-4 border-t flex flex-wrap items-center justify-between gap-3" style="border-color: rgb(234, 224, 207);"><div class="flex items-center gap-2.5"><a class="w-[120px] h-[40px] rounded-[8px] text-white text-[13px] font-semibold font-mono hover:opacity-90 flex items-center justify-center gap-1.5 shadow cursor-pointer text-center" href="https://margin-performance-dashboard.streamlit.app" rel="noopener noreferrer" style="background-color: rgb(28, 72, 48);" target="_blank"><span class="material-symbols-outlined text-[15px]">open_in_new</span><span>Live app</span></a><a class="project-gh-btn w-[120px] h-[40px] rounded-[8px] text-[13px] font-semibold font-mono hover:border-[#1C4830] flex items-center justify-center gap-1.5 cursor-pointer text-center shadow-sm" href="https://github.com/Pratham719/Nassau-Candy-Analysis-v2" rel="noopener noreferrer" style="background-color: rgb(255, 255, 255); color: rgb(30, 46, 35); border: 1px solid rgb(220, 211, 193);" target="_blank"><svg class="w-4 h-4 flex-shrink-0 text-current" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><rect height="16" rx="3" width="20" x="2" y="4"></rect><line x1="2" x2="22" y1="8" y2="8"></line><path d="M5.5 12l2.5 2-2.5 2"></path><line x1="11" x2="15" y1="16" y2="16"></line></svg><span>GitHub</span></a></div><button class="project-brief-btn text-xs font-mono underline hover:opacity-80 transition-colors cursor-pointer min-h-[40px] flex items-center font-semibold" onclick="openProjectBrief('nassau')" style="color: rgb(46, 83, 57);" type="button">Read Briefing</button></div></div><!-- PROJECT 4: Afficionado Coffee --><div class="p-5 sm:p-7 rounded-2xl card-in-sec-a border shadow-lg flex flex-col justify-between hover:scale-[1.01] transition-all w-full" id="project-coffee"><div><div class="flex flex-row items-center justify-between gap-2 mb-3.5 w-full flex-nowrap"><div class="flex items-center flex-shrink-0"><span class="px-2.5 sm:px-3 py-1 rounded-full text-[10px] sm:text-[11px] font-mono font-semibold tracking-wide project-header-badge whitespace-nowrap" style="background-color: rgba(30, 68, 50, 0.85); color: rgb(110, 231, 183); border: 1px solid rgba(52, 211, 153, 0.3);">UNIFIED MENTOR</span></div><span class="font-['Caveat'] text-xl sm:text-2xl font-bold tracking-wide whitespace-nowrap flex-shrink-0" style="color: rgb(246, 188, 99);">What drives revenue</span></div><h3 class="font-['Fraunces'] text-2xl mb-2 font-normal" style="color: rgb(31, 59, 43);">Afficionado Coffee Roasters</h3><p class="text-[14px] mb-6 leading-relaxed" style="color: rgb(74, 85, 77);">Retail sales analysis in Python: analysed transaction-level data, used Pareto analysis to find which products drive revenue, and deployed an interactive Streamlit dashboard.</p><div class="grid grid-cols-3 gap-1.5 sm:gap-3 my-6 p-2.5 sm:p-4 rounded-xl shadow-sm w-full" style="background-color: var(--kpi-bg); border: 1px solid var(--kpi-border);"><div class="min-w-0 flex flex-col"><p class="font-mono text-[10px] sm:text-xs font-medium mb-1 kpi-label text-[#5A6F62] leading-tight">Transactions</p><p class="text-sm sm:text-xl font-bold font-['Plus_Jakarta_Sans',sans-serif] kpi-val-green text-[#1C4830] leading-none">149K+</p></div><div class="min-w-0 flex flex-col"><p class="font-mono text-[10px] sm:text-xs font-medium mb-1 kpi-label text-[#5A6F62] leading-tight">80% Rev SKUs</p><p class="text-sm sm:text-xl font-bold font-['Plus_Jakarta_Sans',sans-serif] kpi-val-gold text-[#9A6A12] leading-none">42 / 80</p></div><div class="min-w-0 flex flex-col"><p class="font-mono text-[10px] sm:text-xs font-medium mb-1 kpi-label text-[#5A6F62] leading-tight">Top SKU Share</p><p class="text-sm sm:text-xl font-bold font-['Plus_Jakarta_Sans',sans-serif] kpi-val-teal text-[#1E5D6A] leading-none">Only 3%</p></div></div><figure class="viz cp-chart"><div data-viz="coffee"></div><figcaption>Cumulative revenue across 80 products, best first.</figcaption></figure><div class="flex flex-wrap gap-1.5 mb-6"><span class="project-tech-pill px-2.5 py-1 rounded-md text-[11px] font-mono font-medium" style="background-color: rgb(239, 232, 218); color: rgb(54, 68, 58);">Python</span><span class="project-tech-pill px-2.5 py-1 rounded-md text-[11px] font-mono font-medium" style="background-color: rgb(239, 232, 218); color: rgb(54, 68, 58);">Pandas</span><span class="project-tech-pill px-2.5 py-1 rounded-md text-[11px] font-mono font-medium" style="background-color: rgb(239, 232, 218); color: rgb(54, 68, 58);">Streamlit</span><span class="project-tech-pill px-2.5 py-1 rounded-md text-[11px] font-mono font-medium" style="background-color: rgb(239, 232, 218); color: rgb(54, 68, 58);">Matplotlib</span></div></div><div class="project-card-footer pt-4 border-t flex flex-wrap items-center justify-between gap-3" style="border-color: rgb(234, 224, 207);"><div class="flex items-center gap-2.5"><a class="w-[120px] h-[40px] rounded-[8px] text-white text-[13px] font-semibold font-mono hover:opacity-90 flex items-center justify-center gap-1.5 shadow cursor-pointer text-center" href="https://coffee-revenue-dashboard-2026.streamlit.app" rel="noopener noreferrer" style="background-color: rgb(28, 72, 48);" target="_blank"><span class="material-symbols-outlined text-[15px]">open_in_new</span><span>Live app</span></a><a class="project-gh-btn w-[120px] h-[40px] rounded-[8px] text-[13px] font-semibold font-mono hover:border-[#1C4830] flex items-center justify-center gap-1.5 cursor-pointer text-center shadow-sm" href="https://github.com/Pratham719/Afficionado-coffee-roster" rel="noopener noreferrer" style="background-color: rgb(255, 255, 255); color: rgb(30, 46, 35); border: 1px solid rgb(220, 211, 193);" target="_blank"><svg class="w-4 h-4 flex-shrink-0 text-current" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><rect height="16" rx="3" width="20" x="2" y="4"></rect><line x1="2" x2="22" y1="8" y2="8"></line><path d="M5.5 12l2.5 2-2.5 2"></path><line x1="11" x2="15" y1="16" y2="16"></line></svg><span>GitHub</span></a></div><button class="project-brief-btn text-xs font-mono underline hover:opacity-80 transition-colors cursor-pointer min-h-[40px] flex items-center font-semibold" onclick="openProjectBrief('coffee')" style="color: rgb(46, 83, 57);" type="button">Read Briefing</button></div></div></div><div class="hidden w-full transition-all duration-300 mt-2" id="project-brief-view">
+  <div class="p-6 sm:p-10 rounded-3xl card-in-sec-a border shadow-2xl relative overflow-hidden">
+    <div class="flex flex-wrap items-center justify-between gap-4 pb-6 mb-8 border-b border-[var(--border-color)]">
+      <button class="min-h-[44px] px-4 py-2 rounded-xl theme-inner border border-[var(--border-color)] text-xs font-mono theme-green font-semibold flex items-center gap-2 hover:border-[var(--accent-green)] transition-all cursor-pointer active:scale-95 shadow-sm" onclick="closeProjectBrief()" type="button">
+        <span class="material-symbols-outlined text-[18px]">arrow_back</span><span>Back to Projects</span>
+      </button>
+      <div class="flex items-center gap-2 font-mono text-xs theme-text-sub">
+        <span class="w-2 h-2 rounded-full animate-pulse" style="background-color:var(--accent-green);"></span>
+        <span>Project Case Study Brief</span>
+      </div>
+    </div>
+    <div class="mb-8" id="brief-header">
+      <div class="flex items-center justify-between gap-2 mb-3">
+        <span class="px-2 sm:px-3 py-0.5 rounded-full text-[10px] sm:text-xs font-mono font-semibold uppercase project-header-badge whitespace-nowrap shrink-0" id="brief-company"></span>
+        <span class="font-['Caveat'] text-lg sm:text-2xl theme-handwritten text-right whitespace-nowrap shrink-0 ml-auto" id="brief-category"></span>
+      </div>
+      <h3 class="font-['Fraunces'] text-3xl sm:text-4xl font-normal text-current" id="brief-title"></h3>
+    </div>
+    <div class="space-y-8">
+      <div>
+        <h4 class="font-mono text-xs font-bold uppercase tracking-wider theme-gold mb-3 flex items-center gap-2"><span class="material-symbols-outlined text-[17px]">target</span><span>01 // What it does</span></h4>
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <p class="text-sm sm:text-base leading-relaxed text-current max-w-2xl" id="brief-what"></p>
+          <div class="text-right shrink-0"><div class="text-lg sm:text-xl font-mono font-bold theme-green leading-none" id="brief-headline-val"></div><div class="text-[11px] font-mono theme-text-sub mt-1" id="brief-headline-label"></div></div>
+        </div>
+      </div>
+      <div>
+        <h4 class="font-mono text-xs font-bold uppercase tracking-wider theme-green mb-4 flex items-center gap-2"><span class="material-symbols-outlined text-[17px]">database</span><span>02 // The data</span></h4>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="p-4 rounded-xl theme-inner border border-[var(--border-color)]"><div class="text-[11px] font-mono uppercase theme-text-sub mb-1">Source</div><p class="text-sm leading-relaxed text-current" id="brief-data-source"></p></div>
+          <div class="p-4 rounded-xl theme-inner border border-[var(--border-color)]"><div class="text-[11px] font-mono uppercase theme-text-sub mb-1">Rows</div><p class="text-sm leading-relaxed text-current" id="brief-data-rows"></p></div>
+          <div class="p-4 rounded-xl theme-inner border border-[var(--border-color)]"><div class="text-[11px] font-mono uppercase theme-text-sub mb-1">Columns</div><p class="text-sm leading-relaxed text-current" id="brief-data-cols"></p></div>
+          <div class="p-4 rounded-xl theme-inner border border-[var(--border-color)]"><div class="text-[11px] font-mono uppercase theme-text-sub mb-1">Target</div><p class="text-sm leading-relaxed text-current" id="brief-data-target"></p></div>
+          <div class="p-4 rounded-xl theme-inner border border-[var(--border-color)] sm:col-span-2"><div class="text-[11px] font-mono uppercase theme-text-sub mb-1">What was messy</div><p class="text-sm leading-relaxed text-current" id="brief-data-messy"></p></div>
+        </div>
+      </div>
+      <div>
+        <h4 class="font-mono text-xs font-bold uppercase tracking-wider theme-gold mb-4 flex items-center gap-2"><span class="material-symbols-outlined text-[17px]">route</span><span>03 // How it was built</span></h4>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="p-4 rounded-xl theme-inner border border-[var(--border-color)]"><div class="font-mono text-xs font-bold theme-gold mb-1.5">Step 1</div><p class="text-xs sm:text-sm theme-text-sub leading-relaxed" id="brief-step-1"></p></div>
+          <div class="p-4 rounded-xl theme-inner border border-[var(--border-color)]"><div class="font-mono text-xs font-bold theme-gold mb-1.5">Step 2</div><p class="text-xs sm:text-sm theme-text-sub leading-relaxed" id="brief-step-2"></p></div>
+          <div class="p-4 rounded-xl theme-inner border border-[var(--border-color)]"><div class="font-mono text-xs font-bold theme-green mb-1.5">Step 3</div><p class="text-xs sm:text-sm theme-text-sub leading-relaxed" id="brief-step-3"></p></div>
+          <div class="p-4 rounded-xl theme-inner border border-[var(--border-color)]"><div class="font-mono text-xs font-bold theme-green mb-1.5">Step 4</div><p class="text-xs sm:text-sm theme-text-sub leading-relaxed" id="brief-step-4"></p></div>
+        </div>
+      </div>
+      <div>
+        <h4 class="font-mono text-xs font-bold uppercase tracking-wider theme-green mb-4 flex items-center gap-2"><span class="material-symbols-outlined text-[17px]">insights</span><span>04 // What came out</span></h4>
+        <div class="p-5 rounded-xl theme-inner border border-[var(--border-color)]">
+          <div class="text-xs font-mono theme-text-sub mb-1" id="brief-result-label"></div>
+          <div class="text-xs sm:text-sm font-mono font-bold theme-green mb-1" id="brief-result-val"></div>
+          <p class="text-xs theme-text-sub leading-relaxed" id="brief-result-exp"></p>
+          <p class="text-xs sm:text-sm font-mono theme-text-sub mt-3" id="brief-result-2"></p>
+          <div class="space-y-2 text-xs sm:text-sm theme-text-sub border-t border-[var(--border-color)] pt-4 mt-4">
+            <p class="flex items-start gap-2"><span class="material-symbols-outlined text-[15px] theme-green shrink-0 mt-[2px]">trending_up</span><span id="brief-note-1"></span></p>
+            <p class="flex items-start gap-2"><span class="material-symbols-outlined text-[15px] theme-gold shrink-0 mt-[2px]">trending_up</span><span id="brief-note-2"></span></p>
+          </div>
+        </div>
+      </div>
+      <div>
+        <h4 class="font-mono text-xs font-bold uppercase tracking-wider theme-green mb-3 flex items-center gap-2"><span class="material-symbols-outlined text-[17px]">layers</span><span>05 // Layers</span></h4>
+        <div class="flex flex-wrap gap-2" id="brief-tools"></div>
+      </div>
+      <div>
+        <h4 class="font-mono text-xs font-bold uppercase tracking-wider theme-gold mb-3 flex items-center gap-2"><span class="material-symbols-outlined text-[17px]">school</span><span>06 // What I learnt</span></h4>
+        <p class="text-sm leading-relaxed text-current" id="brief-learnt"></p>
+      </div>
+      <div class="flex flex-wrap items-center gap-4 pt-2" id="brief-links">
+        <a class="min-h-[44px] px-6 py-3 rounded-xl text-xs font-mono hover:opacity-90 flex items-center gap-2 shadow font-medium cursor-pointer" href="#" id="brief-link-live" rel="noopener noreferrer" target="_blank" style="background-color:var(--btn-primary-bg);color:var(--btn-primary-text);"><span class="material-symbols-outlined text-[16px]">visibility</span><span>Live Demo Application</span></a>
+        <a class="min-h-[44px] px-6 py-3 rounded-xl theme-inner text-xs font-mono hover:border-[var(--accent-green)] border border-[var(--border-color)] flex items-center gap-2 text-current cursor-pointer font-medium" href="#" id="brief-link-source" rel="noopener noreferrer" target="_blank"><span class="material-symbols-outlined text-[16px]">code</span><span>GitHub Source Code</span></a>
+      </div>
+    </div>
+    <div class="pt-8 mt-10 border-t border-[var(--border-color)] flex items-center justify-between">
+      <button class="min-h-[44px] px-5 py-2.5 rounded-xl theme-inner border border-[var(--border-color)] text-xs font-mono theme-green font-semibold flex items-center gap-2 hover:border-[var(--accent-green)] transition-all cursor-pointer active:scale-95 shadow-sm" onclick="closeProjectBrief()" type="button">
+        <span class="material-symbols-outlined text-[18px]">arrow_back</span><span>Back to Projects</span>
+      </button>
+      <span class="text-xs font-mono theme-text-sub font-medium">Pratham Rangoonwala · Applied Folio</span>
+    </div>
+  </div>
+</div>
+</div>
+    </section>    <!-- 05: EXPERIENCE & EDUCATION SECTION -->
+    <section class="py-20 px-6 lg:px-12 w-full sec-color-b transition-colors" id="experience">
+      <div class="max-w-7xl mx-auto">
+        <div class="grid-12 flex flex-col gap-3 mb-12">
+          <span class="font-mono text-xs theme-green font-bold uppercase tracking-wider">05 // Practical Experience &amp; Studies</span>
+          <h2 class="font-['Fraunces'] text-4xl sm:text-5xl font-normal tracking-tight">Experience &amp; Education</h2>
+          <p class="theme-text-sub text-base max-w-2xl">Vertical timeline of industry internships and collegiate studies, ordered newest first.</p>
+        </div>
+
+        <div class="relative pl-6 sm:pl-8 space-y-10 before:absolute before:left-2 before:top-3 before:bottom-3 before:w-[2px] before:bg-gradient-to-b before:from-[#2F5233] via-[#9A6A12] before:to-[#2F5233]">
+          <div class="relative group">
+            <div class="absolute w-5 h-5 rounded-full theme-inner border border-[var(--accent-green)] flex items-center justify-center -left-[25px] sm:-left-[33px] top-1/2 -translate-y-1/2"><div class="w-2.5 h-2.5 rounded-full" style="background-color:var(--accent-green);"></div></div>
+            <div class="p-7 rounded-2xl card-in-sec-b border shadow-lg">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
+                <div><h3 class="font-['Fraunces'] text-2xl">Data Science Intern</h3><p class="text-sm font-semibold theme-green">Naviotech Solution Pvt. Ltd.</p></div>
+                <span class="text-xs font-mono theme-green theme-inner px-3 py-1 rounded-full border border-[var(--border-color)] w-fit font-medium">August 15 – October 15, 2026</span>
+              </div>
+              <p class="text-xs sm:text-sm theme-text-sub leading-relaxed mb-4">Built two production-ready Streamlit applications powered by statistical and gradient-boosted ML models:</p>
+              <div class="flex flex-wrap gap-3">
+                <a class="inline-flex items-center gap-1.5 min-h-[40px] px-3 py-1.5 rounded-lg theme-inner border border-[var(--border-color)] text-xs font-mono hover:border-[var(--accent-green)]" href="#project-flight" onclick="spotlightProject('project-flight')"><span class="material-symbols-outlined text-[15px]">arrow_forward</span><span>Flight Fare Intelligence</span></a>
+                <a class="inline-flex items-center gap-1.5 min-h-[40px] px-3 py-1.5 rounded-lg theme-inner border border-[var(--border-color)] text-xs font-mono hover:border-[var(--accent-green)]" href="#project-churn" onclick="spotlightProject('project-churn')"><span class="material-symbols-outlined text-[15px]">arrow_forward</span><span>SaaS Churn Prediction</span></a>
+              </div>
+            </div>
+          </div>
+
+          <div class="relative group">
+            <div class="absolute w-5 h-5 rounded-full theme-inner border border-[var(--accent-gold)] flex items-center justify-center -left-[25px] sm:-left-[33px] top-1/2 -translate-y-1/2"><div class="w-2.5 h-2.5 rounded-full" style="background-color:var(--accent-gold);"></div></div>
+            <div class="p-7 rounded-2xl card-in-sec-b border shadow-lg">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
+                <div><h3 class="font-['Fraunces'] text-2xl">Data Analyst Intern</h3><p class="text-sm font-semibold theme-gold">Unified Mentor</p></div>
+                <span class="text-xs font-mono theme-gold theme-inner px-3 py-1 rounded-full border border-[var(--border-color)] w-fit font-medium">February 5 – May 5, 2026</span>
+              </div>
+              <p class="text-xs sm:text-sm theme-text-sub leading-relaxed mb-4">Analysed large real-world retail datasets using Python (Pandas), Streamlit, and Plotly to expose margin concentration and revenue drivers:</p>
+              <div class="flex flex-wrap gap-3">
+                <a class="inline-flex items-center gap-1.5 min-h-[40px] px-3 py-1.5 rounded-lg theme-inner border border-[var(--border-color)] text-xs font-mono hover:border-[var(--accent-gold)]" href="#project-nassau" onclick="spotlightProject('project-nassau')"><span class="material-symbols-outlined text-[15px]">arrow_forward</span><span>Nassau Candy Profitability</span></a>
+                <a class="inline-flex items-center gap-1.5 min-h-[40px] px-3 py-1.5 rounded-lg theme-inner border border-[var(--border-color)] text-xs font-mono hover:border-[var(--accent-gold)]" href="#project-coffee" onclick="spotlightProject('project-coffee')"><span class="material-symbols-outlined text-[15px]">arrow_forward</span><span>Afficionado Coffee Roasters</span></a>
+              </div>
+            </div>
+          </div>
+
+          <div class="relative group">
+            <div class="absolute w-5 h-5 rounded-full theme-inner border border-[var(--accent-green)] flex items-center justify-center -left-[25px] sm:-left-[33px] top-1/2 -translate-y-1/2"><div class="w-2.5 h-2.5 rounded-full" style="background-color:var(--accent-green);"></div></div>
+            <div class="p-7 rounded-2xl card-in-sec-b border shadow-lg">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
+                <div><h3 class="font-['Fraunces'] text-2xl">Integrated MSc in Information Technology</h3><p class="text-sm font-semibold theme-green">SDJ International College, Surat</p></div>
+                <span class="text-xs font-mono theme-green theme-inner px-3 py-1 rounded-full border border-[var(--border-color)] w-fit font-medium">2025 – 2030 (Ongoing)</span>
+              </div>
+              <p class="text-xs sm:text-sm theme-text-sub leading-relaxed">5-year integrated postgraduate program focusing on statistical foundations, relational database systems (MySQL/MariaDB), Python, and applied machine learning.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-14 pt-10 border-t border-[var(--border-color)]">
+          <h4 class="text-xs font-mono theme-gold uppercase font-bold tracking-wider mb-6">Learning &amp; Recognition</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <div class="p-5 rounded-xl card-in-sec-b border flex flex-col justify-between shadow-sm"><div class="flex items-center justify-between mb-3"><span class="material-symbols-outlined theme-green">bar_chart</span><span class="px-2 py-0.5 rounded text-[11px] font-mono bg-[#2F5233] text-[#FAF6EE]">Completed</span></div><div><h5 class="font-['Fraunces'] text-lg">Data Visualisation Job Simulation</h5><p class="text-xs font-mono theme-text-sub mt-1">Tata (Forage)</p></div></div>
+            <div class="p-5 rounded-xl card-in-sec-b border flex flex-col justify-between shadow-sm"><div class="flex items-center justify-between mb-3"><span class="material-symbols-outlined theme-gold">school</span><span class="px-2 py-0.5 rounded text-[11px] font-mono bg-[#2F5233] text-[#FAF6EE]">Completed</span></div><div><h5 class="font-['Fraunces'] text-lg">Pandas Course Certificate</h5><p class="text-xs font-mono theme-text-sub mt-1">Kaggle</p></div></div>
+            <div class="p-5 rounded-xl card-in-sec-b border flex flex-col justify-between shadow-sm"><div class="flex items-center justify-between mb-3"><span class="material-symbols-outlined theme-green">database</span><span class="px-2 py-0.5 rounded text-[11px] font-mono bg-[#2F5233] text-[#FAF6EE]">July 2026</span></div><div><h5 class="font-['Fraunces'] text-lg">SQL (Basic)</h5><p class="text-xs font-mono theme-text-sub mt-1">HackerRank</p></div></div>
+            <div class="p-5 rounded-xl card-in-sec-b border flex flex-col justify-between shadow-sm"><div class="flex items-center justify-between mb-3"><span class="material-symbols-outlined theme-gold">emoji_events</span><span class="px-2 py-0.5 rounded text-[11px] font-mono bg-[#9A6A12] text-[#FAF6EE] font-bold">1st Place</span></div><div><h5 class="font-['Fraunces'] text-lg">Game of Code Winner</h5><p class="text-xs font-mono theme-text-sub mt-1">Inferno Tech Fest (60+ teams)</p></div></div>
+          </div>
+        </div>
+      </div>
+    </section>    <!-- 06: INTERACTIVE TERMINAL SECTION -->
+    <section class="py-20 px-6 lg:px-12 w-full sec-color-a transition-colors" id="terminal">
+      <div class="max-w-7xl mx-auto">
+        <div class="grid-12 flex flex-col gap-3 mb-8">
+          <span class="font-mono text-xs theme-green font-bold uppercase tracking-wider">06 // Interactive Console</span>
+          <h2 class="font-['Fraunces'] text-4xl sm:text-5xl font-normal tracking-tight">Interactive Terminal Simulation</h2>
+          <p class="text-xs sm:text-sm theme-text-sub">Client-side shell supporting <code class="font-mono px-1 rounded theme-inner border border-[var(--border-color)]">Tab</code> autocomplete and <code class="font-mono px-1 rounded theme-inner border border-[var(--border-color)]">↑/↓</code> command history. Execute commands or click chips below.</p>
+        </div>
+        <div class="w-full rounded-2xl terminal-container shadow-2xl overflow-hidden">
+          <div class="px-4 sm:px-6 py-3 terminal-header flex items-center justify-between gap-2 border-b">
+            <div class="flex items-center gap-2 min-w-0"><span class="w-3 h-3 rounded-full bg-[#BA1A1A]"></span><span class="w-3 h-3 rounded-full bg-[#E5B869]"></span><span class="w-3 h-3 rounded-full bg-[#34D399]"></span><span class="font-mono text-[11px] sm:text-xs terminal-muted ml-2 truncate">pratham@datascience: ~/portfolio</span></div>
+            <div class="flex items-center gap-1.5 font-mono text-[11px] sm:text-xs terminal-prompt"><span class="w-2 h-2 rounded-full terminal-cursor animate-pulse"></span><span>zsh <span class="hidden sm:inline">(simulated)</span></span></div>
+          </div>
+          <div class="px-6 py-3 terminal-toolbar flex flex-wrap items-center gap-2 border-b text-xs font-mono">
+            <span class="terminal-muted mr-1">CHIPS:</span>
+            <button class="min-h-[30px] px-2.5 py-1 rounded terminal-chip-btn cursor-pointer" onclick="runCli('help')" type="button">help</button>
+            <button class="min-h-[30px] px-2.5 py-1 rounded terminal-chip-btn cursor-pointer" onclick="runCli('about')" type="button">about</button>
+            <button class="min-h-[30px] px-2.5 py-1 rounded terminal-chip-btn text-[#E5B869] font-bold cursor-pointer" onclick="runCli('skills')" type="button">skills</button>
+            <button class="min-h-[30px] px-2.5 py-1 rounded terminal-chip-btn cursor-pointer" onclick="runCli('projects')" type="button">projects</button>
+            <button class="min-h-[30px] px-2.5 py-1 rounded terminal-chip-btn cursor-pointer" onclick="runCli('experience')" type="button">experience</button>
+            <button class="min-h-[30px] px-2.5 py-1 rounded terminal-chip-btn cursor-pointer" onclick="runCli('education')" type="button">education</button>
+            <button class="min-h-[30px] px-2.5 py-1 rounded terminal-chip-btn cursor-pointer" onclick="runCli('certifications')" type="button">certifications</button>
+            <button class="min-h-[30px] px-2.5 py-1 rounded terminal-chip-btn cursor-pointer" onclick="runCli('achievements')" type="button">achievements</button>
+            <button class="min-h-[30px] px-2.5 py-1 rounded terminal-chip-btn cursor-pointer" onclick="runCli('github')" type="button">github</button>
+            <button class="min-h-[30px] px-2.5 py-1 rounded terminal-chip-btn cursor-pointer" onclick="runCli('linkedin')" type="button">linkedin</button>
+            <button class="min-h-[30px] px-2.5 py-1 rounded terminal-chip-btn cursor-pointer" onclick="runCli('contact')" type="button">contact</button>
+            <button class="min-h-[30px] px-2.5 py-1 rounded terminal-chip-btn cursor-pointer" onclick="runCli('joke')" type="button">joke</button>
+            <button class="min-h-[30px] px-2.5 py-1 rounded border border-[#334155] terminal-muted hover:text-white ml-auto cursor-pointer" onclick="clearCli()" type="button">clear</button>
+          </div>
+          <div class="p-6 font-mono text-xs h-72 overflow-y-auto space-y-2.5 leading-relaxed terminal-output-text" id="cli-output">
+            <div class="terminal-muted">[Interactive terminal simulation. Does not connect to a real remote server.]</div>
+            <div>Welcome to Pratham's portfolio console. Type <span class="terminal-gold font-bold">help</span> to list commands, press <span class="terminal-prompt">Tab</span> to autocomplete, or click any chip above.</div>
+          </div>
+          <div class="px-6 py-4 bg-[#0A1420] border-t border-[#233547] flex items-center gap-3 font-mono text-xs">
+            <span class="terminal-prompt font-bold">pratham:~$</span>
+            <input aria-label="Interactive terminal input" class="flex-1 bg-transparent border-0 focus:outline-none text-[#F1F5F9] placeholder-[#94A3B8]/60" id="cli-input" onkeydown="handleCliKey(event)" placeholder="Type a command (help, skills, projects, lab, linkedin)..." type="text" />
+            <span class="w-2 h-4 terminal-cursor animate-pulse"></span>
+          </div>
+        </div>
+      </div>
+    </section>    <!-- 07: DATA SCIENCE WORKBENCH (#lab) -->
+    <section class="py-20 px-6 lg:px-12 w-full sec-color-b transition-colors" id="lab">
+      <div class="max-w-7xl mx-auto">
+        <div class="grid-12 flex flex-col gap-3 mb-12">
+          <span class="font-mono text-xs theme-gold font-bold uppercase tracking-wider">07 // Interactive Data Science Lab</span>
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div>
+              <h2 class="font-['Fraunces'] text-4xl sm:text-5xl font-normal tracking-tight">The Data Science Workbench</h2>
+              <p class="theme-text-sub text-base max-w-2xl mt-2">Four live sandboxes in plain JS and Canvas: threshold tuning on a churn model, then the three averages, the five-number summary, and two samples that share a mean but not a spread.</p>
+            </div>
+            <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full theme-card border text-xs font-mono theme-green font-semibold w-fit"><span class="w-1.5 h-1.5 rounded-full animate-pulse" style="background-color:var(--accent-green);"></span><span>Live Averages &amp; Spread</span></span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- EXP 01: Decision Threshold & ROC -->
+          <div class="p-6 rounded-2xl card-in-sec-b border shadow-lg flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <div class="flex items-center gap-2"><span class="material-symbols-outlined theme-green text-[22px]">analytics</span><span class="font-mono text-[11px] uppercase tracking-wider theme-text-sub font-semibold">Exp 01 · Classification</span></div>
+                <span class="text-[11px] font-mono theme-inner px-2.5 py-0.5 rounded theme-gold font-semibold border border-[var(--border-color)]">SaaS Churn</span>
+              </div>
+              <h3 class="font-['Fraunces'] text-2xl mb-1.5">Decision Threshold &amp; ROC Explorer</h3>
+              <p class="text-xs theme-text-sub mb-4 leading-relaxed">Slide cutoff <code class="font-mono">τ</code> across 120 scored B2B accounts. Watch the Confusion Matrix, Precision–Recall balance, and ROC operating point update live.</p>
+              <div class="lab-metrics-strip">
+                <div class="lab-metric-box"><span class="lab-metric-k">Precision</span><span class="lab-metric-v theme-green" id="lab1-prec">0.00</span></div>
+                <div class="lab-metric-box"><span class="lab-metric-k">Recall</span><span class="lab-metric-v theme-gold" id="lab1-rec">0.00</span></div>
+                <div class="lab-metric-box"><span class="lab-metric-k">F1-Score</span><span class="lab-metric-v" id="lab1-f1">0.00</span></div>
+                <div class="lab-metric-box"><span class="lab-metric-k">ROC-AUC</span><span class="lab-metric-v" id="lab1-auc">0.00</span></div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 mb-3 items-stretch">
+                <div class="sm:col-span-7 lab-canvas-wrap"><canvas class="lab-canvas" id="lab1-canvas" style="height:185px;cursor:default;" aria-label="ROC Curve"></canvas></div>
+                <div class="sm:col-span-5 p-3 rounded-xl theme-inner border border-[var(--border-color)] flex flex-col justify-center">
+                  <div class="text-[10px] font-mono uppercase theme-text-sub mb-2 text-center font-semibold">Confusion Matrix (n=120)</div>
+                  <div class="lab-cm-grid">
+                    <div></div><div class="lab-cm-axis">Pred +</div><div class="lab-cm-axis">Pred −</div>
+                    <div class="lab-cm-axis" style="writing-mode:vertical-rl;transform:rotate(180deg);">Act +</div>
+                    <div class="lab-cm-cell" id="cm-tp"><div class="lab-cm-num theme-green" id="cm-tp-v">0</div><div class="lab-cm-tag">TP</div></div>
+                    <div class="lab-cm-cell" id="cm-fn"><div class="lab-cm-num" style="color:var(--accent-coral);" id="cm-fn-v">0</div><div class="lab-cm-tag">FN</div></div>
+                    <div class="lab-cm-axis" style="writing-mode:vertical-rl;transform:rotate(180deg);">Act −</div>
+                    <div class="lab-cm-cell" id="cm-fp"><div class="lab-cm-num theme-gold" id="cm-fp-v">0</div><div class="lab-cm-tag">FP</div></div>
+                    <div class="lab-cm-cell" id="cm-tn"><div class="lab-cm-num" id="cm-tn-v">0</div><div class="lab-cm-tag">TN</div></div>
+                  </div>
+                </div>
+              </div>
+              <div class="lab-row"><span class="lab-label">Classification Threshold (τ)</span><span class="lab-val" id="lab1-thresh-val">0.50</span></div>
+              <input aria-label="Classification threshold tau" class="lab-range" id="lab1-thresh" max="0.95" min="0.05" step="0.01" type="range" value="0.50" />
+              <div class="lab-chips">
+                <button class="lab-chip" onclick="Lab1.setOptimal()" type="button">Optimal F1</button>
+                <button class="lab-chip" onclick="Lab1.setPreset(0.30)" type="button">High Recall (0.30)</button>
+                <button class="lab-chip" onclick="Lab1.setPreset(0.72)" type="button">High Precision (0.72)</button>
+                <button class="lab-chip" onclick="Lab1.resample()" type="button">↻ Resample</button>
+              </div>
+            </div>
+            <div class="pt-4 mt-4 border-t border-[var(--border-color)] flex justify-between items-center text-xs font-mono theme-text-sub"><span id="lab1-net">Est. Retention Impact: ₹0</span><span class="theme-handwritten font-['Caveat'] text-lg">precision vs recall</span></div>
+          </div>
+
+          <!-- EXP 02: Mean, Median & Mode -->
+          <div class="p-6 rounded-2xl card-in-sec-b border shadow-lg flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <div class="flex items-center gap-2"><span class="material-symbols-outlined theme-green text-[22px]">functions</span><span class="font-mono text-[11px] uppercase tracking-wider theme-text-sub font-semibold">Exp 02 · Averages</span></div>
+                <span class="text-[11px] font-mono theme-inner px-2.5 py-0.5 rounded theme-green font-semibold border border-[var(--border-color)]">Drag the dots</span>
+              </div>
+              <h3 class="font-['Fraunces'] text-2xl mb-1.5">Mean, Median &amp; Mode</h3>
+              <p class="text-xs theme-text-sub mb-4 leading-relaxed">Nine daily tips sit on a number line. Drag any dot, then drag the tenth <strong class="font-semibold">outlier</strong> far to the right and watch which average follows it.</p>
+              <div class="lab-metrics-strip">
+                <div class="lab-metric-box"><span class="lab-metric-k">Mean</span><span class="lab-metric-v theme-green" id="lab2-mean">0.0</span></div>
+                <div class="lab-metric-box"><span class="lab-metric-k">Median</span><span class="lab-metric-v theme-gold" id="lab2-med">0.0</span></div>
+                <div class="lab-metric-box"><span class="lab-metric-k">Mode</span><span class="lab-metric-v" id="lab2-mode">0</span></div>
+                <div class="lab-metric-box"><span class="lab-metric-k">Outlier</span><span class="lab-metric-v" style="color:var(--accent-coral)" id="lab2-out">0</span></div>
+              </div>
+              <div class="lab-canvas-wrap mb-2"><canvas class="lab-canvas lab-canvas-drag" id="lab2-canvas" style="height:186px" aria-label="Number line with nine draggable points, one draggable outlier, and mean, median and mode markers"></canvas></div>
+              <div class="p-2.5 rounded-lg theme-inner border border-[var(--border-color)] text-[11px] font-mono theme-text-sub" id="lab2-verdict">Drag a dot to see which average moves.</div>
+              <div class="lab-chips">
+                <button class="lab-chip" onclick="Lab2.sendOutlier()" type="button">Send outlier far right</button>
+                <button class="lab-chip" onclick="Lab2.reset()" type="button">Reset points</button>
+              </div>
+            </div>
+            <div class="pt-4 mt-4 border-t border-[var(--border-color)] flex justify-between items-center text-xs font-mono theme-text-sub"><span>Mean runs · median barely moves · mode does not care</span><span class="theme-handwritten font-['Caveat'] text-lg">sensitive vs robust</span></div>
+          </div>
+
+          <!-- EXP 03: Quartiles & Box Plot -->
+          <div class="p-6 rounded-2xl card-in-sec-b border shadow-lg flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <div class="flex items-center gap-2"><span class="material-symbols-outlined theme-gold text-[22px]">bar_chart</span><span class="font-mono text-[11px] uppercase tracking-wider theme-text-sub font-semibold">Exp 03 · Spread</span></div>
+                <span class="text-[11px] font-mono theme-inner px-2.5 py-0.5 rounded theme-gold font-semibold border border-[var(--border-color)]">Box plot</span>
+              </div>
+              <h3 class="font-['Fraunces'] text-2xl mb-1.5">Quartiles &amp; Box Plot</h3>
+              <p class="text-xs theme-text-sub mb-4 leading-relaxed">The same kind of point cloud, now with a box plot above it: Q1, the median, Q3, the IQR box, whiskers at 1.5&times;IQR, and any point past them flagged as an outlier.</p>
+              <div class="lab-metrics-strip">
+                <div class="lab-metric-box"><span class="lab-metric-k">Q1</span><span class="lab-metric-v theme-green" id="lab3-q1">0.0</span></div>
+                <div class="lab-metric-box"><span class="lab-metric-k">Median</span><span class="lab-metric-v theme-gold" id="lab3-med">0.0</span></div>
+                <div class="lab-metric-box"><span class="lab-metric-k">Q3</span><span class="lab-metric-v" id="lab3-q3">0.0</span></div>
+                <div class="lab-metric-box"><span class="lab-metric-k">IQR</span><span class="lab-metric-v" style="color:var(--accent-coral)" id="lab3-iqr">0.0</span></div>
+              </div>
+              <div class="lab-canvas-wrap mb-2"><canvas class="lab-canvas lab-canvas-drag" id="lab3-canvas" style="height:200px" aria-label="Box plot with quartiles, whiskers and flagged outliers above a draggable dot strip"></canvas></div>
+              <div class="p-2.5 rounded-lg theme-inner border border-[var(--border-color)] text-[11px] font-mono theme-text-sub" id="lab3-verdict">Drag a point to move the box.</div>
+              <div class="lab-chips">
+                <button class="lab-chip" onclick="Lab3.reset()" type="button">Reset points</button>
+                <button class="lab-chip" onclick="Lab3.addOutlier()" type="button">Push one point out</button>
+              </div>
+            </div>
+            <div class="pt-4 mt-4 border-t border-[var(--border-color)] flex justify-between items-center text-xs font-mono theme-text-sub"><span>Box = middle 50% · whisker = 1.5&times;IQR · dot beyond = outlier</span><span class="theme-handwritten font-['Caveat'] text-lg">five-number summary</span></div>
+          </div>
+
+          <!-- EXP 04: Same Mean, Different Spread -->
+          <div class="p-6 rounded-2xl card-in-sec-b border shadow-lg flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <div class="flex items-center gap-2"><span class="material-symbols-outlined text-[22px]" style="color:var(--accent-coral)">swap_horiz</span><span class="font-mono text-[11px] uppercase tracking-wider theme-text-sub font-semibold">Exp 04 · Variance</span></div>
+                <span class="text-[11px] font-mono theme-inner px-2.5 py-0.5 rounded font-semibold border border-[var(--border-color)]" style="color:var(--accent-coral)">Same centre</span>
+              </div>
+              <h3 class="font-['Fraunces'] text-2xl mb-1.5">Same Mean, Different Spread</h3>
+              <p class="text-xs theme-text-sub mb-4 leading-relaxed">Two nine-day samples with the <strong class="font-semibold">same mean</strong>. Stretch one with the spread slider: the mean stays put while the standard deviation grows.</p>
+              <div class="lab-metrics-strip">
+                <div class="lab-metric-box"><span class="lab-metric-k">Mean A</span><span class="lab-metric-v theme-green" id="lab4-ma">0.0</span></div>
+                <div class="lab-metric-box"><span class="lab-metric-k">Mean B</span><span class="lab-metric-v theme-green" id="lab4-mb">0.0</span></div>
+                <div class="lab-metric-box"><span class="lab-metric-k">SD A</span><span class="lab-metric-v theme-gold" id="lab4-sda">0.0</span></div>
+                <div class="lab-metric-box"><span class="lab-metric-k">SD B</span><span class="lab-metric-v theme-gold" id="lab4-sdb">0.0</span></div>
+              </div>
+              <div class="lab-canvas-wrap mb-2"><canvas class="lab-canvas" id="lab4-canvas" style="height:186px;cursor:default" aria-label="Two dot strips with equal means and different spread"></canvas></div>
+              <div class="p-2.5 rounded-lg theme-inner border border-[var(--border-color)] text-[11px] font-mono theme-text-sub" id="lab4-verdict">Both samples sit on the same mean.</div>
+              <div class="lab-row"><span class="lab-label">Spread of sample B (&times; A)</span><span class="lab-val" id="lab4-spread-val">1.60&times;</span></div>
+              <input aria-label="Spread multiplier for sample B" class="lab-range" id="lab4-spread" max="2.5" min="0.3" step="0.05" type="range" value="1.6" />
+              <div class="lab-chips">
+                <button class="lab-chip" onclick="Lab4.setSpread(0.4)" type="button">Tight (0.4&times;)</button>
+                <button class="lab-chip" onclick="Lab4.setSpread(2.4)" type="button">Wide (2.4&times;)</button>
+              </div>
+            </div>
+            <div class="pt-4 mt-4 border-t border-[var(--border-color)] flex justify-between items-center text-xs font-mono theme-text-sub"><span>Mean = centre · SD = spread</span><span class="theme-handwritten font-['Caveat'] text-lg">two samples, one average</span></div>
+          </div>
+        </div>
+      </div>
+    </section>    <!-- 08: CONTACT SECTION -->
+    <section class="py-20 px-6 lg:px-12 w-full sec-color-a transition-colors" id="contact">
+      <div class="max-w-7xl mx-auto">
+        <div class="p-8 sm:p-14 rounded-3xl card-in-sec-a border shadow-2xl relative overflow-hidden">
+          <div class="max-w-2xl relative z-10">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full theme-inner theme-green text-xs font-mono mb-4 border border-[var(--border-color)]"><span class="w-2 h-2 rounded-full" style="background-color:var(--accent-green);"></span><span>Open Inquiry Channel</span></div>
+            <h2 class="font-['Fraunces'] text-4xl sm:text-5xl font-normal mb-4">Interested in Collaborating?</h2>
+            <p class="theme-text-sub text-base sm:text-lg mb-8 leading-relaxed">Currently seeking internships in Data Analytics and Data Science. Ready to perform exploratory analysis, train ML baselines, and deliver clean Streamlit applications.</p>
+            <div class="flex flex-wrap items-center gap-3.5">
+              <a class="min-h-[44px] px-6 py-3.5 rounded-xl text-sm font-semibold hover:opacity-90 shadow-lg flex items-center gap-2 cursor-pointer" href="mailto:prathamrangoon2007@gmail.com" style="background-color:var(--btn-primary-bg);color:var(--btn-primary-text);"><span class="material-symbols-outlined text-[18px]">mail</span><span>Direct Email Inquiry</span></a>
+              <button class="min-h-[44px] px-5 py-3.5 rounded-xl border text-sm font-medium hover:border-[var(--accent-green)] flex items-center gap-2 cursor-pointer" onclick="copyEmail(this)" style="background-color:var(--btn-secondary-bg);color:var(--btn-secondary-text);border-color:var(--btn-secondary-border);" type="button"><span class="material-symbols-outlined text-[18px]">content_copy</span><span>Copy Email</span></button>
+              <a class="min-h-[44px] px-5 py-3.5 rounded-xl border text-sm font-medium hover:border-[var(--accent-green)] flex items-center gap-2" href="https://github.com/Pratham719" rel="noopener noreferrer" style="background-color:var(--btn-secondary-bg);color:var(--btn-secondary-text);border-color:var(--btn-secondary-border);" target="_blank"><span class="material-symbols-outlined text-[18px]">terminal</span><span>GitHub</span></a>
+              <a class="min-h-[44px] px-5 py-3.5 rounded-xl border text-sm font-medium hover:border-[var(--accent-gold)] flex items-center gap-2" href="https://www.linkedin.com/in/pratham-ds" rel="noopener noreferrer" style="background-color:var(--btn-secondary-bg);color:var(--btn-secondary-text);border-color:var(--btn-secondary-border);" target="_blank"><span class="material-symbols-outlined text-[18px]">share</span><span>LinkedIn</span></a>
+            </div>
+          </div>
+          <div class="mt-14 pt-8 border-t border-[var(--border-color)] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div><span class="font-['Fraunces'] text-xl">Pratham Rangoonwala</span><p class="text-xs theme-text-sub">SDJ International College, Surat • Integrated MSc IT (2025–2030)</p></div>
+            <p class="font-['Caveat'] text-2xl theme-handwritten">woven with data, curiosity, and pastoral quietude</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="w-full py-8 border-t border-[var(--border-color)] text-xs font-mono theme-text-sub transition-colors" style="background-color:var(--footer-bg);">
+    <div class="w-full max-w-7xl mx-auto px-6 lg:px-12 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-2"><span class="material-symbols-outlined theme-green text-[18px]">eco</span><span>© 2026 Pratham Rangoonwala · Surat, India</span></div>
+      <div>Integrated MSc IT Student at SDJ International College</div>
+    </div>
+  </footer>  <script>
+    (function () {
+      'use strict';
+
+      function applyTheme(theme) {
+        document.documentElement.setAttribute('data-theme', theme);
+        try { localStorage.setItem('pratham-ds-theme', theme); } catch (e) {}
+        const stars = document.getElementById('stars-layer');
+        const musings = document.getElementById('hero-musings');
+        const edIcon = document.getElementById('hero-edition-icon');
+        const edText = document.getElementById('hero-edition-text');
+        const hCmd = document.getElementById('hero-term-cmd');
+        const hWt = document.getElementById('hero-term-weights');
+        if (theme === 'day') {
+          if (stars) stars.style.opacity = '0.12';
+          if (musings) musings.textContent = '✦ sunlit meadows; terminal online';
+          if (edIcon) edIcon.textContent = 'light_mode';
+          if (edText) edText.textContent = 'Day Sky Edition';
+          if (hCmd) hCmd.textContent = 'python -m day_watch';
+          if (hWt) hWt.textContent = 'curiosity_day_mode.bin';
+        } else {
+          if (stars) stars.style.opacity = '1';
+          if (musings) musings.textContent = '✦ fireflies active; terminal online';
+          if (edIcon) edIcon.textContent = 'dark_mode';
+          if (edText) edText.textContent = 'Night Sky Edition';
+          if (hCmd) hCmd.textContent = 'python -m night_watch';
+          if (hWt) hWt.textContent = 'curiosity_night_mode.bin';
+        }
+        if (window.redrawAllLabs) window.redrawAllLabs();
+      }
+
+      window.toggleTheme = function () {
+        const cur = document.documentElement.getAttribute('data-theme') || 'day';
+        applyTheme(cur === 'day' ? 'night' : 'day');
+      };
+
+      let saved = 'day';
+      try { const s = localStorage.getItem('pratham-ds-theme'); if (s === 'day' || s === 'night') saved = s; } catch (e) {}
+      applyTheme(saved);
+
+      window.toggleMobileMenu = function () {
+        const d = document.getElementById('mobile-nav-drawer');
+        const b = document.getElementById('mobile-menu-btn');
+        const i = document.getElementById('mobile-menu-icon');
+        if (!d) return;
+        const show = d.classList.contains('hidden');
+        d.classList.toggle('hidden', !show);
+        if (b) b.setAttribute('aria-expanded', String(show));
+        if (i) i.textContent = show ? 'close' : 'menu';
+      };
+
+      window.closeMobileMenu = function () {
+        const d = document.getElementById('mobile-nav-drawer');
+        const b = document.getElementById('mobile-menu-btn');
+        const i = document.getElementById('mobile-menu-icon');
+        if (d) d.classList.add('hidden');
+        if (b) b.setAttribute('aria-expanded', 'false');
+        if (i) i.textContent = 'menu';
+      };
+
+      const navLinks = document.querySelectorAll('#desktop-nav a[data-section]');
+      const secs = Array.from(navLinks).map(a => document.getElementById(a.dataset.section)).filter(Boolean);
+      if ('IntersectionObserver' in window && secs.length) {
+        const spy = new IntersectionObserver((entries) => {
+          entries.forEach(en => {
+            if (en.isIntersecting) {
+              navLinks.forEach(a => {
+                const m = a.dataset.section === en.target.id;
+                a.classList.toggle('active', m);
+                a.classList.toggle('font-semibold', m);
+              });
+            }
+          });
+        }, { rootMargin: '-35% 0px -55% 0px' });
+        secs.forEach(s => spy.observe(s));
+      }
+
+      window.copyEmail = function (btn) {
+        const orig = btn.innerHTML;
+        const done = () => { btn.textContent = 'Copied!'; setTimeout(() => { btn.innerHTML = orig; }, 1600); };
+        if (navigator.clipboard) navigator.clipboard.writeText('prathamrangoon2007@gmail.com').then(done).catch(done);
+        else done();
+      };
+
+/* ------------------------------------- 4. skills filters + inspector */
+  var NOTES = {
+    'Python': 'The language behind all four projects: the churn and fare models, and the Nassau and coffee analyses.',
+    'SQL': 'Relational querying. SQL (Basic) certificate from HackerRank, July 2026.',
+    'MySQL / MariaDB': 'Relational database work from coursework, alongside the SQL above.',
+    'Data Analysis': 'The Nassau and coffee retail datasets, where the question was which products actually make money.',
+    'EDA': 'Where both internship projects started: auditing missing values and skew before any model was trained.',
+    'Pandas': 'Cleaning and reshaping the Nassau distributor sheets and the 149k-row coffee ledger.',
+    'NumPy': 'Array maths under the Nassau margin calculations and the fare feature bins.',
+    'Matplotlib': 'Static charts in the Afficionado Coffee Roasters dashboard.',
+    'Seaborn': 'Distribution and category plots for the coffee menu analysis.',
+    'Data Viz': 'Four live Streamlit dashboards, plus the Plotly and Matplotlib charts inside them.',
+    'Power BI': 'Coursework and practice dashboards. The four projects above are built in Streamlit, not Power BI.',
+    'Git / GitHub': 'All four projects are public repos on github.com/Pratham719.',
+    'Streamlit': 'All four live apps: churn, flight fare, Nassau margin and coffee revenue.'
+  };
+
+  var chips = Array.prototype.slice.call(document.querySelectorAll('#skills-grid .theme-chip'));
+  var filters = Array.prototype.slice.call(document.querySelectorAll('.skill-filter'));
+  var grid = document.getElementById('skills-grid');
+  var noteName = document.getElementById('skill-inspector-name');
+  var noteBody = document.getElementById('skill-inspector-note');
+  var inspector = document.getElementById('skill-inspector');
+  var DEFAULT_NOTE = 'Hover, focus or tap a tool to see where it went to work.';
+
+  function showNote(name) {
+    if (!noteName || !noteBody) return;
+    noteName.textContent = name;
+    noteBody.textContent = NOTES[name] || DEFAULT_NOTE;
+    if (inspector) {
+      var body = inspector.querySelector('.theme-inner');
+      if (body) body.classList.add('is-live');
+    }
+  }
+
+  var activeFilter = 'all';
+  var visibleCount = chips.length;
+
+  function defaultNote() {
+    if (activeFilter === 'all') return DEFAULT_NOTE;
+    return visibleCount + ' tools in this group. Hover one to see where it was used.';
+  }
+
+  function clearNote() {
+    if (!noteName || !noteBody) return;
+    noteName.textContent = 'Where it was used';
+    noteBody.textContent = defaultNote();
+    if (inspector) {
+      var body = inspector.querySelector('.theme-inner');
+      if (body) body.classList.remove('is-live');
+    }
+  }
+
+  chips.forEach(function (chip) {
+    var name = chip.getAttribute('data-skill');
+    chip.setAttribute('tabindex', '0');
+    chip.setAttribute('role', 'button');
+    chip.setAttribute('aria-label', name + ': show where it was used');
+    chip.addEventListener('mouseenter', function () { showNote(name); });
+    chip.addEventListener('focus', function () { showNote(name); });
+    chip.addEventListener('click', function () { showNote(name); });
+    chip.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); showNote(name); }
+    });
+    chip.addEventListener('mouseleave', clearNote);
+    chip.addEventListener('blur', clearNote);
+  });
+
+  function applyFilter(cat) {
+    filters.forEach(function (b) {
+      var on = b.getAttribute('data-filter') === cat;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    if (grid) grid.classList.toggle('is-filtered', cat !== 'all');
+    var shown = 0;
+    chips.forEach(function (chip) {
+      var match = cat === 'all' || chip.getAttribute('data-cat') === cat;
+      chip.classList.toggle('is-hidden', !match);
+      if (match) shown++;
+    });
+    activeFilter = cat;
+    visibleCount = shown;
+    clearNote();
+  }
+
+  filters.forEach(function (btn) {
+    btn.addEventListener('click', function () { applyFilter(btn.getAttribute('data-filter') || 'all'); });
+  });
+
+        window.spotlightProject = function (id) {
+        window.closeProjectBrief(true);
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.classList.remove('project-spotlight');
+        void el.offsetWidth;
+        el.classList.add('project-spotlight');
+      };
+
+      const projectBriefData = {
+        churn: {
+          title: 'SaaS Churn Prediction Engine', company: 'Naviotech Project', category: 'Streamlit & ML',
+          what: 'Scores B2B SaaS accounts for churn risk ahead of renewal, and puts the risk in a six-tab Streamlit dashboard.',
+          headline: ['0.762', 'balanced F1-score'],
+          data: {
+            source: 'Kaggle',
+            rows: '500 enterprise accounts, one row each, 110 of them churned.',
+            cols: '24 behavioral and contract attributes: license utilization, seat allocation, active days, payment cadence, support tickets.',
+            target: 'Churn, meaning whether the account cancels at renewal.',
+            messy: 'Missing telemetry and heavy class skew, 110 churn events in 500 accounts.'
+          },
+          steps: [
+            'Audited missing telemetry and addressed skew across contractual tiers with stratified sampling.',
+            'Built rolling 90-day engagement degradation metrics and seat allocation versus actual logins.',
+            'Tuned Gradient Boosting to prioritise recall on churn events over the majority renewal class.',
+            'Packaged the inference pipeline into a six-tab Streamlit app with live threshold controls.'
+          ],
+          result: { label: 'ROC-AUC on the held-out test set', val: '0.876', exp: 'Scored once on 100 unseen accounts, 22 of them churned.' },
+          result2: 'Accuracy 0.900, precision 0.800, recall 0.727, F1 0.762.',
+          notes: [
+            'Average MRR, auto-renew count and tenure months were the top three features by importance.',
+            'License utilization cliffs within 60 days of renewal were the strongest early churn signal.'
+          ],
+          learnt: 'The dataset decides the answer. A leaked label or 40 percent churn makes a model look clever and teach nothing.',
+          tools: ['Python 3.11', 'Gradient Boosting', 'Scikit-Learn', 'Plotly', 'Streamlit'],
+          liveUrl: 'https://saas-churn-prediction719.streamlit.app', sourceUrl: 'https://github.com/Pratham719/saas-churn-prediction'
+        },
+        flight: {
+          title: 'Flight Fare Intelligence & Hedging', company: 'Naviotech Project', category: 'Streamlit & ML',
+          what: 'Predicts Indian domestic airfares from route, cabin and booking lead time, and shows what booking late actually costs.',
+          headline: ['0.953', 'R² on the fare model'],
+          data: {
+            source: '',
+            rows: '445,366 fare quotes, one row each.',
+            cols: 'Origin, destination, days left, stops, airline, cabin class.',
+            target: 'Fare prediction and comparison',
+            messy: 'Duplicate logs, and the same flight repeated across many dates, which flatters a random split.'
+          },
+          steps: [
+            'Cleaned 445k records, validated timestamps and removed duplicate logs.',
+            'Engineered lead-time bins, route-airline features and departure-hour signals.',
+            'Trained HistGradientBoostingRegressor on log fare with a 3-fold randomized search.',
+            'Shipped a Streamlit fare predictor with a booking-window explorer.'
+          ],
+          result: { label: 'Mean absolute error', val: '₹2,386', exp: 'On a random 80/20 split, 89,074 held-out flights.' },
+          result2: 'R² 0.953 on the random split, 0.909 when whole flights are held out.',
+          notes: [
+            'Economy fares run 49% higher inside the final 3 days than 22+ days out, ₹13,461 against ₹9,054.',
+            'On flights the model has not seen, 44% of estimates land within 10% of the listed fare.'
+          ],
+          learnt: 'The last three days run about 49 percent above the three-week price, so it is two problems, not one.',
+          tools: ['Python', 'HistGradientBoosting', 'Pandas', 'Plotly', 'Streamlit'],
+          liveUrl: 'https://flight-fare-intelligence.streamlit.app', sourceUrl: 'https://github.com/Pratham719/flight-fare-intelligence'
+        },
+        nassau: {
+          title: 'Nassau Candy Margin & Profitability', company: 'Unified Mentor', category: 'Retail Analytics',
+          what: 'Attributes gross profit down to SKU and division, so the business can see where the margin actually sits.',
+          headline: ['95%+', 'of profit from chocolate'],
+          data: {
+            source: 'Wholesale and retail distributor logs from the Unified Mentor internship.',
+            rows: '10,194 order lines from 8,549 orders in 2025.',
+            cols: '18 columns: division, product, units, sales, cost, gross profit, order and ship dates.',
+            target: 'Gross profit per SKU.',
+            messy: 'Invoice margins had to be reconciled against nominal list prices before any product could be ranked.'
+          },
+          steps: [
+            'Audited the multi-sheet distributor data and reconciled invoice margins against list prices.',
+            'Calculated unit contribution margins and volume velocity per SKU.',
+            'Applied Pareto analysis to split tier-1 drivers from the long tail.',
+            'Delivered an interactive executive margin dashboard in Streamlit.'
+          ],
+          result: { label: 'Chocolate share of gross profit', val: '95%+', exp: 'One of three divisions carries almost all of the profit.' },
+          result2: 'Top 5 SKUs ≈ 95% of gross profit; the largest single SKU alone carries about 21%.',
+          notes: [
+            'All five top SKUs are Wonka Bar lines; the other ten products share the remaining 5%.',
+            'Non-chocolate novelty lines carried volume with thin unit margins.'
+          ],
+          learnt: 'The biggest seller by revenue is not the biggest earner. Revenue counts what comes in, margin counts what is left after cost and discount, and the two rank products differently.',
+          tools: ['Python', 'Pandas', 'NumPy', 'Plotly', 'Streamlit'],
+          liveUrl: 'https://margin-performance-dashboard.streamlit.app', sourceUrl: 'https://github.com/Pratham719/Nassau-Candy-Analysis-v2'
+        },
+        coffee: {
+          title: 'Afficionado Coffee Roasters Telemetry', company: 'Unified Mentor', category: 'Retail Analytics',
+          what: 'Audits store POS transactions to show which menu items carry the revenue and which ones only take up shelf space.',
+          headline: ['42 / 80', 'SKUs make 80% of revenue'],
+          data: {
+            source: 'Store POS transaction logs from the Unified Mentor internship.',
+            rows: '149,000+ POS rows.',
+            cols: 'Item, category, quantity, timestamp, store ID.',
+            target: 'Revenue contribution per SKU.',
+            messy: 'Timestamps were inconsistent across stores, and the ledger needed checking for anomalies and missing prices.'
+          },
+          steps: [
+            'Parsed the transaction logs and standardised timestamp formats across stores.',
+            'Segmented hourly demand to isolate the morning peak.',
+            'Built cumulative Pareto revenue curves across all 80 menu items.',
+            'Deployed a four-tab Streamlit dashboard for store managers.'
+          ],
+          result: { label: 'SKUs that make 80% of revenue', val: '42 / 80', exp: 'A flat curve, not a classic 80/20: 52.5% of the menu carries 80% of revenue.' },
+          result2: 'Top item holds only 3.03% of revenue. 214,470 units sold at ₹3.26 average revenue per unit.',
+          notes: [
+            'Coffee is 38.6% of revenue and tea 28.1%; the long tail of smaller categories takes the last 5.4%.',
+            'Sales peak at 10:00 and bottom out at 20:00, which points at staffing and inventory timing.'
+          ],
+          learnt: 'A few items make most of the money. The top sellers by units are usually the cheapest ones, so the menu\'s real weight sits in a handful of SKUs.',
+          tools: ['Python', 'Pandas', 'Streamlit', 'Matplotlib', 'Seaborn'],
+          liveUrl: 'https://coffee-revenue-dashboard-2026.streamlit.app', sourceUrl: 'https://github.com/Pratham719/Afficionado-coffee-roster'
+        }
+      };
+
+      let activeId = null, prevScroll = 0;
+
+      window.openProjectBrief = function (id) {
+        const d = projectBriefData[id]; if (!d) return;
+        if (!activeId) prevScroll = window.scrollY;
+        activeId = id;
+        document.getElementById('brief-title').textContent = d.title;
+        document.getElementById('brief-company').textContent = d.company;
+        document.getElementById('brief-category').textContent = d.category;
+        document.getElementById('brief-what').textContent = d.what;
+        document.getElementById('brief-headline-val').textContent = d.headline[0];
+        document.getElementById('brief-headline-label').textContent = d.headline[1];
+        const sourceField = document.getElementById('brief-data-source');
+        sourceField.closest('.p-4').classList.toggle('hidden', !d.data.source);
+        ['source', 'rows', 'cols', 'target', 'messy'].forEach(k => {
+          document.getElementById('brief-data-' + k).textContent = d.data[k] || '';
+        });
+        d.steps.forEach((s, i) => document.getElementById('brief-step-' + (i + 1)).textContent = s);
+        document.getElementById('brief-result-label').textContent = d.result.label;
+        document.getElementById('brief-result-val').textContent = d.result.val;
+        document.getElementById('brief-result-exp').textContent = d.result.exp;
+        document.getElementById('brief-result-2').textContent = d.result2;
+        document.getElementById('brief-note-1').textContent = d.notes[0];
+        document.getElementById('brief-note-2').textContent = d.notes[1];
+        document.getElementById('brief-learnt').textContent = d.learnt;
+        document.getElementById('brief-tools').innerHTML = d.tools.map((t, i) => `<span class="px-3 py-1 rounded-lg theme-inner border border-[var(--border-color)] text-xs font-mono font-medium ${i % 2 === 0 ? 'theme-green' : 'theme-gold'}">${t}</span>`).join('');
+        document.getElementById('brief-link-live').href = d.liveUrl;
+        document.getElementById('brief-link-source').href = d.sourceUrl;
+        const grid = document.getElementById('project-cards-grid');
+        const view = document.getElementById('project-brief-view');
+        if (grid && view) {
+          grid.classList.add('hidden');
+          view.classList.remove('hidden');
+          view.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      };
+
+      window.closeProjectBrief = function (skip) {
+        const grid = document.getElementById('project-cards-grid');
+        const view = document.getElementById('project-brief-view');
+        const wasOpen = activeId !== null;
+        activeId = null;
+        if (grid && view) {
+          view.classList.add('hidden');
+          grid.classList.remove('hidden');
+        }
+        if (!skip && wasOpen) {
+          if (prevScroll > 0) window.scrollTo({ top: prevScroll, behavior: 'smooth' });
+          else document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' });
+        }
+      };
+
+      document.addEventListener('keydown', e => { if (e.key === 'Escape' && activeId) window.closeProjectBrief(); });
+
+    })();
+  </script>  <script>
+    (function () {
+      'use strict';
+
+      window.handleHeroRun = function (cmd) {
+        const inp = document.getElementById('hero-term-input');
+        if (inp) { inp.value = cmd; window.handleHeroInput({ key: 'Enter' }); }
+      };
+
+      window.handleHeroInput = function (e) {
+        if (e.key !== 'Enter') return;
+        const inp = document.getElementById('hero-term-input'), body = document.getElementById('hero-term-body');
+        if (!inp || !body || !inp.value.trim()) return;
+        const cmd = inp.value.trim().toLowerCase();
+        if (cmd === 'clear') { body.innerHTML = '<div class="text-[11px] terminal-muted">[Cleared. Try skills, projects, or help.]</div>'; inp.value = ''; return; }
+        const map = {
+          help: 'Commands: help, projects, skills, about, experience, github, linkedin, contact, clear',
+          projects: '1. SaaS Churn (F1 0.762) | 2. Flight Fare (R² 0.953) | 3. Nassau Candy | 4. Afficionado Coffee',
+          skills: 'Python, SQL, Pandas, NumPy, Scikit-Learn, Matplotlib, Seaborn, Plotly, Power BI, Streamlit, MySQL',
+          about: 'Integrated MSc IT student at SDJ International College, Surat.',
+          experience: 'DS Intern @ Naviotech (2026) | Data Analyst Intern @ Unified Mentor (2026)',
+          contact: 'prathamrangoon2007@gmail.com | Surat, India'
+        };
+        let res = map[cmd];
+        if (cmd === 'github') { window.open('https://github.com/Pratham719', '_blank', 'noopener,noreferrer'); res = 'Opening github.com/Pratham719...'; }
+        if (cmd === 'linkedin') { window.open('https://www.linkedin.com/in/pratham-ds', '_blank', 'noopener,noreferrer'); res = 'Opening linkedin.com/in/pratham-ds...'; }
+        if (!res) res = `Command '${cmd}' not found. Try 'help'.`;
+        const d = document.createElement('div');
+        d.className = 'pt-2 text-xs space-y-1 border-t border-[#233547]/60';
+        d.innerHTML = `<span class="terminal-prompt font-semibold">pratham:~$</span> <span class="text-[#F1F5F9]">${cmd}</span><br><span class="text-[11px] terminal-muted">${res}</span>`;
+        body.appendChild(d); inp.value = ''; body.scrollTop = body.scrollHeight;
+      };
+
+      const cmds = ['help','about','skills','projects','experience','education','certifications','achievements','github','linkedin','contact','joke','lab','whoami','clear'];
+      const hist = []; let hIdx = -1;
+
+      window.runCli = function (cmd) {
+        const out = document.getElementById('cli-output'); if (!out) return;
+        const c = cmd.trim().toLowerCase();
+        if (c === 'clear') { window.clearCli(); return; }
+        hist.unshift(cmd.trim()); hIdx = -1;
+        const dict = {
+          help: '<div class="terminal-prompt font-semibold">Commands:</div><div class="pl-3 terminal-muted">about, skills, projects, experience, education, certifications, achievements, lab, github, linkedin, contact, joke, clear</div>',
+          whoami: '<div>pratham — Integrated MSc IT student &amp; Data Science practitioner (Surat, IN).</div>',
+          about: '<div>Integrated MSc IT student at SDJ International College, Surat. Turning messy distributions into clean signals.</div>',
+          skills: '<div><span class="terminal-gold">Core:</span> Python, SQL, MySQL, Git | <span class="terminal-gold">ML/Data:</span> Pandas, NumPy, Scikit-Learn, EDA | <span class="terminal-gold">Viz:</span> Streamlit, Plotly, Matplotlib, Seaborn, Power BI</div>',
+          projects: '<div>1. SaaS Churn (F1 0.762, AUC 0.876)<br>2. Flight Fare (445k rows, R² 0.953)<br>3. Nassau Candy (95%+ chocolate profit)<br>4. Afficionado Coffee (149k+ POS logs)</div>',
+          experience: '<div>• DS Intern — Naviotech Solution Pvt. Ltd. (Aug–Oct 2026)<br>• Data Analyst Intern — Unified Mentor (Feb–May 2026)</div>',
+          education: '<div>Integrated MSc IT at SDJ International College, Surat (2025–2030).</div>',
+          certifications: '<div>1. Tata Data Visualisation (Forage)<br>2. Kaggle Pandas Certificate<br>3. HackerRank SQL (Basic)</div>',
+          achievements: '<div class="terminal-gold">🏆 1st Place – Game of Code, Inferno Tech Fest (60+ teams).</div>',
+          contact: '<div>Email: prathamrangoon2007@gmail.com | GitHub: github.com/Pratham719 | LinkedIn: linkedin.com/in/pratham-ds</div>',
+          joke: '<div>An SQL query walks into a bar, approaches two tables, and asks: "Mind if I join you?" 🪑</div>'
+        };
+        let res = dict[c];
+        if (c === 'lab') { document.getElementById('lab')?.scrollIntoView({ behavior: 'smooth' }); res = '<div class="terminal-prompt">Jumping to #lab...</div>'; }
+        else if (c === 'github') { window.open('https://github.com/Pratham719', '_blank', 'noopener,noreferrer'); res = '<div class="terminal-prompt">Opened github.com/Pratham719</div>'; }
+        else if (c === 'linkedin') { window.open('https://www.linkedin.com/in/pratham-ds', '_blank', 'noopener,noreferrer'); res = '<div class="terminal-prompt">Opened linkedin.com/in/pratham-ds</div>'; }
+        else if (!res) res = `<div class="terminal-muted">Unknown command '${cmd}'. Type help.</div>`;
+
+        const item = document.createElement('div');
+        item.className = 'pt-2 border-t border-[#233547]';
+        item.innerHTML = `<div class="terminal-prompt font-semibold">pratham:~$ <span class="text-[#F1F5F9] font-normal">${cmd}</span></div><div class="pt-1">${res}</div>`;
+        out.appendChild(item); out.scrollTop = out.scrollHeight;
+      };
+
+      window.clearCli = function () {
+        const out = document.getElementById('cli-output');
+        if (out) out.innerHTML = '<div class="terminal-muted">[Console cleared. Type help for commands.]</div>';
+      };
+
+      window.handleCliKey = function (e) {
+        const inp = document.getElementById('cli-input'); if (!inp) return;
+        if (e.key === 'Enter' && inp.value.trim()) { window.runCli(inp.value.trim()); inp.value = ''; }
+        else if (e.key === 'ArrowUp') { e.preventDefault(); if (hIdx < hist.length - 1) inp.value = hist[++hIdx]; }
+        else if (e.key === 'ArrowDown') { e.preventDefault(); inp.value = hIdx > 0 ? hist[--hIdx] : (hIdx = -1, ''); }
+        else if (e.key === 'Tab') { e.preventDefault(); const v = inp.value.trim().toLowerCase(); const m = v && cmds.find(x => x.startsWith(v)); if (m) inp.value = m; }
+      };
+
+      // Shared Data Science Lab Helpers
+      window.LabHelpers = {
+        getPalette() {
+          const cs = getComputedStyle(document.documentElement);
+          const isNight = document.documentElement.getAttribute('data-theme') === 'night';
+          return {
+            isNight,
+            text: cs.getPropertyValue('--text-main').trim() || (isNight ? '#F0F4FA' : '#1F3A2B'),
+            sub: cs.getPropertyValue('--text-sub').trim() || (isNight ? '#A6B8C7' : '#3E5246'),
+            green: cs.getPropertyValue('--accent-green').trim() || (isNight ? '#92C0A5' : '#2F5233'),
+            gold: cs.getPropertyValue('--accent-gold').trim() || (isNight ? '#E5B869' : '#9A6A12'),
+            coral: cs.getPropertyValue('--accent-coral').trim() || (isNight ? '#E07A5F' : '#B84A39'),
+            sky: cs.getPropertyValue('--accent-sky').trim() || (isNight ? '#38BDF8' : '#1E5D6A'),
+            grid: isNight ? 'rgba(240,244,250,0.08)' : 'rgba(31,58,43,0.09)',
+            axis: isNight ? 'rgba(240,244,250,0.22)' : 'rgba(31,58,43,0.22)'
+          };
+        },
+        setupCanvas(canvas) {
+          if (!canvas) return null;
+          const r = canvas.getBoundingClientRect();
+          const w = Math.max(240, Math.round(r.width)), h = Math.max(150, Math.round(r.height));
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          if (canvas.width !== w * dpr || canvas.height !== h * dpr) { canvas.width = w * dpr; canvas.height = h * dpr; }
+          const ctx = canvas.getContext('2d');
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          ctx.clearRect(0, 0, w, h);
+          return { ctx, w, h };
+        },
+        mulberry32(seed) {
+          return function () {
+            let t = (seed += 0x6D2B79F5);
+            t = Math.imul(t ^ (t >>> 15), t | 1);
+            t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+            return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+          };
+        },
+        randNormal(rng) {
+          return Math.sqrt(-2 * Math.log(Math.max(1e-7, rng()))) * Math.cos(2 * Math.PI * rng());
+        }
+      };
+
+      // EXP 01: Classification Threshold & ROC
+      const H = window.LabHelpers;
+      window.Lab1 = (function () {
+        let seed = 42, samples = [], roc = [], auc = 0, tau = 0.50;
+        function generate() {
+          const rng = H.mulberry32(seed); samples = [];
+          for (let i = 0; i < 120; i++) {
+            const pos = i < 32;
+            const raw = pos ? (0.65 + 0.17 * H.randNormal(rng)) : (0.29 + 0.16 * H.randNormal(rng));
+            samples.push({ y: pos ? 1 : 0, p: Math.min(0.98, Math.max(0.02, raw)) });
+          }
+          roc = []; const P = 32, N = 88;
+          for (let t = 1.02; t >= -0.02; t -= 0.02) {
+            let tp = 0, fp = 0;
+            for (const s of samples) if (s.p >= t) { if (s.y) tp++; else fp++; }
+            roc.push({ fpr: fp / N, tpr: tp / P });
+          }
+          auc = 0;
+          for (let i = 1; i < roc.length; i++) auc += (roc[i].fpr - roc[i - 1].fpr) * (roc[i].tpr + roc[i - 1].tpr) / 2;
+        }
+        function evalAt(t) {
+          let tp = 0, fp = 0, tn = 0, fn = 0;
+          for (const s of samples) {
+            const pr = s.p >= t ? 1 : 0;
+            if (s.y && pr) tp++; else if (!s.y && pr) fp++; else if (!s.y && !pr) tn++; else fn++;
+          }
+          const prec = tp + fp ? tp / (tp + fp) : 0, rec = tp + fn ? tp / (tp + fn) : 0;
+          const f1 = prec + rec ? (2 * prec * rec) / (prec + rec) : 0, fpr = fp + tn ? fp / (fp + tn) : 0;
+          return { tp, fp, tn, fn, prec, rec, f1, fpr, net: tp * 18000 - (tp + fp) * 2500 };
+        }
+        function render() {
+          const m = evalAt(tau), pal = H.getPalette();
+          document.getElementById('lab1-prec').textContent = m.prec.toFixed(2);
+          document.getElementById('lab1-rec').textContent = m.rec.toFixed(2);
+          document.getElementById('lab1-f1').textContent = m.f1.toFixed(2);
+          document.getElementById('lab1-auc').textContent = auc.toFixed(3);
+          document.getElementById('lab1-thresh-val').textContent = tau.toFixed(2);
+          document.getElementById('lab1-net').textContent = 'Est. Retention Impact: ' + (m.net >= 0 ? '+' : '−') + '₹' + Math.abs(m.net).toLocaleString('en-IN');
+          document.getElementById('cm-tp-v').textContent = m.tp; document.getElementById('cm-fn-v').textContent = m.fn;
+          document.getElementById('cm-fp-v').textContent = m.fp; document.getElementById('cm-tn-v').textContent = m.tn;
+          const s = H.setupCanvas(document.getElementById('lab1-canvas')); if (!s) return;
+          const { ctx, w, h } = s, pad = { l: 34, r: 14, t: 14, b: 26 }, pw = w - pad.l - pad.r, ph = h - pad.t - pad.b;
+          const X = x => pad.l + x * pw, Y = y => pad.t + (1 - y) * ph;
+          ctx.strokeStyle = pal.grid;
+          for (let g = 0.25; g <= 1; g += 0.25) {
+            ctx.beginPath(); ctx.moveTo(pad.l, Y(g)); ctx.lineTo(w - pad.r, Y(g)); ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(X(g), pad.t); ctx.lineTo(X(g), h - pad.b); ctx.stroke();
+          }
+          ctx.strokeStyle = pal.axis; ctx.beginPath(); ctx.moveTo(pad.l, pad.t); ctx.lineTo(pad.l, h - pad.b); ctx.lineTo(w - pad.r, h - pad.b); ctx.stroke();
+          ctx.save(); ctx.setLineDash([4, 4]); ctx.strokeStyle = pal.sub; ctx.globalAlpha = 0.5;
+          ctx.beginPath(); ctx.moveTo(X(0), Y(0)); ctx.lineTo(X(1), Y(1)); ctx.stroke(); ctx.restore();
+          ctx.save(); ctx.beginPath(); ctx.moveTo(X(0), Y(0));
+          roc.forEach(p => ctx.lineTo(X(p.fpr), Y(p.tpr))); ctx.lineTo(X(1), Y(0)); ctx.closePath();
+          ctx.fillStyle = pal.green; ctx.globalAlpha = 0.14; ctx.fill(); ctx.restore();
+          ctx.strokeStyle = pal.green; ctx.lineWidth = 2.2; ctx.beginPath();
+          roc.forEach((p, i) => i ? ctx.lineTo(X(p.fpr), Y(p.tpr)) : ctx.moveTo(X(p.fpr), Y(p.tpr))); ctx.stroke();
+          const ox = X(m.fpr), oy = Y(m.rec);
+          ctx.save(); ctx.setLineDash([3, 3]); ctx.strokeStyle = pal.gold;
+          ctx.beginPath(); ctx.moveTo(ox, h - pad.b); ctx.lineTo(ox, oy); ctx.lineTo(pad.l, oy); ctx.stroke(); ctx.restore();
+          ctx.fillStyle = pal.gold; ctx.beginPath(); ctx.arc(ox, oy, 5.5, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = pal.isNight ? '#071114' : '#FAF7F0'; ctx.lineWidth = 1.8; ctx.stroke();
+          ctx.fillStyle = pal.sub; ctx.font = '9.5px "JetBrains Mono",monospace'; ctx.textAlign = 'center';
+          ctx.fillText('False Positive Rate (FPR)', pad.l + pw / 2, h - 7);
+          ctx.textAlign = 'right'; ctx.fillStyle = pal.text; ctx.fillText(`τ=${tau.toFixed(2)}`, w - pad.r - 4, pad.t + 12);
+        }
+        return {
+          init() {
+            generate();
+            document.getElementById('lab1-thresh')?.addEventListener('input', e => { tau = Number(e.target.value); render(); });
+            render();
+          },
+          render,
+          setPreset(t) { tau = t; const el = document.getElementById('lab1-thresh'); if (el) el.value = t; render(); },
+          setOptimal() { let bt = 0.5, bf = -1; for (let t = 0.1; t <= 0.9; t += 0.01) { const f = evalAt(t).f1; if (f > bf) { bf = f; bt = t; } } this.setPreset(Number(bt.toFixed(2))); },
+          resample() { seed += 17; generate(); render(); }
+        };
+      })();
+    })();
+  </script>  <script>
+    (function () {
+      'use strict';
+      const H = window.LabHelpers;
+
+      // EXP 02: Mean, Median & Mode
+      window.Lab2 = (function () {
+        const BASE = [3, 4, 4, 5, 5, 5, 6, 7, 8], MAXV = 30;
+        let pts = [], dragIdx = -1, outV = 9;
+        const mean = a => a.reduce((s, v) => s + v, 0) / a.length;
+        function median(a) { const s = [...a].sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; }
+        function mode(a) {
+          const c = new Map(); a.forEach(v => c.set(v, (c.get(v) || 0) + 1));
+          let best = 0, res = [];
+          c.forEach((n, v) => { if (n > best) { best = n; res = [v]; } else if (n === best) res.push(v); });
+          return best < 2 ? null : res.sort((x, y) => x - y);
+        }
+        function reset() { pts = BASE.map(v => ({ v })); outV = 9; render(); }
+        function sendOutlier() { outV = 27; render(); }
+        function render() {
+          const pal = H.getPalette();
+          const core = pts.map(p => Math.round(p.v)), all = core.concat([Math.round(outV)]);
+          const m = mean(all), md = median(all), mo = mode(all);
+          const m0 = mean(BASE), md0 = median(BASE), mo0 = mode(BASE);
+          const moTxt = mo ? mo.join(', ') : 'none', mo0Txt = mo0 ? mo0.join(', ') : 'none';
+          document.getElementById('lab2-mean').textContent = m.toFixed(1);
+          document.getElementById('lab2-med').textContent = md.toFixed(1);
+          document.getElementById('lab2-mode').textContent = moTxt;
+          document.getElementById('lab2-out').textContent = Math.round(outV);
+          const dM = m - m0, dMd = md - md0;
+          const lead = Math.abs(dM) >= 1.0 ? 'The mean followed the outlier; the other two hardly moved.' : 'All three are still sitting together.';
+          document.getElementById('lab2-verdict').textContent =
+            'Outlier at ' + Math.round(outV) + ' → mean ' + (dM >= 0 ? '+' : '−') + Math.abs(dM).toFixed(1) +
+            ' · median ' + (dMd >= 0 ? '+' : '−') + Math.abs(dMd).toFixed(1) +
+            ' · mode ' + (moTxt === mo0Txt ? 'unchanged' : 'now ' + moTxt) + '. ' + lead;
+          const s = H.setupCanvas(document.getElementById('lab2-canvas')); if (!s) return;
+          const { ctx, w, h } = s, padL = 22, padR = 16, axisY = h - 50, pw = w - padL - padR;
+          const X = v => padL + (Math.min(MAXV, Math.max(0, v)) / MAXV) * pw;
+          ctx.strokeStyle = pal.axis; ctx.lineWidth = 1.2;
+          ctx.beginPath(); ctx.moveTo(padL, axisY); ctx.lineTo(w - padR, axisY); ctx.stroke();
+          ctx.font = '9px "JetBrains Mono",monospace'; ctx.textAlign = 'center';
+          for (let v = 0; v <= MAXV; v += 5) {
+            ctx.strokeStyle = pal.grid; ctx.beginPath(); ctx.moveTo(X(v), axisY - 4); ctx.lineTo(X(v), axisY + 4); ctx.stroke();
+            ctx.fillStyle = pal.sub; ctx.fillText(String(v), X(v), axisY + 16);
+          }
+          const lanes = [{ y: 20, val: m, col: pal.green, name: 'mean' }, { y: 45, val: md, col: pal.gold, name: 'median' }, { y: 70, val: mo ? mo[0] : null, col: pal.coral, name: 'mode' }];
+          lanes.forEach(l => {
+            if (l.val === null) return;
+            ctx.save(); ctx.setLineDash([3, 3]); ctx.globalAlpha = 0.75; ctx.strokeStyle = l.col; ctx.lineWidth = 1.1;
+            ctx.beginPath(); ctx.moveTo(X(l.val), l.y + 8); ctx.lineTo(X(l.val), axisY - 9); ctx.stroke(); ctx.restore();
+            ctx.fillStyle = l.col; ctx.beginPath();
+            ctx.moveTo(X(l.val), l.y + 8); ctx.lineTo(X(l.val) - 4, l.y + 1); ctx.lineTo(X(l.val) + 4, l.y + 1); ctx.closePath(); ctx.fill();
+            ctx.textAlign = 'left'; ctx.font = '600 9.5px "JetBrains Mono",monospace';
+            const label = l.name + ' ' + l.val.toFixed(1);
+            const tw = ctx.measureText(label).width;
+            const tx = Math.min(w - padR - tw - 2, X(l.val) + 7);
+            ctx.save(); ctx.globalCompositeOperation = 'destination-out'; ctx.fillRect(tx - 2, l.y - 7, tw + 4, 13); ctx.restore();
+            ctx.fillText(label, tx, l.y + 5);
+          });
+          const groups = new Map();
+          all.forEach((v, i) => { if (!groups.has(v)) groups.set(v, []); groups.get(v).push(i); });
+          all.forEach((v, i) => {
+            const stack = groups.get(v).indexOf(i), isOut = i === all.length - 1;
+            const cy = axisY - 11 - stack * 11;
+            ctx.beginPath(); ctx.arc(X(v), cy, isOut ? 5.6 : 4.6, 0, Math.PI * 2);
+            if (isOut) {
+              ctx.globalAlpha = 0.22; ctx.fillStyle = pal.coral; ctx.fill(); ctx.globalAlpha = 1;
+              ctx.strokeStyle = pal.coral; ctx.lineWidth = 2; ctx.stroke();
+            } else { ctx.fillStyle = pal.green; ctx.fill(); }
+          });
+          ctx.textAlign = 'right'; ctx.fillStyle = pal.sub; ctx.font = '9px "JetBrains Mono",monospace';
+          ctx.fillText('drag any dot', w - padR, 11);
+        }
+        function toVal(e) {
+          const r = document.getElementById('lab2-canvas').getBoundingClientRect();
+          return ((e.clientX - r.left) - 22) / (r.width - 38) * MAXV;
+        }
+        return {
+          init() {
+            reset();
+            const cv = document.getElementById('lab2-canvas');
+            cv?.addEventListener('pointerdown', e => {
+              const v = toVal(e); let best = -1, bd = 3.2;
+              pts.forEach((p, i) => { const d = Math.abs(p.v - v); if (d < bd) { bd = d; best = i; } });
+              if (Math.abs(outV - v) <= bd) dragIdx = pts.length; else if (best >= 0) dragIdx = best;
+              if (dragIdx >= 0) cv.setPointerCapture(e.pointerId);
+            });
+            cv?.addEventListener('pointermove', e => {
+              if (dragIdx < 0) return;
+              const v = Math.max(0, Math.min(MAXV, Math.round(toVal(e))));
+              if (dragIdx === pts.length) outV = v; else pts[dragIdx].v = v;
+              render();
+            });
+            const end = () => { dragIdx = -1; };
+            cv?.addEventListener('pointerup', end); cv?.addEventListener('pointercancel', end);
+          },
+          render, reset, sendOutlier
+        };
+      })();
+    })();
+  </script>  <script>
+    (function () {
+      'use strict';
+      const H = window.LabHelpers;
+
+      // EXP 03: Quartiles & Box Plot
+      window.Lab3 = (function () {
+        const BASE = [12, 22, 26, 31, 34, 38, 42, 47, 53, 61, 74], MAXV = 100;
+        let pts = [], dragIdx = -1;
+        function quant(s, q) { const p = (s.length - 1) * q, lo = Math.floor(p), hi = Math.ceil(p); return s[lo] + (s[hi] - s[lo]) * (p - lo); }
+        function stats() {
+          const s = pts.map(p => p.v).sort((a, b) => a - b);
+          const q1 = quant(s, 0.25), q2 = quant(s, 0.5), q3 = quant(s, 0.75), iqr = q3 - q1;
+          const loF = q1 - 1.5 * iqr, hiF = q3 + 1.5 * iqr;
+          const inside = s.filter(v => v >= loF && v <= hiF);
+          return { s, q1, q2, q3, iqr, wLo: inside.length ? inside[0] : q1, wHi: inside.length ? inside[inside.length - 1] : q3, outl: s.filter(v => v < loF || v > hiF) };
+        }
+        function reset() { pts = BASE.map(v => ({ v })); render(); }
+        function addOutlier() { pts[pts.length - 1].v = 96; render(); }
+        function render() {
+          const pal = H.getPalette(), st = stats();
+          document.getElementById('lab3-q1').textContent = st.q1.toFixed(1);
+          document.getElementById('lab3-med').textContent = st.q2.toFixed(1);
+          document.getElementById('lab3-q3').textContent = st.q3.toFixed(1);
+          document.getElementById('lab3-iqr').textContent = st.iqr.toFixed(1);
+          document.getElementById('lab3-verdict').textContent =
+            'Whiskers ' + st.wLo.toFixed(0) + '–' + st.wHi.toFixed(0) + ' · ' +
+            (st.outl.length ? st.outl.length + ' point' + (st.outl.length > 1 ? 's' : '') + ' beyond 1.5×IQR flagged' : 'no point sits beyond 1.5×IQR');
+          const s = H.setupCanvas(document.getElementById('lab3-canvas')); if (!s) return;
+          const { ctx, w, h } = s, padL = 22, padR = 16, pw = w - padL - padR;
+          const X = v => padL + (Math.min(MAXV, Math.max(0, v)) / MAXV) * pw;
+          const axisY = h - 26, boxTop = 40, boxBot = 82, mid = (boxTop + boxBot) / 2;
+          ctx.font = '9px "JetBrains Mono",monospace';
+          // axis + ticks
+          ctx.strokeStyle = pal.axis; ctx.lineWidth = 1.2;
+          ctx.beginPath(); ctx.moveTo(padL, axisY); ctx.lineTo(w - padR, axisY); ctx.stroke();
+          ctx.textAlign = 'center';
+          for (let v = 0; v <= MAXV; v += 20) {
+            ctx.strokeStyle = pal.grid; ctx.beginPath(); ctx.moveTo(X(v), axisY - 4); ctx.lineTo(X(v), axisY + 4); ctx.stroke();
+            ctx.fillStyle = pal.sub; ctx.fillText(String(v), X(v), axisY + 15);
+          }
+          // whisker line + caps
+          ctx.strokeStyle = pal.sub; ctx.lineWidth = 1.4;
+          ctx.beginPath(); ctx.moveTo(X(st.wLo), mid); ctx.lineTo(X(st.wHi), mid); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(X(st.wLo), mid - 7); ctx.lineTo(X(st.wLo), mid + 7); ctx.moveTo(X(st.wHi), mid - 7); ctx.lineTo(X(st.wHi), mid + 7); ctx.stroke();
+          // box
+          const bx = X(st.q1), bw = Math.max(2, X(st.q3) - X(st.q1));
+          ctx.save(); ctx.globalAlpha = 0.16; ctx.fillStyle = pal.green; ctx.fillRect(bx, boxTop, bw, boxBot - boxTop); ctx.restore();
+          ctx.strokeStyle = pal.green; ctx.lineWidth = 1.8; ctx.strokeRect(bx, boxTop, bw, boxBot - boxTop);
+          // median
+          ctx.strokeStyle = pal.gold; ctx.lineWidth = 2.6;
+          ctx.beginPath(); ctx.moveTo(X(st.q2), boxTop); ctx.lineTo(X(st.q2), boxBot); ctx.stroke();
+          // numbers beside each part
+          ctx.fillStyle = pal.gold; ctx.textAlign = 'center'; ctx.font = '600 9.5px "JetBrains Mono",monospace';
+          ctx.fillText('med ' + st.q2.toFixed(1), Math.min(w - padR - 20, Math.max(padL + 20, X(st.q2))), boxTop - 7);
+          ctx.fillStyle = pal.green; ctx.textAlign = 'right';
+          ctx.fillText('Q1 ' + st.q1.toFixed(1), Math.max(padL + 4, bx - 4), boxBot + 14);
+          ctx.textAlign = 'left';
+          ctx.fillText('Q3 ' + st.q3.toFixed(1), Math.min(w - padR - 4, bx + bw + 4), boxBot + 14);
+          ctx.fillStyle = pal.sub; ctx.textAlign = 'left'; ctx.font = '9px "JetBrains Mono",monospace';
+          ctx.fillText(st.wLo.toFixed(0), Math.max(padL, X(st.wLo) - 2), boxBot + 27);
+          ctx.textAlign = 'right';
+          ctx.fillText(st.wHi.toFixed(0), Math.min(w - padR, X(st.wHi) + 2), boxBot + 27);
+          ctx.textAlign = 'right'; ctx.fillStyle = pal.coral;
+          ctx.fillText('IQR ' + st.iqr.toFixed(1), w - padR, 12);
+          // dot strip
+          const groups = new Map();
+          pts.forEach((p, i) => { const v = Math.round(p.v); if (!groups.has(v)) groups.set(v, []); groups.get(v).push(i); });
+          pts.forEach((p, i) => {
+            const v = Math.round(p.v), stack = groups.get(v).indexOf(i), isOut = v < st.wLo - 0.5 || v > st.wHi + 0.5;
+            const cy = axisY - 12 - stack * 10;
+            ctx.beginPath(); ctx.arc(X(p.v), cy, 4.6, 0, Math.PI * 2);
+            if (isOut) { ctx.strokeStyle = pal.coral; ctx.lineWidth = 2; ctx.globalAlpha = 0.25; ctx.fillStyle = pal.coral; ctx.fill(); ctx.globalAlpha = 1; ctx.stroke(); }
+            else { ctx.fillStyle = pal.green; ctx.fill(); }
+          });
+          ctx.textAlign = 'left'; ctx.fillStyle = pal.sub; ctx.font = '9px "JetBrains Mono",monospace';
+          ctx.fillText('drag any dot · ringed dot = outlier', padL, 12);
+        }
+        function toVal(e) {
+          const r = document.getElementById('lab3-canvas').getBoundingClientRect();
+          return ((e.clientX - r.left) - 22) / (r.width - 38) * MAXV;
+        }
+        return {
+          init() {
+            reset();
+            const cv = document.getElementById('lab3-canvas');
+            cv?.addEventListener('pointerdown', e => {
+              const v = toVal(e); let best = -1, bd = 4.5;
+              pts.forEach((p, i) => { const d = Math.abs(p.v - v); if (d < bd) { bd = d; best = i; } });
+              if (best >= 0) { dragIdx = best; cv.setPointerCapture(e.pointerId); }
+            });
+            cv?.addEventListener('pointermove', e => {
+              if (dragIdx < 0) return;
+              pts[dragIdx].v = Math.max(0, Math.min(MAXV, Math.round(toVal(e))));
+              render();
+            });
+            const end = () => { dragIdx = -1; };
+            cv?.addEventListener('pointerup', end); cv?.addEventListener('pointercancel', end);
+          },
+          render, reset, addOutlier
+        };
+      })();
+    })();
+  </script>  <script>
+    (function () {
+      'use strict';
+      const H = window.LabHelpers;
+
+      // EXP 04: Same Mean, Different Spread
+      window.Lab4 = (function () {
+        const A = [38, 44, 47, 49, 50, 51, 53, 56, 62];
+        const DOM = [15, 85];
+        let k = 1.6;
+        const mean = a => a.reduce((s, v) => s + v, 0) / a.length;
+        const sd = a => { const m = mean(a); return Math.sqrt(a.reduce((s, v) => s + (v - m) * (v - m), 0) / a.length); };
+        function spreadB() { const m = mean(A); return A.map(v => m + k * (v - m)); }
+        function setSpread(v) { k = v; const el = document.getElementById('lab4-spread'); if (el) el.value = String(v); render(); }
+        function render() {
+          const pal = H.getPalette(), B = spreadB();
+          const ma = mean(A), mb = mean(B), sa = sd(A), sb = sd(B);
+          document.getElementById('lab4-ma').textContent = ma.toFixed(1);
+          document.getElementById('lab4-mb').textContent = mb.toFixed(1);
+          document.getElementById('lab4-sda').textContent = sa.toFixed(1);
+          document.getElementById('lab4-sdb').textContent = sb.toFixed(1);
+          document.getElementById('lab4-spread-val').textContent = k.toFixed(2) + '×';
+          document.getElementById('lab4-verdict').textContent =
+            'Both means read ' + ma.toFixed(1) + '. Only the spread moved: SD ' + sa.toFixed(1) + ' → ' + sb.toFixed(1) + '.';
+          const s = H.setupCanvas(document.getElementById('lab4-canvas')); if (!s) return;
+          const { ctx, w, h } = s, padL = 26, padR = 14, pw = w - padL - padR;
+          const X = v => padL + ((Math.min(DOM[1], Math.max(DOM[0], v)) - DOM[0]) / (DOM[1] - DOM[0])) * pw;
+          const rowA = 52, rowB = h - 42;
+          ctx.font = '9px "JetBrains Mono",monospace';
+          [[rowA, 'A', pal.green, A], [rowB, 'B', pal.gold, B]].forEach(([y, tag, col, data]) => {
+            ctx.strokeStyle = pal.axis; ctx.lineWidth = 1.1;
+            ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(w - padR, y); ctx.stroke();
+            ctx.fillStyle = col; ctx.textAlign = 'left'; ctx.font = '600 10px "JetBrains Mono",monospace';
+            ctx.fillText(tag, 6, y + 3.5);
+            const groups = new Map();
+            data.forEach((v, i) => { const key = Math.round(v); if (!groups.has(key)) groups.set(key, []); groups.get(key).push(i); });
+            data.forEach((v, i) => {
+              const stack = groups.get(Math.round(v)).indexOf(i), cy = y - 10 - stack * 10;
+              ctx.beginPath(); ctx.arc(X(v), cy, 4.4, 0, Math.PI * 2);
+              ctx.fillStyle = col; ctx.fill();
+            });
+          });
+          // shared mean line through both rows
+          ctx.save(); ctx.setLineDash([4, 4]); ctx.strokeStyle = pal.green; ctx.globalAlpha = 0.8; ctx.lineWidth = 1.4;
+          ctx.beginPath(); ctx.moveTo(X(ma), 26); ctx.lineTo(X(ma), h - 16); ctx.stroke(); ctx.restore();
+          ctx.fillStyle = pal.green; ctx.textAlign = 'center'; ctx.font = '600 9.5px "JetBrains Mono",monospace';
+          ctx.fillText('mean ' + ma.toFixed(1), Math.min(w - padR - 24, Math.max(padL + 24, X(ma))), 18);
+          // axis ticks
+          ctx.font = '9px "JetBrains Mono",monospace'; ctx.fillStyle = pal.sub; ctx.textAlign = 'center';
+          for (let v = 20; v <= 80; v += 10) ctx.fillText(String(v), X(v), h - 4);
+        }
+        return {
+          init() {
+            render();
+            document.getElementById('lab4-spread')?.addEventListener('input', e => { k = Number(e.target.value); render(); });
+          },
+          render, setSpread
+        };
+      })();
+      window.redrawAllLabs = function () {
+        window.Lab1?.render(); window.Lab2?.render(); window.Lab3?.render(); window.Lab4?.render();
+      };
+
+      function boot() {
+        window.Lab1?.init(); window.Lab2?.init(); window.Lab3?.init(); window.Lab4?.init();
+      }
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+
+      let rTimer;
+      window.addEventListener('resize', () => { clearTimeout(rTimer); rTimer = setTimeout(window.redrawAllLabs, 120); }, { passive: true });
+    })();
+  </script>
+<script id="cp-charts-js">
+(function(){
+'use strict';
+var $=function(s,r){return (r||document).querySelector(s)};
+var DATA={"coffee":[["Sustainably Grown Organic Lg",21152],["Dark chocolate Lg",21006],["Latte Rg",19112],["Cappuccino Lg",17642],["Morning Sunrise Chai Lg",17384],["Latte",17258],["Jamaican Coffee River Lg",16481],["Sustainably Grown Organic Rg",16234],["Cappuccino",15998],["Brazilian Lg",15110],["Ethiopia Lg",14794],["Dark chocolate Rg",14024],["Spicy Eye Opener Chai Lg",13652],["Ethiopia Rg",13179],["Brazilian Rg",13155],["Peppermint Lg",13050],["English Breakfast Lg",12927],["Earl Grey Lg",12735],["Serenity Green Tea Lg",12660],["Columbian Medium Roast Lg",12585],["Traditional Blend Chai Lg",12522],["Espresso shot",12495],["Jamaican Coffee River Rg",12456],["Lemon Grass Lg",12267],["Our Old Time Diner Blend Lg",11991],["Earl Grey Rg",11770],["Civet Cat",11700],["Chocolate Croissant",11626],["Morning Sunrise Chai Rg",11608],["Peppermint Rg",11410],["Columbian Medium Roast Rg",11368],["Traditional Blend Chai Rg",11280],["Serenity Green Tea Rg",11192],["Our Old Time Diner Blend Rg",11025],["Lemon Grass Rg",10812],["Spicy Eye Opener Chai Rg",10636],["English Breakfast Rg",10500],["Jamaican Coffee River Sm",9844],["Ethiopia Sm",9753],["Brazilian Sm",9482],["Our Old Time Diner Blend Sm",8968],["Scottish Cream Scone ",8949],["Ouro Brasileiro shot",8902],["Columbian Medium Roast Sm",8356],["Ginger Scone",8012],["Jumbo Savory Scone",7627],["Almond Croissant",7168],["Croissant",6862],["Cranberry Scone",6818],["Chocolate Chip Biscotti",6749],["Hazelnut Biscotti",6608],["Ginger Biscotti",6437],["I Need My Bean! T-shirt",6163],["Oatmeal Scone",5460],["Organic Decaf Blend",4658],["Ethiopia",4578],["I Need My Bean! Latte cup",4509],["Brazilian - Organic",3852],["Our Old Time Diner Blend",3294],["Primo Espresso Roast",3068],["I Need My Bean! Diner mug",2935],["Jamacian Coffee River",2884],["Espresso Roast",2493],["Sugar Free Vanilla syrup",2324],["Columbian Medium Roast",2220],["Chocolate syrup",2126],["Carmel syrup",2061],["Chili Mayan",1973],["Hazelnut syrup",1898],["Sustainably Grown Organic",1680],["Morning Sunrise Chai",1596],["Serenity Green Tea",1471],["English Breakfast",1441],["Traditional Blend Chai",1369],["Peppermint",1369],["Lemon Grass",1360],["Guatemalan Sustainably Grown",1340],["Spicy Eye Opener Chai",1336],["Earl Grey",1271],["Dark chocolate",755]],"nassau":[["wonka bar -scrumdiddlyumptious",19357.5],["wonka bar - triple dazzle caramel",18610.2],["wonka bar - milk chocolate",17443.37],["wonka bar - nutty crunch surprise",16819.95],["wonka bar - fudge mallows",16593.6],["lickable wallpaper",3930.0],["wonka gum",310.7],["everlasting gobstopper",104.0],["kazookles",92.75],["hair toffee",59.5],["fizzy lifting drinks",47.25],["laffy taffy",33.48],["sweetarts",28.7],["nerds",7.0],["fun dip",4.8]]};
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';'})}
+function vizW(k){return Math.max(240,Math.round($('[data-viz='+k+']').clientWidth)||400)}
+function bars(k,items,max,label){
+  var h=items.length*24,W=vizW(k),run=W-118-52;
+  return '<svg viewBox="0 0 '+W+' '+h+'" role="img" aria-label="'+label+'">'+items.map(function(d,i){
+    var y=i*24,w=Math.max(2,d[1]/max*run);
+    return '<text x="0" y="'+(y+15)+'">'+d[0]+'</text><rect x="118" y="'+(y+5)+'" width="'+w+'" height="13" rx="4" style="fill:var('+d[3]+')"/><text x="'+(124+w)+'" y="'+(y+15)+'">'+d[2]+'</text>';
+  }).join('')+'</svg>';
+}
+function drawViz(){
+$('[data-viz=churn]').innerHTML=bars('churn',[['Gradient Boosting',.876,'0.876','--green'],['Logistic baseline',.686,'0.686','--gold'],['Random guess',.5,'0.50','--border']],1,'ROC-AUC: Gradient Boosting 0.876 on the held-out test set, logistic baseline 0.686 on validation, random guess 0.50');
+$('[data-viz=flight]').innerHTML=bars('flight',[['Economy',1,'1.0×','--green'],['Premium Econ.',1.6,'1.6×','--green'],['Business',5.1,'5.1×','--gold'],['First',6,'6.0×','--gold']],6,'Average fare: Premium Economy 1.6 times Economy, Business 5.1 times, First 6 times');
+(function(){
+  var d=DATA.nassau, top=d.slice(0,5), other=d.slice(5).reduce(function(a,x){return a+x[1]},0);
+  var items=top.concat([['Other',other]]);
+  var total=d.reduce(function(a,x){return a+x[1]},0), m=items[0][1], topSum=top.reduce(function(a,x){return a+x[1]},0);
+  var pct=function(v){return Math.round(v/total*100)};
+  var W=vizW('nassau'), step=W/6, bw=step*.72;
+  $('[data-viz=nassau]').innerHTML='<svg viewBox="0 0 '+W+' 104" role="img" aria-label="Five Wonka bars and one Other bar: the five hold '+pct(topSum)+' percent of gross profit, the other ten products '+pct(other)+' percent">'+
+    items.map(function(x,i){
+      var h=Math.max(2,x[1]/m*70);
+      return '<rect x="'+(i*step)+'" y="'+(78-h)+'" width="'+bw+'" height="'+h+'" rx="3" style="fill:var('+(i<5?'--gold':'--subtle')+')"><title>'+esc(x[0])+': '+pct(x[1])+'%</title></rect>';
+    }).join('')+
+    '<text x="0" y="94">5 Wonka bars: '+pct(topSum)+'%</text>'+
+    '<text x="'+(5*step+bw/2)+'" y="94" text-anchor="middle">Other '+pct(other)+'%</text></svg>';
+})();
+(function(){
+  var total=DATA.coffee.reduce(function(a,d){return a+d[1]},0),sum=0,cum=DATA.coffee.map(function(d){sum+=d[1];return sum/total}),W=vizW('coffee');
+  var pts=cum.map(function(c,i){return (i/79*W).toFixed(1)+','+(92-c*86).toFixed(1)}).join(' ');
+  var x=41/79*W,y=92-cum[41]*86;
+  $('[data-viz=coffee]').innerHTML='<svg viewBox="0 0 '+W+' 96" role="img" aria-label="Cumulative revenue curve reaching 80 percent at product 42 of 80"><path d="M0 92L'+W+' 6" style="stroke:var(--border);stroke-dasharray:4 4;fill:none"/><polyline points="'+pts+'" style="fill:none;stroke:var(--green);stroke-width:2.5"/><path d="M'+x+' 92V'+y+'" style="stroke:var(--gold);stroke-width:1.5"/><circle cx="'+x+'" cy="'+y+'" r="4" style="fill:var(--gold)"/><text x="'+(x+8)+'" y="'+(y+18)+'">42 products → 80%</text></svg>';
+})();
+}
+drawViz();
+function redrawAll(){try{drawViz()}catch(e){}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',redrawAll);else redrawAll();
+var rz;addEventListener('resize',function(){clearTimeout(rz);rz=setTimeout(redrawAll,150)});
+})();
+</script>
+
+  <script id="grid-overlay-js">
+    (function () {
+      var dev = ['localhost', '127.0.0.1', ''].indexOf(location.hostname) !== -1 || location.protocol === 'file:';
+      if (!dev) return;
+      var box = document.createElement('div');
+      box.id = 'grid-overlay';
+      box.setAttribute('aria-hidden', 'true');
+      var n = window.matchMedia('(max-width: 767px)').matches ? 4 : 12;
+      for (var i = 0; i < n; i++) box.appendChild(document.createElement('i'));
+      document.body.appendChild(box);
+      window.addEventListener('resize', function () {
+        var m = window.matchMedia('(max-width: 767px)').matches ? 4 : 12;
+        if (m !== n) { n = m; box.innerHTML = ''; for (var i = 0; i < n; i++) box.appendChild(document.createElement('i')); }
+      });
+      document.addEventListener('keydown', function (e) {
+        if ((e.key === 'g' || e.key === 'G') && !/input|textarea/i.test(e.target.tagName)) box.classList.toggle('on');
+      });
+    })();
+  </script>
+
+  <script id="arrow-nudge">
+    (function () {
+      var arrows = /^(arrow_forward|arrow_outward|north_east|east|chevron_right)$/;
+      document.querySelectorAll('.material-symbols-outlined').forEach(function (el) {
+        if (arrows.test(el.textContent.trim())) el.classList.add('mi-arrow');
+      });
+    })();
+  </script>
+</body>
+</html>
